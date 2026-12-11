@@ -46,13 +46,20 @@
     a.href = item.u;
     a.style.aspectRatio = `${item.w || 800} / ${item.h || 800}`;
     const img = document.createElement('img');
-    img.loading = 'lazy';
+    // The first screenful must not wait: load it eagerly at high priority.
+    if (state.items < 12) {
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+    } else {
+      img.loading = 'lazy';
+    }
     img.decoding = 'async';
     img.alt = item.a || 'AI prompt image';
     img.width = 800;
     img.height = Math.round(800 * ratio);
     img.src = item.u;
-    img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+    a.classList.add('skel');
+    img.addEventListener('load', () => { img.classList.add('loaded'); a.classList.remove('skel'); }, { once: true });
     img.addEventListener('error', () => { a.remove(); }, { once: true });
     a.appendChild(img);
     state.cols[k].appendChild(a);
