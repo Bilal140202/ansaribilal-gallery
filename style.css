@@ -241,3 +241,5 @@ body{
   .ctl{align-items:flex-start}
   .ctl-label{padding-top:6px}
 }
+
+.end a{color:var(--fg)}
