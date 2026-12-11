@@ -43,7 +43,7 @@
     const k = shortest();
     const a = document.createElement('a');
     a.className = 'card';
-    a.href = item.u;
+    a.href = `/p/${item.i}/`;
     a.style.aspectRatio = `${item.w || 800} / ${item.h || 800}`;
     const img = document.createElement('img');
     // The first screenful must not wait: load it eagerly at high priority.
@@ -62,6 +62,9 @@
     img.addEventListener('load', () => { img.classList.add('loaded'); a.classList.remove('skel'); }, { once: true });
     img.addEventListener('error', () => { a.remove(); }, { once: true });
     a.appendChild(img);
+    a.addEventListener('click', () => {
+      try { sessionStorage.setItem('grid-scroll', String(window.scrollY)); } catch {}
+    });
     state.cols[k].appendChild(a);
     colHeights[k] += colW * ratio + 8;
     state.items++;
@@ -122,8 +125,23 @@
     state.pages = meta.pages;
     state.total = meta.total;
     countEl.textContent = `0 of ${meta.total.toLocaleString()}`;
+    let restore = 0;
+    try { restore = Number(sessionStorage.getItem('grid-scroll') || 0); } catch {}
     await loadPage();
     await loadPage();
     io.observe(sentinel);
+    if (restore > 0) {
+      // Coming back from a post page: put the grid back where it was.
+      let guard = 0;
+      const jump = () => {
+        window.scrollTo(0, restore);
+        if (guard++ < 40 && Math.abs(window.scrollY - restore) > 8 && state.next < state.pages) {
+          loadPage().then(() => setTimeout(jump, 120));
+        } else {
+          try { sessionStorage.removeItem('grid-scroll'); } catch {}
+        }
+      };
+      setTimeout(jump, 60);
+    }
   })();
 })();
