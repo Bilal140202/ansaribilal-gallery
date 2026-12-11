@@ -158,3 +158,22 @@ body{
 
 /* the post header carries only the back control */
 .post .bar .count{display:none}
+
+/* ---------- article pages ---------- */
+.article .wrap{display:block; max-width:760px; margin:0 auto; padding:20px 20px 80px}
+.piece h1{font-size:clamp(26px,4.4vw,40px); line-height:1.12; letter-spacing:-.02em; margin:6px 0 8px}
+.piece p{font-size:17px; line-height:1.66; margin:0 0 19px; color:color-mix(in srgb, var(--fg) 93%, transparent)}
+.piece a{color:var(--fg)}
+.stamp{color:var(--muted); font-size:13px; margin:0 0 26px}
+.piece .end-note{margin-top:28px; color:var(--muted)}
+.posts{list-style:none; padding:0; margin:26px 0 0}
+.posts li{display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:14px 0; border-bottom:1px solid color-mix(in srgb, var(--fg) 10%, transparent)}
+.posts a{text-decoration:none; font-size:17px; font-weight:600}
+.posts a:hover{text-decoration:underline}
+.project{margin-top:26px; padding-top:22px; border-top:1px solid color-mix(in srgb, var(--fg) 10%, transparent)}
+.project h2{margin:0; font-size:22px; letter-spacing:-.01em}
+.project h2 a{text-decoration:none}
+.project .stamp{margin:4px 0 12px}
+.navlinks{display:flex; gap:14px; margin-left:auto}
+.navlinks a{color:var(--muted); text-decoration:none; font-size:13px}
+.navlinks a:hover{color:var(--fg)}
