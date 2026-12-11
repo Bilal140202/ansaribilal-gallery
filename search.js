@@ -14,6 +14,24 @@
   const endNote = document.getElementById('end');
 
   const CHUNKS = 8;
+  const params = new URLSearchParams(location.search);
+
+  function readUrl() {
+    state.q = (params.get('q') || '').trim();
+    state.model = params.get('model') || '';
+    state.style = params.get('style') || '';
+    state.aspect = params.get('aspect') || '';
+  }
+
+  function writeUrl() {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.model) p.set('model', state.model);
+    if (state.style) p.set('style', state.style);
+    if (state.aspect) p.set('aspect', state.aspect);
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? `/?${qs}` : '/');
+  }
   let facets = null;
   let tokens = null;          // array of token strings, aligned to facets
   let loading = null;
@@ -75,6 +93,37 @@
   }
 
   function active() { return !!(state.q || state.aspect || state.model || state.style); }
+
+  async function renderCollections() {
+    const box = document.getElementById('collections');
+    if (!box) return;
+    try {
+      const list = await fetch('/data/collections.json', { cache: 'force-cache' }).then((r) => r.json());
+      if (!list.length) return;
+      for (const c of list) {
+        const a = document.createElement('a');
+        a.className = 'coll';
+        a.href = `/?style=${encodeURIComponent(c.slug)}`;
+        a.dataset.style = c.slug;
+        const img = document.createElement('img');
+        img.src = c.cover; img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+        const span = document.createElement('span');
+        span.textContent = c.label;
+        const em = document.createElement('em');
+        em.textContent = c.count.toLocaleString();
+        a.append(img, span, em);
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          state.style = c.slug;
+          fStyle.value = c.slug;
+          ensureFacets().then(() => { writeUrl(); render(); });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        box.appendChild(a);
+      }
+      box.hidden = active();
+    } catch {}
+  }
 
   function compute() {
     const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -153,10 +202,16 @@
       sentinel.hidden = false;
       endNote.hidden = false;
       clearBtn.hidden = true;
-      document.getElementById('count').textContent = `${document.querySelectorAll('#grid .card').length.toLocaleString()} of 19,244`;
+      const colls = document.getElementById('collections');
+      if (colls) colls.hidden = false;
+      const cEl = document.getElementById('count');
+      cEl.hidden = true;
+      cEl.textContent = '';
       return;
     }
     clearBtn.hidden = false;
+    const colls = document.getElementById('collections');
+    if (colls) colls.hidden = true;
     state.matches = compute();
     if (state.q && !tokens) {
       // prompt words are still arriving; show facet matches now, refine after
@@ -168,8 +223,9 @@
     sentinel.hidden = true;
     endNote.hidden = true;
     results.hidden = false;
-    document.getElementById('count').textContent =
-      `${state.matches.length.toLocaleString()} match${state.matches.length === 1 ? '' : 'es'}`;
+    const cEl = document.getElementById('count');
+    cEl.hidden = false;
+    cEl.textContent = `${state.matches.length.toLocaleString()} match${state.matches.length === 1 ? '' : 'es'}`;
     layout(PAGE);
   }
 
@@ -178,15 +234,17 @@
 
   q.addEventListener('input', () => {
     state.q = q.value.trim();
+    writeUrl();
     if (state.q.length >= 2) ensureTokens().then(schedule);
     schedule();
   });
-  fModel.addEventListener('change', () => { state.model = fModel.value; ensureFacets().then(schedule); });
-  fStyle.addEventListener('change', () => { state.style = fStyle.value; ensureFacets().then(schedule); });
+  fModel.addEventListener('change', () => { state.model = fModel.value; writeUrl(); ensureFacets().then(schedule); });
+  fStyle.addEventListener('change', () => { state.style = fStyle.value; writeUrl(); ensureFacets().then(schedule); });
   document.querySelectorAll('.chip[data-aspect]').forEach((b) => {
     b.addEventListener('click', () => {
       const v = b.dataset.aspect;
       state.aspect = state.aspect === v ? '' : v;
+      writeUrl();
       document.querySelectorAll('.chip[data-aspect]').forEach((x) =>
         x.setAttribute('aria-pressed', String(x.dataset.aspect === state.aspect)));
       ensureFacets().then(schedule);
@@ -194,6 +252,7 @@
   });
   clearBtn.addEventListener('click', () => {
     state.q = ''; state.model = ''; state.style = ''; state.aspect = '';
+    writeUrl();
     q.value = ''; fModel.value = ''; fStyle.value = '';
     document.querySelectorAll('.chip[data-aspect]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
     render();
@@ -208,5 +267,21 @@
 
   // Warm the facets in the background so the first keystroke is instant.
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
-  idle(() => ensureFacets().catch(() => {}));
+  idle(() => ensureFacets().then(() => {
+    renderCollections();
+    if (active()) {
+      // Arrived on a shared link: fill the controls and show those results.
+      q.value = state.q;
+      ensureFacets().then(() => {
+        fModel.value = state.model || '';
+        fStyle.value = state.style || '';
+        document.querySelectorAll('.chip[data-aspect]').forEach((x) =>
+          x.setAttribute('aria-pressed', String(x.dataset.aspect === state.aspect)));
+        if (state.q.length >= 2) ensureTokens().then(schedule);
+        schedule();
+      });
+    }
+  }).catch(() => {}));
+
+  readUrl();
 })();

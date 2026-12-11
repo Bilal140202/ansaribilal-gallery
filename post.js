@@ -4,13 +4,6 @@
   const note = document.getElementById('note');
   const say = (m) => { note.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => (note.textContent = ''), 2500); };
 
-  // Header shows where we are in the gallery rather than the internal id.
-  const posEl = document.querySelector('.bar .count');
-  if (posEl && Number.isInteger(P.shard) && Number.isInteger(P.pos)) {
-    const n = P.shard * 100 + P.pos + 1;
-    posEl.textContent = `${n.toLocaleString()} of 19,244`;
-  }
-
   // The static markup carries the raw ratio; show a friendlier one when it is close.
   const RATIOS = [[1,1],[4,5],[3,4],[2,3],[9,16],[5,4],[4,3],[3,2],[16,9],[2,1]];
   document.querySelectorAll('.meta div').forEach((row) => {

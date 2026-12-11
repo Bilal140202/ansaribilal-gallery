@@ -5,7 +5,7 @@
   const grid = document.getElementById('grid');
   const sentinel = document.getElementById('sentinel');
   const endNote = document.getElementById('end');
-  const countEl = document.getElementById('count');
+
 
   const state = { pages: 0, next: 0, total: 0, cols: [], items: 0, loading: false, done: false };
   const colHeights = [];
@@ -79,7 +79,6 @@
       const items = await res.json();
       for (const it of items) addCard(it);
       state.next++;
-      countEl.textContent = `${state.items.toLocaleString()} of ${state.total.toLocaleString()}`;
       if (state.next >= state.pages) {
         state.done = true;
         endNote.hidden = false;
@@ -114,8 +113,7 @@
           for (const it of items) addCard(it);
           state.next = p + 1;
         }
-        countEl.textContent = `${state.items.toLocaleString()} of ${state.total.toLocaleString()}`;
-      })();
+        })();
     }, 200);
   });
 
@@ -124,7 +122,6 @@
     const meta = await fetch('/data/index.json').then((r) => r.json());
     state.pages = meta.pages;
     state.total = meta.total;
-    countEl.textContent = `0 of ${meta.total.toLocaleString()}`;
     let restore = 0;
     try { restore = Number(sessionStorage.getItem('grid-scroll') || 0); } catch {}
     await loadPage();
