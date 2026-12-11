@@ -105,9 +105,17 @@
     if (!state.ex) return;
     const list = state.ex[flavour] || state.ex.photo || [];
     if (!list.length) { realBox.hidden = true; return; }
-    const start = C.hash(state.q + flavour) % list.length;
+    // prefer the real prompts that share words with what was typed
+    const toks = (state.q.toLowerCase().match(/[a-z']{3,}/g) || []).filter((t) => t.length > 3);
+    const score = (it) => toks.reduce((n, t) => n + (it.p.toLowerCase().includes(t) ? 1 : 0), 0);
+    const ranked = list.map((it) => [score(it), it]).sort((a, b) => b[0] - a[0]);
     const picks = [];
-    for (let i = 0; i < Math.min(6, list.length); i++) picks.push(list[(start + i) % list.length]);
+    if (ranked.length && ranked[0][0] > 0) {
+      for (const [, it] of ranked.slice(0, 6)) picks.push(it);
+    } else {
+      const start = C.hash(state.q + flavour) % list.length;
+      for (let i = 0; i < Math.min(6, list.length); i++) picks.push(list[(start + i) % list.length]);
+    }
     realGrid.textContent = '';
     for (const it of picks) {
       const a = document.createElement('a');
@@ -116,10 +124,11 @@
       a.style.aspectRatio = `${it.w || 800} / ${it.h || 800}`;
       const img = document.createElement('img');
       img.loading = 'lazy'; img.decoding = 'async'; img.src = it.u; img.alt = '';
+      a.title = it.p.slice(0, 160);
       a.appendChild(img);
       realGrid.appendChild(a);
     }
-    realTitle.textContent = `Real prompts from the archive that look like this (${list.length} in this style)`;
+    realTitle.textContent = `Real prompts from the archive in this style`;
     realBox.hidden = false;
   }
 
