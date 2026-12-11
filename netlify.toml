@@ -1,0 +1,26 @@
+[build]
+  publish = "."
+
+# Every preview image is stored in a public Hugging Face dataset. Serving it
+# through /img/v1/* keeps the URLs short and means the gallery is not tied to
+# the dataset's internal path shape.
+[[redirects]]
+  from = "/img/v1/*"
+  to = "https://huggingface.co/datasets/Nick021402/ansaribilal-art-images/resolve/main/v1/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/style.css"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/app.js"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

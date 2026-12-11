@@ -1,0 +1,50 @@
+:root{
+  --bg:#0b0b0c; --fg:#f2f2f3; --muted:#8a8a90; --card:#161617; --gap:8px; --radius:12px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#fff; --fg:#111; --muted:#777; --card:#eee; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.bar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  height:48px; padding:0 14px;
+  background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.brand{font-weight:600; letter-spacing:-.01em}
+.brand .dot{color:var(--muted); font-weight:400}
+.count{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
+.grid{position:relative; padding:var(--gap); padding-top:calc(48px + var(--gap))}
+.grid{display:flex; align-items:flex-start; gap:var(--gap)}
+.col{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:var(--gap)}
+.card{
+  position:relative; display:block; overflow:hidden;
+  background:var(--card); border-radius:var(--radius);
+  content-visibility:auto; contain-intrinsic-size:auto 260px;
+  transform:translateZ(0);
+}
+.card img{
+  display:block; width:100%; height:auto;
+  opacity:0; transition:opacity .35s ease;
+}
+.card img.loaded{opacity:1}
+@media (prefers-reduced-motion: reduce){ .card img{transition:none} }
+.card::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--fg) 6%, transparent);
+  pointer-events:none;
+}
+.sentinel{height:1px}
+.end{color:var(--muted); text-align:center; padding:28px 16px 48px; font-size:13px}
+.skel{background:linear-gradient(100deg,var(--card) 30%,color-mix(in srgb,var(--card) 70%, var(--fg) 8%) 50%,var(--card) 70%); background-size:200% 100%; animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}

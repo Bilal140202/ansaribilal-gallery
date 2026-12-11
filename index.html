@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ansaribilal.art — prompt gallery</title>
+<meta name="description" content="A dense gallery of AI image prompts and the pictures they make.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="/data/index.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar">
+  <span class="brand">ansaribilal<span class="dot">.art</span></span>
+  <span class="count" id="count"></span>
+</header>
+<main id="grid" class="grid" aria-label="Image gallery"></main>
+<div id="sentinel" class="sentinel" aria-hidden="true"></div>
+<p id="end" class="end" hidden>That's the whole gallery.</p>
+<noscript><p class="end">This gallery needs JavaScript to load images.</p></noscript>
+<script src="/app.js" defer></script>
+</body>
+</html>
