@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompt studio — ansaribilal.art</title>
+<meta name="description" content="Describe the picture you want in plain words. The studio writes the prompt, using what 11,344 prompts in the archive actually say.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body class="post studio">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <span class="brand">prompt studio</span>
+</header>
+<main class="wrap studio-wrap">
+  <h1>What do you want to see?</h1>
+  <p class="lede">Type it however it comes out. The studio writes the prompt: subject first, then the camera, light, colour and finish that the archive's own prompts use for that kind of picture.</p>
+
+  <div class="ask">
+    <textarea id="q" rows="2" placeholder="a cat as a knight in a rainy city at night" autocomplete="off" spellcheck="false" aria-label="Describe the picture"></textarea>
+    <div class="ask-row">
+      <button id="go" class="btn primary" type="button">Write prompt</button>
+      <button id="shuffle" class="btn" type="button" title="Same idea, different words">Shuffle</button>
+    </div>
+  </div>
+
+  <div class="examples" id="examples" aria-label="Example instructions"></div>
+
+  <div class="controls">
+    <div class="ctl"><span class="ctl-label">Style</span><div class="chips" id="styles" role="group" aria-label="Style"></div></div>
+    <div class="ctl"><span class="ctl-label">Shape</span><div class="chips" id="shapes" role="group" aria-label="Shape"></div></div>
+    <div class="ctl"><span class="ctl-label">Target</span><div class="chips" id="targets" role="group" aria-label="Target model"></div></div>
+  </div>
+
+  <section id="out" class="out" aria-live="polite"></section>
+
+  <section class="real" id="real" hidden>
+    <h2 id="real-title">Real prompts from the archive</h2>
+    <div class="rgrid" id="real-grid"></div>
+  </section>
+
+  <p class="fineprint">This runs in your browser. Nothing is sent anywhere, there is no account and nothing to pay. The vocabulary comes from 11,344 English prompts in the archive, counted at build time; the wording is assembled here, not fetched from a model.</p>
+</main>
+<script src="/studio/compose.js?v=1"></script>
+<script src="/studio/studio.js?v=1" defer></script>
+</body>
+</html>

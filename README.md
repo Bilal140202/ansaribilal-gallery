@@ -19,6 +19,36 @@ This is the v1 homepage. Search, filters and individual image pages come next.
 - Infinite scroll is an `IntersectionObserver` on a sentinel with a 1200px
   lookahead, so the next page is usually in flight before it is needed.
 
+## Prompt studio (`/studio/`)
+
+A page that turns a plain instruction ("a cat as a knight in a rainy city at
+night") into a usable image prompt, built from what the archive's own prompts
+actually say. It runs entirely in the browser: no API, no server, no account,
+no model download, nothing to pay.
+
+How it works, in order:
+
+1. `tools/build-assist.py` reads every prompt in `data/txt/`, keeps the English
+   ones, and mines the descriptor phrases people actually write — split on
+   commas and full stops, filtered to 2-5 word clauses, and filed into six
+   slots (light, camera, colour, mood, medium, texture) by keyword.
+2. Each prompt is also tagged with the styles it belongs to (photograph,
+   cinematic, portrait, anime, 3D render, product, poster, concept art,
+   painting, landscape, logo) from what it says, not from the site's own style
+   facet, which is too coarse to mine against.
+3. The build writes four small files to `data/assist/`: the phrase pools per
+   style, a word-to-style lexicon used to route an instruction, noun-to-
+   adjective pairs, and a set of representative real prompts with their
+   pictures. Together about 530 KB, and cached for a year.
+4. `studio/compose.js` routes the instruction to a style, keeps the visitor's
+   own words as the subject, and assembles three lengths of prompt by sampling
+   phrases weighted towards the ones this style uses more than the archive as a
+   whole. `studio/studio.js` is the page around it.
+
+`node tools/test-compose.js "your instruction"` prints what it would write, and
+`python3 tools/preview-server.py` serves the site on localhost with the images
+proxied, so the studio can be checked before it ships.
+
 ## Data
 
 `data/index.json` describes the catalogue (`pages`, `per_page`, `total`).

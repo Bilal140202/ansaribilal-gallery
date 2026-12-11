@@ -177,3 +177,67 @@ body{
 .navlinks{display:flex; gap:14px; margin-left:auto}
 .navlinks a{color:var(--muted); text-decoration:none; font-size:13px}
 .navlinks a:hover{color:var(--fg)}
+/* the header links are plain text; they have to fit a 360px phone */
+@media (max-width:430px){ .navlinks{gap:10px} .navlinks a{font-size:12px} }
+
+/* ---------- prompt studio ---------- */
+.post.studio .wrap{
+  display:block; max-width:880px; margin:0 auto; padding:22px 14px 64px;
+}
+.studio h1{font-size:23px; line-height:1.2; letter-spacing:-.01em; margin:4px 0 6px}
+.studio .lede{color:var(--muted); font-size:14px; margin:0 0 16px; max-width:62ch}
+.ask{display:flex; flex-direction:column; gap:8px}
+.ask textarea{
+  width:100%; resize:vertical; min-height:58px;
+  background:color-mix(in srgb, var(--fg) 6%, transparent);
+  color:var(--fg); font:inherit; font-size:15px; line-height:1.45;
+  border:1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius:14px; padding:12px 14px; outline:none;
+}
+.ask textarea:focus{border-color:color-mix(in srgb, var(--fg) 34%, transparent)}
+.ask textarea::placeholder{color:var(--muted)}
+.ask-row{display:flex; gap:8px; align-items:center}
+.btn.small{padding:6px 12px; font-size:13px}
+.examples{display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 4px}
+@media (max-width:640px){
+  .examples{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px}
+  .examples::-webkit-scrollbar{display:none}
+  .examples .chip{flex:0 0 auto}
+}
+.examples .chip{color:var(--muted); font-size:12px; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.examples .chip:hover{color:var(--fg)}
+.controls{display:flex; flex-direction:column; gap:8px; margin:16px 0 4px; padding-top:14px;
+  border-top:1px solid color-mix(in srgb, var(--fg) 8%, transparent)}
+.ctl{display:flex; align-items:center; gap:10px; min-width:0}
+.ctl-label{color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.07em; flex:0 0 46px}
+.ctl .chips{flex:1 1 auto; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+.ctl .chips::-webkit-scrollbar{display:none}
+.ctl .chip{padding:5px 11px; font-size:12.5px}
+.out{margin-top:20px}
+.out .hint{color:var(--muted); font-size:14px}
+.out-note{color:var(--muted); font-size:12.5px; margin:0 0 10px}
+.out-grid{display:flex; flex-direction:column; gap:10px}
+.prompt-card{
+  border:1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+  border-radius:14px; padding:13px 14px 11px;
+  background:color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.prompt-card h3{margin:0 0 7px; font-size:11px; font-weight:600; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--muted)}
+.prompt-text{margin:0 0 11px; font-size:14.5px; line-height:1.55; overflow-wrap:anywhere;
+  user-select:text; -webkit-user-select:text}
+.card-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.card-actions .btn{text-decoration:none}
+.card-meta{color:var(--muted); font-size:11.5px; margin-left:auto}
+.real{margin-top:30px}
+.real h2{font-size:13px; font-weight:600; color:var(--muted); margin:0 0 10px}
+.real .rgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.real-card{aspect-ratio:1/1}
+.real-card img{width:100%; height:100%; object-fit:cover}
+.fineprint{color:var(--muted); font-size:12px; line-height:1.5; margin:30px 0 0; max-width:66ch}
+@media (max-width:640px){
+  .post.studio .wrap{padding:16px 12px 56px}
+  .studio h1{font-size:20px}
+  .ctl{align-items:flex-start}
+  .ctl-label{padding-top:6px}
+}
