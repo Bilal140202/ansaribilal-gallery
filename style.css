@@ -24,7 +24,7 @@ body{
 .brand{font-weight:600; letter-spacing:-.01em}
 .brand .dot{color:var(--muted); font-weight:400}
 .count{color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums}
-.grid{position:relative; padding:var(--gap); padding-top:calc(48px + var(--gap))}
+.grid{position:relative; padding:var(--gap)}
 .grid{display:flex; align-items:flex-start; gap:var(--gap)}
 .col{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:var(--gap)}
 .card{
@@ -97,3 +97,37 @@ body{
   .meta{grid-template-columns:1fr 1fr}
 }
 .promptbox p.loading{color:var(--muted)}
+
+/* ---------- search + filters ---------- */
+.tools{
+  position:sticky; top:48px; z-index:9;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  padding:8px 10px;
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter:saturate(180%) blur(12px);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid color-mix(in srgb, var(--fg) 8%, transparent);
+}
+.tools::-webkit-scrollbar{display:none}
+.search{display:flex; align-items:center; gap:8px; flex:1 1 260px; min-width:190px;
+  background:color-mix(in srgb, var(--fg) 7%, transparent); border-radius:999px; padding:0 12px; height:36px}
+.search .ico{opacity:.55; font-size:14px; transform:rotate(90deg)}
+.search input{flex:1; min-width:0; border:0; background:transparent; color:var(--fg); font:inherit; font-size:14px; outline:none}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex; gap:6px; align-items:center; overflow-x:auto; scrollbar-width:none; flex:1 1 auto}
+.chips::-webkit-scrollbar{display:none}
+@media (max-width:640px){ .tools{gap:6px} .search{flex:1 1 100%} }
+.chips select, .chip{
+  appearance:none; border:1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  background:transparent; color:var(--fg); border-radius:999px;
+  padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap;
+}
+.chips select{padding-right:26px; background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 15px,calc(100% - 9px) 15px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.chip[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.chip.clear{border-style:dashed}
+.results{padding-top:var(--gap)}
+.status{position:fixed; left:50%; transform:translateX(-50%); bottom:18px; z-index:20;
+  background:var(--fg); color:var(--bg); border-radius:999px; padding:8px 16px; font-size:13px}
+.more{display:block; margin:18px auto 40px; grid-column:1/-1}
+
+[hidden]{display:none !important}

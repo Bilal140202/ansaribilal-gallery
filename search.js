@@ -1,0 +1,212 @@
+/* Search + filters over the whole archive.
+   facets.json is one compact row per picture: [id, url, model, aspect, style].
+   Prompt words live in 8 token chunks, fetched in parallel the first time the
+   user types, so the grid stays instant for people who just want to browse. */
+(() => {
+  const q = document.getElementById('q');
+  const fModel = document.getElementById('f-model');
+  const fStyle = document.getElementById('f-style');
+  const clearBtn = document.getElementById('f-clear');
+  const grid = document.getElementById('grid');
+  const results = document.getElementById('results');
+  const status = document.getElementById('status');
+  const sentinel = document.getElementById('sentinel');
+  const endNote = document.getElementById('end');
+
+  const CHUNKS = 8;
+  let facets = null;
+  let tokens = null;          // array of token strings, aligned to facets
+  let loading = null;
+  const state = { aspect: '', q: '', model: '', style: '', shown: 0, matches: [] };
+  const PAGE = 120;
+
+  const say = (m) => {
+    status.textContent = m;
+    status.hidden = !m;
+  };
+
+  async function ensureFacets() {
+    if (facets) return facets;
+    const r = await fetch('/data/facets.json', { cache: 'force-cache' });
+    facets = await r.json();
+    const models = new Map();
+    const styles = new Map();
+    for (const f of facets) {
+      if (f[2]) models.set(f[2], (models.get(f[2]) || 0) + 1);
+      if (f[4]) styles.set(f[4], (styles.get(f[4]) || 0) + 1);
+    }
+    const fill = (sel, map, anyLabel) => {
+      const rows = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 40);
+      for (const [k, n] of rows) {
+        const o = document.createElement('option');
+        o.value = k;
+        o.textContent = `${k.replace(/-/g, ' ')} (${n.toLocaleString()})`;
+        sel.appendChild(o);
+      }
+      sel.options[0].textContent = anyLabel;
+    };
+    fill(fModel, models, 'Any model');
+    fill(fStyle, styles, 'Any style');
+    return facets;
+  }
+
+  function ensureTokens() {
+    if (tokens) return Promise.resolve(tokens);
+    if (loading) return loading;
+    // Chunks arrive in parallel; each one fills its slice and refreshes the
+    // results, so the first hits show up long before the whole index is in.
+    let loaded = 0;
+    loading = Promise.all(
+      Array.from({ length: CHUNKS }, (_, k) =>
+        fetch(`/data/tokens/${k}.json`, { cache: 'force-cache' })
+          .then((r) => r.json())
+          .then((d) => {
+            if (!tokens) tokens = new Array(facets ? facets.length : d.length * CHUNKS);
+            const per = d.length;
+            for (let i = 0; i < per; i++) tokens[k * per + i] = d[i];
+            loaded++;
+            say(loaded < CHUNKS ? `Searching… ${loaded}/${CHUNKS}` : '');
+            schedule();
+            return d;
+          })
+      )
+    );
+    return loading;
+  }
+
+  function active() { return !!(state.q || state.aspect || state.model || state.style); }
+
+  function compute() {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const out = [];
+    for (let i = 0; i < facets.length; i++) {
+      const f = facets[i];
+      if (state.model && f[2] !== state.model) continue;
+      if (state.style && f[4] !== state.style) continue;
+      if (state.aspect && f[3] !== state.aspect) continue;
+      if (words.length) {
+        if (!tokens) { /* index still arriving: show facet matches, refine later */ } else {
+        const t = tokens[i];
+        if (t === undefined) continue;
+        let ok = true;
+        for (const w of words) { if (t.indexOf(w) === -1) { ok = false; break; } }
+        if (!ok) continue;
+        }
+      }
+      out.push(f);
+    }
+    return out;
+  }
+
+  function cardFor(f) {
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = `/p/${f[0]}/`;
+    const w = f[5] || 800, h = f[6] || 800;
+    a.style.aspectRatio = `${w} / ${h}`;
+    const img = document.createElement('img');
+    img.loading = 'lazy'; img.decoding = 'async'; img.src = f[1]; img.alt = '';
+    img.width = 800; img.height = Math.round(800 * h / w);
+    img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
+    if (img.complete && img.naturalWidth > 0) img.classList.add('loaded');
+    a.appendChild(img);
+    return a;
+  }
+
+  function layout(cols) {
+    results.textContent = '';
+    const n = Math.max(2, Math.min(6, Math.round((results.clientWidth || window.innerWidth) / 230)));
+    const colEls = [];
+    const heights = [];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('div');
+      c.className = 'col';
+      results.appendChild(c);
+      colEls.push(c); heights.push(0);
+    }
+    const slice = state.matches.slice(0, cols);
+    const colW = colEls[0].clientWidth || 200;
+    for (const f of slice) {
+      let k = 0;
+      for (let i = 1; i < heights.length; i++) if (heights[i] < heights[k]) k = i;
+      const a = cardFor(f);
+      colEls[k].appendChild(a);
+      const w = f[5] || 800, h = f[6] || 800;
+      heights[k] += colW * (h / w) + 8;
+    }
+    state.shown = slice.length;
+    const more = document.createElement('button');
+    more.className = 'chip more';
+    more.type = 'button';
+    more.textContent = state.matches.length > state.shown
+      ? `Show more (${(state.matches.length - state.shown).toLocaleString()} left)`
+      : 'That is everything';
+    more.disabled = state.matches.length <= state.shown;
+    more.addEventListener('click', () => layout(state.shown + PAGE));
+    results.appendChild(more);
+  }
+
+  function render() {
+    if (!active()) {
+      results.hidden = true;
+      grid.hidden = false;
+      sentinel.hidden = false;
+      endNote.hidden = false;
+      clearBtn.hidden = true;
+      document.getElementById('count').textContent = `${document.querySelectorAll('#grid .card').length.toLocaleString()} of 19,244`;
+      return;
+    }
+    clearBtn.hidden = false;
+    state.matches = compute();
+    if (state.q && !tokens) {
+      // prompt words are still arriving; show facet matches now, refine after
+      say('Loading the prompt index…');
+    } else {
+      say('');
+    }
+    grid.hidden = true;
+    sentinel.hidden = true;
+    endNote.hidden = true;
+    results.hidden = false;
+    document.getElementById('count').textContent =
+      `${state.matches.length.toLocaleString()} match${state.matches.length === 1 ? '' : 'es'}`;
+    layout(PAGE);
+  }
+
+  let t;
+  const schedule = () => { clearTimeout(t); t = setTimeout(render, 140); };
+
+  q.addEventListener('input', () => {
+    state.q = q.value.trim();
+    if (state.q.length >= 2) ensureTokens().then(schedule);
+    schedule();
+  });
+  fModel.addEventListener('change', () => { state.model = fModel.value; ensureFacets().then(schedule); });
+  fStyle.addEventListener('change', () => { state.style = fStyle.value; ensureFacets().then(schedule); });
+  document.querySelectorAll('.chip[data-aspect]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const v = b.dataset.aspect;
+      state.aspect = state.aspect === v ? '' : v;
+      document.querySelectorAll('.chip[data-aspect]').forEach((x) =>
+        x.setAttribute('aria-pressed', String(x.dataset.aspect === state.aspect)));
+      ensureFacets().then(schedule);
+    });
+  });
+  clearBtn.addEventListener('click', () => {
+    state.q = ''; state.model = ''; state.style = ''; state.aspect = '';
+    q.value = ''; fModel.value = ''; fStyle.value = '';
+    document.querySelectorAll('.chip[data-aspect]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    render();
+  });
+
+  let rt;
+  window.addEventListener('resize', () => {
+    if (!active()) return;
+    clearTimeout(rt);
+    rt = setTimeout(() => layout(Math.max(PAGE, state.shown)), 220);
+  });
+
+  // Warm the facets in the background so the first keystroke is instant.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1500));
+  idle(() => ensureFacets().catch(() => {}));
+})();

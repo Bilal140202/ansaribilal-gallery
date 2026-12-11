@@ -7,17 +7,34 @@
 <meta name="description" content="A dense gallery of AI image prompts and the pictures they make.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="preload" href="/data/index.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=2">
 </head>
 <body>
 <header class="bar">
   <span class="brand">ansaribilal<span class="dot">.art</span></span>
   <span class="count" id="count"></span>
 </header>
+<div class="tools" id="tools">
+  <label class="search">
+    <span class="ico" aria-hidden="true">&#9906;</span>
+    <input id="q" type="search" placeholder="Search prompts and tags" autocomplete="off" enterkeyhint="search" aria-label="Search prompts and tags">
+  </label>
+  <div class="chips" role="group" aria-label="Filters">
+    <select id="f-model" aria-label="Model"><option value="">Any model</option></select>
+    <select id="f-style" aria-label="Style"><option value="">Any style</option></select>
+    <button class="chip" data-aspect="portrait" type="button">Portrait</button>
+    <button class="chip" data-aspect="square" type="button">Square</button>
+    <button class="chip" data-aspect="landscape" type="button">Landscape</button>
+    <button class="chip clear" id="f-clear" type="button" hidden>Clear</button>
+  </div>
+</div>
 <main id="grid" class="grid" aria-label="Image gallery"></main>
+<main id="results" class="grid results" aria-label="Search results" hidden></main>
+<div class="status" id="status" hidden></div>
 <div id="sentinel" class="sentinel" aria-hidden="true"></div>
 <p id="end" class="end" hidden>That's the whole gallery.</p>
 <noscript><p class="end">This gallery needs JavaScript to load images.</p></noscript>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=2" defer></script>
+<script src="/search.js?v=2" defer></script>
 </body>
 </html>
