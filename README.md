@@ -93,3 +93,49 @@ source URL and author handle for every prompt.
 If you are the author of an image and want it removed, say so and it goes: the
 picture is deleted from the dataset and the card is dropped from the catalogue.
 See the dataset README for the same commitment on the storage side.
+
+## Deploying (read this before you touch the live site)
+
+**The site is not linked to this repo.** Netlify does not watch `main`, and
+pushing changes nothing that a visitor can see. Every deploy goes in through the
+Netlify API as a file upload. If you push and walk away, your work is in the repo
+and not on the site.
+
+The deploy tool is `tools/deploy.py`. It is safe to run more than once: it hashes
+the tree, asks Netlify which files it does not already have, and uploads only
+those, so a one-line CSS change is a two-file deploy.
+
+```bash
+# 1. Pull first. The live site is whatever was deployed last, and someone else
+#    may have deployed since your clone. Deploying a stale tree deletes their work.
+git pull --rebase
+
+# 2. Build the deployable tree (data pages, post pages, blog, sitemap).
+python3 tools/gen-grid.py
+python3 tools/gen-post-pages.py
+python3 tools/gen-search-index.py
+python3 tools/gen-blog.py
+
+# 3. Deploy. The token is in the vault at
+#    /home/sandbox/.vault/netlify-access-token-44dce6/password
+python3 tools/deploy.py 100        # seconds to spend uploading in this pass
+python3 tools/deploy.py 100        # run again until it reports 0 remaining
+```
+
+`tools/deploy.py` writes `/tmp/deploy_state.json` and resumes from it, so
+re-running continues where it stopped instead of starting over. A run that
+reports `remaining 0` means every file the deploy needed is uploaded; the deploy
+then flips to `ready` within a few seconds.
+
+Afterwards, check the thing you changed with a plain `curl` against
+`https://ansaribilal-gallery.netlify.app` before saying it is live. Twice now a
+change has been in the repo and not on the site, and both times it looked fine
+locally.
+
+### Known sharp edges
+
+- The Netlify UI's zip upload wedges on this site at ~38,000 files. Use
+  `tools/deploy.py`, which uploads file by file.
+- More than ~24 parallel uploads earns HTTP 429s from Netlify. The script
+  defaults to 6 workers; leave it there and let it take a couple of minutes.
+- `data/` and `p/` are generated. Do not hand-edit them; change the generator.
