@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /data/
 
-Sitemap: https://ansaribilal.art/sitemap.xml
+Sitemap: https://ansaribilal-gallery.netlify.app/sitemap.xml
