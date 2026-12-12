@@ -6,7 +6,7 @@
 <title>Prompt studio — ansaribilal.art</title>
 <meta name="description" content="Describe the picture you want in plain words. The studio writes the prompt, using what 11,344 prompts in the archive actually say.">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body class="post studio">
 <header class="bar">
@@ -40,9 +40,10 @@
     <div class="rgrid" id="real-grid"></div>
   </section>
 
-  <p class="fineprint">This runs in your browser. Nothing is sent anywhere, there is no account and nothing to pay. The vocabulary comes from 11,344 English prompts in the archive, counted at build time; the wording is assembled here, not fetched from a model.</p>
+  <p class="fineprint">The model is Pollinations' open text endpoint: no key, no account, nothing to pay. Only the words you type are sent, nothing else. It allows one reply every 45 seconds from one connection, so when it is busy the studio writes the prompt itself, from the vocabulary of 11,344 English prompts in the archive, and says which one answered.</p>
 </main>
 <script src="/studio/compose.js?v=1"></script>
-<script src="/studio/studio.js?v=1" defer></script>
+<script src="/studio/model.js?v=1"></script>
+<script src="/studio/studio.js?v=2" defer></script>
 </body>
 </html>

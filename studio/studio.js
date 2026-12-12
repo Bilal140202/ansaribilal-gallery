@@ -1,8 +1,10 @@
-/* Prompt studio: the page around PromptCompose. Loads the learned data once,
-   writes three prompts for whatever the visitor types, and shows real prompts
-   from the archive in the same style. */
+/* Prompt studio: the page around PromptCompose and PromptModel.
+   The composer answers instantly from the archive's own vocabulary; the open
+   model (Pollinations, keyless) answers a moment later when it is available.
+   Whichever one produced what is on screen is named under the results. */
 (() => {
   const C = window.PromptCompose;
+  const M = window.PromptModel;
   const q = document.getElementById('q');
   const out = document.getElementById('out');
   const realBox = document.getElementById('real');
@@ -28,12 +30,16 @@
   ];
   const LENGTHS = [['short', 'Short'], ['standard', 'Standard'], ['detailed', 'Detailed']];
 
-  const state = { q: '', style: 'auto', shape: 'auto', target: 'any', seed: 1, lib: null, lex: null, ex: null };
+  const state = {
+    q: '', style: 'auto', shape: 'auto', target: 'any', seed: 1,
+    lib: null, lex: null, ex: null, flavour: null,
+  };
+  const modelCache = new Map();   // instruction -> {prompts, model} | {reason, at}
+  let pendingFor = null;
+  let lastModelNote = '';
   const params = new URLSearchParams(location.search);
 
-  const say = (el, text) => { el.textContent = text; };
-
-  function chipRow(box, items, current, onPick, labelOf) {
+  function chipRow(box, items, current, onPick) {
     box.textContent = '';
     for (const [value, label] of items) {
       const b = document.createElement('button');
@@ -64,16 +70,16 @@
 
   function copyText(text, btn) {
     const done = () => { btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = 'Copy'), 1500); };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(fallback);
-    } else fallback();
-    function fallback() {
+    const fallback = () => {
       const ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); done(); } catch { btn.textContent = 'Select and copy'; }
       ta.remove();
-    }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
   }
 
   function card(label, text, aspect, ratio) {
@@ -91,7 +97,7 @@
     copy.addEventListener('click', () => copyText(text, copy));
     const search = document.createElement('a');
     search.className = 'btn small';
-    search.href = `/?q=${encodeURIComponent(C.searchTerms(state.q) || text.split(',').slice(-1)[0])}`;
+    search.href = `/?q=${encodeURIComponent(C.searchTerms(state.q))}`;
     search.textContent = 'See it in the gallery';
     const meta = document.createElement('span');
     meta.className = 'card-meta';
@@ -101,11 +107,27 @@
     return el;
   }
 
-  function renderReal(flavour) {
-    if (!state.ex) return;
-    const list = state.ex[flavour] || state.ex.photo || [];
+  function paint(texts, note) {
+    const grid = document.createElement('div');
+    grid.className = 'out-grid';
+    const f = state.lib.flavours[state.flavour] || {};
+    const aspect = state.shape === 'auto' ? (f.aspect || 'portrait') : state.shape;
+    const ratio = C.RATIOS[aspect] || '3:4';
+    for (const [len, label] of LENGTHS) {
+      let text = texts[len] || texts.standard;
+      if (state.target === 'midjourney' && !/--ar/.test(text)) text += ` --ar ${ratio}`;
+      grid.appendChild(card(label, text, aspect, ratio));
+    }
+    const noteEl = document.createElement('p');
+    noteEl.className = 'out-note';
+    noteEl.textContent = note;
+    out.textContent = '';
+    out.append(noteEl, grid);
+  }
+
+  function renderReal() {
+    const list = (state.ex && state.ex[state.flavour]) || (state.ex && state.ex.photo) || [];
     if (!list.length) { realBox.hidden = true; return; }
-    // prefer the real prompts that share words with what was typed
     const toks = (state.q.toLowerCase().match(/[a-z']{3,}/g) || []).filter((t) => t.length > 3);
     const score = (it) => toks.reduce((n, t) => n + (it.p.toLowerCase().includes(t) ? 1 : 0), 0);
     const ranked = list.map((it) => [score(it), it]).sort((a, b) => b[0] - a[0]);
@@ -113,7 +135,7 @@
     if (ranked.length && ranked[0][0] > 0) {
       for (const [, it] of ranked.slice(0, 6)) picks.push(it);
     } else {
-      const start = C.hash(state.q + flavour) % list.length;
+      const start = C.hash(state.q + state.flavour) % list.length;
       for (let i = 0; i < Math.min(6, list.length); i++) picks.push(list[(start + i) % list.length]);
     }
     realGrid.textContent = '';
@@ -128,8 +150,17 @@
       a.appendChild(img);
       realGrid.appendChild(a);
     }
-    realTitle.textContent = `Real prompts from the archive in this style`;
+    realTitle.textContent = 'Real prompts from the archive in this style';
     realBox.hidden = false;
+  }
+
+  function composerNote(extra) {
+    const f = state.lib.flavours[state.flavour];
+    const base = `Written by the studio's own composer from the archive's vocabulary`;
+    const bits = [base];
+    if (f && f.label) bits.push(`read as ${f.label}${state.style === 'auto' ? ' (auto)' : ''}`);
+    if (extra) bits.push(extra);
+    return bits.join(' · ');
   }
 
   function render() {
@@ -141,39 +172,63 @@
       return;
     }
     const route = C.route(instruction, state.lib, state.lex);
-    const flavour = state.style === 'auto' ? route.best : state.style;
-    out.textContent = '';
-    const grid = document.createElement('div');
-    grid.className = 'out-grid';
-    let first = null;
-    for (const [len, label] of LENGTHS) {
-      const res = C.compose(instruction, state.lib, {
-        lex: state.lex, flavour, length: len, seed: state.seed,
+    state.flavour = state.style === 'auto' ? route.best : state.style;
+
+    const composer = {};
+    for (const [len] of LENGTHS) {
+      composer[len] = C.compose(instruction, state.lib, {
+        lex: state.lex, flavour: state.flavour, length: len, seed: state.seed,
         aspect: state.shape, model: state.target,
-      });
-      if (!first) first = res;
-      grid.appendChild(card(label, res.text, res.aspect, res.ratio));
+      }).text;
     }
-    const note = document.createElement('p');
-    note.className = 'out-note';
-    const f = state.lib.flavours[flavour];
-    note.textContent = `Read as ${f ? f.label : flavour}${state.style === 'auto' ? ' (auto)' : ''}` +
-      (f && f.model ? ` · the archive usually makes these with ${f.model}` : '') +
-      (state.target === 'midjourney' ? ' · --ar added for Midjourney' : '');
-    out.append(note, grid);
-    renderReal(flavour);
+
+    const hit = modelCache.get(instruction);
+    if (hit && hit.prompts) {
+      paint(hit.prompts, `Answered by ${hit.model} through Pollinations · free, keyless, no account · the archive composer is underneath if the model is busy`);
+    } else {
+      paint(composer, composerNote(pendingFor === instruction ? 'asking the open model now' : lastModelNote));
+      askModel(instruction);
+    }
+    renderReal();
+  }
+
+  /* One request per instruction, debounced, cached, never retried in a loop:
+     the anonymous tier allows one reply every 45 seconds per IP. */
+  let modelTimer;
+  function askModel(instruction) {
+    if (!M || instruction.length < 6) return;
+    if (pendingFor === instruction) return;
+    const hit = modelCache.get(instruction);
+    if (hit && (hit.prompts || (hit.at && Date.now() - hit.at < 60000))) return;
+    pendingFor = instruction;
+    lastModelNote = 'asking the open model now';
+    clearTimeout(modelTimer);
+    modelTimer = setTimeout(async () => {
+      const res = await M.ask(instruction, { referrer: location.hostname });
+      pendingFor = null;
+      if (res.ok) {
+        modelCache.set(instruction, { prompts: res.prompts, model: res.model });
+      } else {
+        modelCache.set(instruction, { reason: res.reason, retryAfter: res.retryAfter, at: Date.now() });
+        lastModelNote = res.reason === 'busy'
+          ? `the free model is busy (one reply every 45 seconds per IP${res.retryAfter ? `, retry in ${res.retryAfter}s` : ''})`
+          : res.reason === 'timeout' ? 'the free model took too long to answer'
+          : 'the free model could not be reached';
+      }
+      if (state.q.trim() === instruction) render();
+    }, 700);
   }
 
   let t;
   const schedule = () => { clearTimeout(t); t = setTimeout(render, 160); };
 
-  function setInstruction(value, push) {
+  function setInstruction(value) {
     state.q = value;
-    if (push) writeUrl();
+    writeUrl();
     schedule();
   }
 
-  q.addEventListener('input', () => setInstruction(q.value, true));
+  q.addEventListener('input', () => setInstruction(q.value));
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); render(); }
   });
@@ -181,7 +236,7 @@
   shuffleBtn.addEventListener('click', () => { state.seed++; writeUrl(); render(); });
 
   chipRow(exBox, EXAMPLES.map((e) => [e, e.length > 34 ? e.slice(0, 33) + '…' : e]), null, (v) => {
-    q.value = v; setInstruction(v, true); q.focus();
+    q.value = v; setInstruction(v); q.focus();
   });
 
   (async function start() {
