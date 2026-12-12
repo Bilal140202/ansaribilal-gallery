@@ -124,6 +124,13 @@ python3 tools/gen-blog.py
 
 # 3. Deploy. The token is in the vault at
 #    /home/sandbox/.vault/netlify-access-token-44dce6/password
+#
+#    That path only exists in the sandbox where it was first used. Instinct's
+#    vault also holds a short-lived Netlify personal access token made on
+#    2026-12-12 for this site: "Netlify deploy token (ansaribilal-gallery,
+#    expires 2026-12-19)". It expires 19 Dec 2026, so make a fresh one in the
+#    Netlify UI (User settings > Applications > Personal access tokens) when it
+#    lapses. Never commit a token to this repo.
 python3 tools/deploy.py 100        # seconds to spend uploading in this pass
 python3 tools/deploy.py 100        # run again until it reports 0 remaining
 ```
