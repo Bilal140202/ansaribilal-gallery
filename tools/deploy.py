@@ -38,6 +38,14 @@ if not os.path.exists(MANIFEST):
 man = json.load(open(MANIFEST))
 
 if not os.path.exists(STATE):
+    import subprocess
+    for cand in (os.path.join(ROOT, 'tools', 'sync.py'), '/tmp/site/tools/sync.py'):
+        if os.path.exists(cand):
+            print('reconciling with the live tree before publishing', flush=True)
+            rc = subprocess.call([sys.executable, cand])
+            if rc != 0:
+                sys.exit('sync stopped the publish: resolve the lines above, then run again')
+            break
     dep = api(f'/sites/{SID}/deploys', json.dumps({'files': man}).encode())
     json.dump({'deploy_id': dep['id'], 'required': dep.get('required', []), 'uploaded': []}, open(STATE, 'w'))
     print('deploy', dep['id'], 'state', dep['state'], 'required', len(dep.get('required', [])), flush=True)
