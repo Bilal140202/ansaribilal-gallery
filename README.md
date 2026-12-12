@@ -4,7 +4,13 @@ A dense, image-first gallery of AI image prompts, built to feel like Pinterest: 
 masonry grid, no chrome competing with the pictures, lazy loading, infinite scroll,
 and a first paint that is mostly images on a phone.
 
-This is the v1 homepage. Search, filters and individual image pages come next.
+## What this is
+
+Every picture in this archive opens as its own page with the prompt that produced it, a copy button, a download and a link to the original where one still exists. The pictures are copied onto storage I control, because a lot of the source links had died and some files had been re-encoded.
+
+22,214 distinct prompts. 19,723 of them ever had a picture. 479 lost their source picture for good and are not shown. 19,244 are on the site now, from 18,420 image files. 2,491 never had one.
+
+Live: https://ansaribilal.art
 
 ## What is live
 
