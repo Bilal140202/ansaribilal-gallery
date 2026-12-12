@@ -1,5 +1,7 @@
 /* post page: copy, download, back-to-grid scroll restore, related strip */
 (() => {
+  // Same cache-buster as app.js: the related strip reads the same cached shard.
+  const DATA_V = '20261212-1';
   const P = window.__P || {};
   const note = document.getElementById('note');
   const say = (m) => { note.textContent = m; clearTimeout(say.t); say.t = setTimeout(() => (note.textContent = ''), 2500); };
@@ -91,7 +93,7 @@
     .catch(() => { promptEl.textContent = 'Could not load the prompt.'; });
 
   if (rel && Number.isInteger(P.shard)) {
-    fetch(`/data/p${P.shard}.json`, { cache: 'force-cache' })
+    fetch(`/data/p${P.shard}.json?v=${DATA_V}`, { cache: 'force-cache' })
       .then((r) => (r.ok ? r.json() : []))
       .then((items) => {
         const self = items.find((x) => x.i === P.id);

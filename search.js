@@ -3,6 +3,9 @@
    Prompt words live in 8 token chunks, fetched in parallel the first time the
    user types, so the grid stays instant for people who just want to browse. */
 (() => {
+  // Same cache-buster as app.js: /data/* is immutable for a year, and an old
+  // cached facets.json renders search results with no pictures.
+  const DATA_V = '20261212-1';
   const q = document.getElementById('q');
   const fModel = document.getElementById('f-model');
   const fStyle = document.getElementById('f-style');
@@ -45,7 +48,7 @@
 
   async function ensureFacets() {
     if (facets) return facets;
-    const r = await fetch('/data/facets.json', { cache: 'force-cache' });
+    const r = await fetch(`/data/facets.json?v=${DATA_V}`, { cache: 'force-cache' });
     facets = await r.json();
     const models = new Map();
     const styles = new Map();
@@ -98,7 +101,7 @@
     const box = document.getElementById('collections');
     if (!box) return;
     try {
-      const list = await fetch('/data/collections.json', { cache: 'force-cache' }).then((r) => r.json());
+      const list = await fetch(`/data/collections.json?v=${DATA_V}`, { cache: 'force-cache' }).then((r) => r.json());
       if (!list.length) return;
       for (const c of list) {
         const a = document.createElement('a');

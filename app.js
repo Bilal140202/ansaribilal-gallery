@@ -2,6 +2,10 @@
    Loads /data/index.json, then /data/p<N>.json page by page, and lays the
    cards out in CSS flex columns with the shortest column first. */
 (() => {
+  // /data/* is served with a one-year immutable cache, so a browser that
+  // cached an older p<N>.json kept showing skeleton tiles forever. Bump this
+  // string whenever the data pages change.
+  const DATA_V = '20261212-1';
   const grid = document.getElementById('grid');
   const sentinel = document.getElementById('sentinel');
   const endNote = document.getElementById('end');
@@ -74,7 +78,7 @@
     if (state.loading || state.done) return;
     state.loading = true;
     try {
-      const res = await fetch(`/data/p${state.next}.json`, { cache: 'force-cache' });
+      const res = await fetch(`/data/p${state.next}.json?v=${DATA_V}`, { cache: 'force-cache' });
       if (!res.ok) throw new Error(res.status);
       const items = await res.json();
       for (const it of items) addCard(it);
@@ -108,7 +112,7 @@
       state.done = false;
       (async () => {
         for (let p = 0; p < have; p++) {
-          const res = await fetch(`/data/p${p}.json`, { cache: 'force-cache' });
+          const res = await fetch(`/data/p${p}.json?v=${DATA_V}`, { cache: 'force-cache' });
           const items = await res.json();
           for (const it of items) addCard(it);
           state.next = p + 1;
@@ -119,7 +123,7 @@
 
   (async function start() {
     buildColumns();
-    const meta = await fetch('/data/index.json').then((r) => r.json());
+    const meta = await fetch(`/data/index.json?v=${DATA_V}`).then((r) => r.json());
     state.pages = meta.pages;
     state.total = meta.total;
     let restore = 0;
