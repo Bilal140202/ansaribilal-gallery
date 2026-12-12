@@ -128,7 +128,7 @@ reports `remaining 0` means every file the deploy needed is uploaded; the deploy
 then flips to `ready` within a few seconds.
 
 Afterwards, check the thing you changed with a plain `curl` against
-`https://ansaribilal-gallery.netlify.app` before saying it is live. Twice now a
+`https://ansaribilal.art` before saying it is live. Twice now a
 change has been in the repo and not on the site, and both times it looked fine
 locally.
 
