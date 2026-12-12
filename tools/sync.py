@@ -82,7 +82,17 @@ def fetch(rel):
 
 def main():
     deploy_id, live = live_files()
-    snap = json.load(open(SNAPSHOT)) if os.path.exists(SNAPSHOT) else {}
+    saved = json.load(open(SNAPSHOT)) if os.path.exists(SNAPSHOT) else {}
+    snap = saved.get('files', saved) if isinstance(saved, dict) else {}
+    last = saved.get('deploy_id') if isinstance(saved, dict) else None
+
+    if last and last == deploy_id:
+        print('live deploy %s is the one this publisher made: nobody else has '
+              'published since, so every local change is ours' % deploy_id)
+        json.dump({'deploy_id': deploy_id, 'files': live}, open(SNAPSHOT, 'w'))
+        return 0
+    print('live deploy %s differs from our last publish %s: reconciling'
+          % (deploy_id, last))
     print('live deploy %s: %d files, snapshot: %d files' % (deploy_id, len(live), len(snap)))
 
     taken, conflicts, deleted, unchanged = [], [], [], 0
@@ -120,7 +130,7 @@ def main():
         print('  GONE FROM LIVE %s (in the snapshot, not in the live deploy)' % rel)
 
     if not conflicts and not deleted:
-        json.dump(live, open(SNAPSHOT, 'w'))
+        json.dump({'deploy_id': deploy_id, 'files': live}, open(SNAPSHOT, 'w'))
         print('clean: local tree now matches live everywhere the snapshot agrees')
         return 0
     print('stopping before publish: resolve the lines above by hand')
