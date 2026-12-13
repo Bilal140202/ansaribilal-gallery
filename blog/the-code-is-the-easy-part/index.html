@@ -29,25 +29,21 @@
   <article class="piece">
     <h1>The code is the easy part now</h1>
     <p class="stamp"><time datetime="2026-12-13">13 December 2026</time></p>
-<p>I build Android apps. I don&#x27;t write the code by hand, an AI agent does, and that part is now genuinely easy. What isn&#x27;t easy, and what nobody mentions when they say AI can build your app, is everything between a working build and a stranger installing it.</p>
+<p>I build Android apps. I don&#x27;t write the code by hand, an AI agent does, and that part is now genuinely easy. What isn&#x27;t easy is everything between a working build and a stranger installing it.</p>
 <p>I have a few apps out: a volume booster that raises the phone&#x27;s own media output, an offline notes app, an AI agent browser. They are all direct APK downloads from my own site, because I don&#x27;t have a Play Store account. That one decision moves the whole hard part of the job.</p>
-<h2>The keystore is the app</h2>
-<p>Android only installs an update if it is signed with the same key as the copy already on the phone. Lose the keystore and you haven&#x27;t lost a file, you&#x27;ve lost the ability to ever update that app on anyone&#x27;s device. So the first thing I do on a new project is generate it, and the second is back it up somewhere that isn&#x27;t the repo. Mine live in a password manager plus one offline copy.</p>
+<h2>Two things you cannot lose</h2>
+<p>Android only installs an update if it is signed with the same key as the copy already on the phone. Lose the keystore and you haven&#x27;t lost a file, you&#x27;ve lost the ability to ever update that app on anyone&#x27;s device. So the first thing I do on a new project is generate it, and the second is back it up somewhere that isn&#x27;t the repo.</p>
 <p>Signing is two commands:</p>
 <pre><code>keytool -genkeypair -v -keystore release.jks -alias app -keyalg RSA -keysize 2048 -validity 10000
 apksigner sign --ks release.jks --out app-release.apk app-release-unsigned.apk</code></pre>
-<p>Then check it with <code>apksigner verify --print-certs app-release.apk</code>. If that says verified, the file will install.</p>
-<h2>The version number is a promise</h2>
-<p><code>versionCode</code> has to go up with every release. It is the only thing Android compares. I forgot it once and spent twenty minutes convinced the build was broken, when the phone was just refusing to replace the copy it already had. Now the version lives in one file and the release script reads it from there.</p>
-<h2>Shipping is one file and one page</h2>
-<p>A GitHub Release gives you a permanent URL and a download count for free, and it doesn&#x27;t care what your app does. The page on my site is a list of those links with the version and the date next to each one. That is the whole store. I also put a SHA256SUMS file next to every APK, because it costs nothing and it lets anyone check the file they got.</p>
+<p>Then <code>apksigner verify --print-certs app-release.apk</code>. If that says verified, the file will install.</p>
+<p>The other thing you cannot lose is the version number. <code>versionCode</code> has to go up with every release, because it is the only thing Android compares. I forgot it once and spent twenty minutes convinced the build was broken, when the phone was just refusing to replace the copy it already had. Now the version lives in one file and the release script reads it from there.</p>
 <h2>What the person installing it sees</h2>
-<p>They tap a link and Chrome says the file might be harmful, because it came from outside the Play Store. Then Android asks them to allow installs from that app. Then Play Protect may say it has never seen this app before. None of that is a bug and none of it can be turned off from my side. The only thing I can do is write those three steps down, in order, above the download link.</p>
-<h2>The one permission that buys trust</h2>
-<p>Android enforces permissions in the manifest, so a claim like &quot;this app has no internet permission&quot; is checkable, not a promise. The volume booster has no internet permission at all. It cannot send anything anywhere. That is a stronger statement than any privacy policy I could write, and it is the reason I take the network permission out of anything that does not genuinely need it.</p>
-<h2>What&#x27;s left when the code is free</h2>
-<p>Signing keys, version numbers, a page with honest install steps, a checksum file. None of it is programming. All of it decides whether the thing you built ever runs on a phone that isn&#x27;t yours.</p>
-<p>The code is the easy part now. The rest is the app.</p>
+<p>They tap a link and Chrome says the file might be harmful, because it came from outside the Play Store. Then Android asks them to allow installs from that app. Then Play Protect may say it has never seen this app before. None of that is a bug and none of it can be turned off from my side, so the only thing I can do is write those three steps down, in order, above the download link.</p>
+<p>A GitHub Release gives the file a permanent URL and a download count for free, and a SHA256SUMS file next to the APK costs nothing and lets anyone check what they got. That is the whole store: a page of links, the version and date next to each one, and the install steps above them.</p>
+<h2>Take the permission out</h2>
+<p>Android enforces permissions in the manifest, so a claim like "this app has no internet permission" is checkable, not a promise. The volume booster has no internet permission at all. It cannot send anything anywhere.</p>
+<p>I would rather ship one app that cannot phone home than ten that promise not to.</p>
     <p class="stamp end-note">The apps are at <a href="https://ansaribilal.com/apps/">ansaribilal.com/apps</a>.</p>
   </article>
 </main>
