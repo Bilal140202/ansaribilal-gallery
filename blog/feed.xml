@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Writing — ansaribilal.art</title>
+  <subtitle>First-person notes on building and shipping software. By Ansari Bilal.</subtitle>
+  <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
+  <link href="https://ansaribilal.art/blog/"/>
+  <id>https://ansaribilal.art/blog/</id>
+  <updated>2026-12-13T14:56:00+05:30</updated>
+  <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>The scheduler is the part that breaks</title>
+    <link href="https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/"/>
+    <id>https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/</id>
+    <updated>2026-12-13T14:56:00+05:30</updated>
+    <published>2026-12-13T14:56:00+05:30</published>
+    <summary>Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&amp;#x27;t own.</summary>
+  </entry>
+  <entry>
+    <title>The code is the easy part now</title>
+    <link href="https://ansaribilal.art/blog/the-code-is-the-easy-part/"/>
+    <id>https://ansaribilal.art/blog/the-code-is-the-easy-part/</id>
+    <updated>2026-12-13T09:30:00+05:30</updated>
+    <published>2026-12-13T09:30:00+05:30</published>
+    <summary>I build Android apps. I don&amp;#x27;t write the code by hand, an AI agent does, and that part is now genuinely easy.</summary>
+  </entry>
+  <entry>
+    <title>I had 19,244 pictures and couldn&amp;#x27;t find a single one</title>
+    <link href="https://ansaribilal.art/blog/why-i-built-this/"/>
+    <id>https://ansaribilal.art/blog/why-i-built-this/</id>
+    <updated>2026-12-12T09:00:00+05:30</updated>
+    <published>2026-12-12T09:00:00+05:30</published>
+    <summary>Writing a prompt is a stupid amount of work for something that ends up looking like a sentence. You type a paragraph, you get something close, you change f</summary>
+  </entry>
+</feed>
