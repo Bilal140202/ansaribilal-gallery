@@ -98,6 +98,21 @@ index = f'''<!doctype html>
 </html>
 '''
 os.makedirs(f'{SITE}/blog', exist_ok=True)
+# This script was written for the first post. Later posts were added by hand,
+# so writing the index blindly would drop them. Keep every entry already in the
+# index, add this one if it is missing, newest first.
+existing = ''
+if os.path.exists(f'{SITE}/blog/index.html'):
+    existing = open(f'{SITE}/blog/index.html').read()
+items = re.findall(r'<li>.*?</li>', existing, re.S)
+new_item = f'''      <li>
+        <a href="/blog/{SLUG}/">{esc(title)}</a>
+        <span class="stamp">{DATE_HUMAN}</span>
+      </li>'''
+if f'/blog/{SLUG}/' not in existing:
+    items.insert(0, new_item)
+if items:
+    index = re.sub(r'<ul class="posts">.*?</ul>', '<ul class="posts">\n' + '\n'.join(items) + '\n    </ul>', index, flags=re.S)
 open(f'{SITE}/blog/index.html', 'w').write(index)
 
 # projects page
@@ -163,7 +178,12 @@ notfound = '''<!doctype html>
 open(f'{SITE}/404.html', 'w').write(notfound)
 
 # sitemap + robots
-urls = [f'{BASE}/', f'{BASE}/blog/', f'{BASE}/blog/{SLUG}/', f'{BASE}/projects/']
+urls = [f'{BASE}/', f'{BASE}/blog/', f'{BASE}/projects/']
+# Every blog post that actually exists on disk, not just this script's own.
+if os.path.isdir(f'{SITE}/blog'):
+    for entry in sorted(os.listdir(f'{SITE}/blog')):
+        if os.path.exists(f'{SITE}/blog/{entry}/index.html'):
+            urls.insert(2, f'{BASE}/blog/{entry}/')
 for p in range(193):
     pass
 ids = []
