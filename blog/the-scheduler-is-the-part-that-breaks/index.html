@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The scheduler is the part that breaks — ansaribilal.art</title>
+<meta name="description" content="Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&#x27;t own.">
+<link rel="canonical" href="https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="The scheduler is the part that breaks">
+<meta property="og:description" content="Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&#x27;t own.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The scheduler is the part that breaks">
+<meta name="twitter:description" content="Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&#x27;t own.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=2">
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>The scheduler is the part that breaks</h1>
+    <p class="stamp"><time datetime="2026-12-13">13 December 2026</time></p>
+<p>Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&#x27;t own.</p>
+<p>I run a few scheduled pipelines: render a video, upload it, publish a post. None of them are clever. All of them have been down at some point this month, and not one of those outages was the code being wrong. They were all the scheduler.</p>
+<h2>A cron line is not a promise</h2>
+<p>GitHub&#x27;s scheduler is best effort. Runs get delayed, and the delay is worst at the top of the hour, because that is when everyone schedules things. If a job must be finished by nine, do not schedule it at nine. Schedule it earlier and check the clock inside the job, so the job can decide whether there is still time to do the work.</p>
+<h2>Schedules quietly switch themselves off</h2>
+<p>In a public repository, GitHub disables a scheduled workflow after 60 days without a commit. Nothing about the repository looks different afterwards. The workflow still exists, it still says it runs every hour, and it does nothing. The only way to notice is to look at the run history and see it stopped in November.</p>
+<p>The fix is boring: something in the repository has to change now and then. A run that writes a small state file back to the repo does both jobs at once, because the commit keeps the schedule alive and the state file tells the next run what it already did.</p>
+<h2>A failure emails the wrong person</h2>
+<p>A failed scheduled run sends mail to whoever last edited the cron line in the workflow file. That is a detail worth knowing, because it is rarely the person who needs to act, and if that account is one you made for side projects, the mail goes somewhere you never read. I have four of those addresses. I found three days of silence in one of them.</p>
+<p>So the job should shout somewhere you actually look, and it should say what happened in the subject line, not just that something failed.</p>
+<h2>Secrets do not follow forks</h2>
+<p>Anything triggered from a fork runs without your secrets. The workflow either fails in a confusing way or, worse, half-runs and leaves a state file saying it succeeded. If a pipeline needs a key, it should refuse to start without one rather than doing part of the work.</p>
+<h2>Small, idempotent, and honest about what it did</h2>
+<p>One unit of work per run. A state file that records what was done. A check at the top: did I already do this? A retry should be safe, because you will retry, and you will retry at the worst moment.</p>
+<p>And log the outcome in the place the next run reads. A pipeline that only reports to a log nobody opens is a pipeline that is down and pretending.</p>
+<h2>The free tier is not the expensive part</h2>
+<p>Public repositories do not spend Actions minutes, so a scheduled job there is genuinely free. Private ones do. When the bill does show up, it is usually not the job you meant to run, it is the retry loop you did not notice, or a matrix that ran twelve times because a variable was empty.</p>
+<h2>What I check now</h2>
+<p>Does the schedule still fire? Is the last run green? Did the last run leave the state file I expect? Is the output actually published, checked from outside rather than from the run&#x27;s own log?</p>
+<p>Four questions, once a day, and they catch almost everything. The code was never the hard part. The plumbing is what decides whether anything happens at all.</p>
+    <p class="stamp end-note">The prompts are at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
