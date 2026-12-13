@@ -1,4 +1,4 @@
-import json, os, html, re
+import json, os, html, re, sys
 
 SITE = '/tmp/site'
 BASE = 'https://ansaribilal.art'
@@ -60,7 +60,15 @@ HEAD = '''<!doctype html>
 '''
 
 os.makedirs(f'{SITE}/blog/{SLUG}', exist_ok=True)
-with open(f'{SITE}/blog/{SLUG}/index.html', 'w') as f:
+# Never overwrite a post page that is already live unless --force is passed:
+# this script builds one post from /tmp/post.md, and a stale /tmp/post.md
+# would silently replace a published page with the wrong article.
+_target = f'{SITE}/blog/{SLUG}/index.html'
+_write_post = not (os.path.exists(_target) and '--force' not in sys.argv)
+if not _write_post:
+    print(f'skipping {_target}: already exists (pass --force to overwrite)')
+if _write_post:
+  with open(f'{SITE}/blog/{SLUG}/index.html', 'w') as f:
     f.write(HEAD.format(title=esc(title), desc=desc, canon=f'{BASE}/blog/{SLUG}/',
                         date=DATE, human=DATE_HUMAN, body=body))
 
