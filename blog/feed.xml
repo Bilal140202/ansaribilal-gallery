@@ -5,14 +5,22 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-13T14:56:00+05:30</updated>
+  <updated>2026-12-16T09:45:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>I counted every title in my prompt archive</title>
+    <link href="https://ansaribilal.art/blog/i-counted-every-title-in-my-prompt-archive/"/>
+    <id>https://ansaribilal.art/blog/i-counted-every-title-in-my-prompt-archive/</id>
+    <updated>2026-12-16T09:45:00+05:30</updated>
+    <published>2026-12-16T09:45:00+05:30</published>
+    <summary>I counted every entry in my prompt archive: 19,244 titles, 41% cut short, 16,318 distinct, and 303 with no title at all.</summary>
+  </entry>
   <entry>
     <title>The scheduler is the part that breaks</title>
     <link href="https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/"/>
     <id>https://ansaribilal.art/blog/the-scheduler-is-the-part-that-breaks/</id>
     <updated>2026-12-13T14:56:00+05:30</updated>
     <published>2026-12-13T14:56:00+05:30</published>
-    <summary>Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&amp;#x27;t own.</summary>
+    <summary>Everyone talks about the model. The thing that decides whether any of my automation actually runs is a cron line and a machine I don&#x27;t own.</summary>
   </entry>
 </feed>
