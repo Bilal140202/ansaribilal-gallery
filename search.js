@@ -89,9 +89,9 @@
         fetch(`/data/tokens/${k}.json`, { cache: 'force-cache' })
           .then((r) => r.json())
           .then((d) => {
-            if (!tokens) tokens = new Array(facets ? facets.length : d.length * CHUNKS);
-            const per = d.length;
-            for (let i = 0; i < per; i++) tokens[k * per + i] = d[i];
+            const stride = Math.ceil(((facets ? facets.length : 0) || d.length * CHUNKS) / CHUNKS);
+            if (!tokens) tokens = new Array(facets ? facets.length : stride * CHUNKS);
+            for (let i = 0; i < d.length; i++) tokens[k * stride + i] = d[i];
             loaded++; chunksIn = loaded;
             say(loaded < CHUNKS ? `Searching… ${loaded}/${CHUNKS}` : '');
             schedule();
@@ -251,7 +251,7 @@
   q.addEventListener('input', () => {
     state.q = q.value.trim();
     writeUrl();
-    if (state.q.length >= 2) ensureTokens().then(schedule);
+    if (state.q.length >= 2) ensureFacets().then(ensureTokens).then(schedule);
     schedule();
   });
   fModel.addEventListener('change', () => { state.model = fModel.value; writeUrl(); ensureFacets().then(schedule); });
@@ -293,7 +293,7 @@
         fStyle.value = state.style || '';
         document.querySelectorAll('.chip[data-aspect]').forEach((x) =>
           x.setAttribute('aria-pressed', String(x.dataset.aspect === state.aspect)));
-        if (state.q.length >= 2) ensureTokens().then(schedule);
+        if (state.q.length >= 2) ensureFacets().then(ensureTokens).then(schedule);
         schedule();
       });
     }
