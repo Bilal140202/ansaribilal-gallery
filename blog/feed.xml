@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-16T09:45:00+05:30</updated>
+  <updated>2026-12-17T09:45:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>Searching nineteen thousand prompts without a database</title>
+    <link href="https://ansaribilal.art/blog/search-without-a-database/"/>
+    <id>https://ansaribilal.art/blog/search-without-a-database/</id>
+    <updated>2026-12-17T09:45:00+05:30</updated>
+    <published>2026-12-17T09:45:00+05:30</published>
+    <summary>No server, no database: the search on ansaribilal.art is a handful of JSON files, a substring check and 9 MB of prompt text fetched on the second keystroke.</summary>
+  </entry>
   <entry>
     <title>I counted every title in my prompt archive</title>
     <link href="https://ansaribilal.art/blog/i-counted-every-title-in-my-prompt-archive/"/>
