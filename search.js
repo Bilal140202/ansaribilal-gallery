@@ -67,6 +67,13 @@
       sel.options[0].textContent = anyLabel;
     };
     fill(fModel, models, 'Any model');
+    const unrecorded = facets.filter((f) => !f[2]).length;
+    if (unrecorded) {
+      const o = document.createElement('option');
+      o.value = '__none';
+      o.textContent = `Not recorded (${unrecorded.toLocaleString()})`;
+      fModel.appendChild(o);
+    }
     fill(fStyle, styles, 'Any style');
     return facets;
   }
@@ -133,7 +140,7 @@
     const out = [];
     for (let i = 0; i < facets.length; i++) {
       const f = facets[i];
-      if (state.model && f[2] !== state.model) continue;
+      if (state.model === '__none') { if (f[2]) continue; } else if (state.model && f[2] !== state.model) continue;
       if (state.style && f[4] !== state.style) continue;
       if (state.aspect && f[3] !== state.aspect) continue;
       if (words.length) {
@@ -229,6 +236,11 @@
     const cEl = document.getElementById('count');
     cEl.hidden = false;
     cEl.textContent = `${state.matches.length.toLocaleString()} match${state.matches.length === 1 ? '' : 'es'}`;
+    if (state.q && tokens) {
+      let withText = 0;
+      for (const t of tokens) if (t) withText++;
+      cEl.textContent += ` · prompt text is recorded for ${withText.toLocaleString()} of ${facets.length.toLocaleString()} pictures`;
+    }
     layout(PAGE);
   }
 
