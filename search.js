@@ -266,8 +266,8 @@
     if (state.q && tokens && chunksIn >= CHUNKS) {
       let withText = 0;
       for (const t of tokens) if (t) withText++;
-      cEl.textContent += ` · prompt text is recorded for ${withText.toLocaleString()} of ${facets.length.toLocaleString()} pictures`;
-      if (titleIds.size) cEl.textContent += ` · ${titleIds.size.toLocaleString()} of these matched on the title, not the prompt`;
+      if (titleIds.size) cEl.textContent += ` · ${titleIds.size.toLocaleString()} matched on the title, not the prompt`;
+      cEl.textContent += ` · prompt text for ${withText.toLocaleString()} of ${facets.length.toLocaleString()}`;
     }
     layout(PAGE);
   }
