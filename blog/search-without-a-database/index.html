@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Searching nineteen thousand prompts without a database — ansaribilal.art</title>
+<meta name="description" content="No server, no database: the search on ansaribilal.art is a handful of JSON files, a substring check and 9 MB of prompt text fetched on the second keystroke.">
+<link rel="canonical" href="https://ansaribilal.art/blog/search-without-a-database/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/search-without-a-database/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="Searching nineteen thousand prompts without a database">
+<meta property="og:description" content="No server, no database: the search on ansaribilal.art is a handful of JSON files, a substring check and 9 MB of prompt text fetched on the second keystroke.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Searching nineteen thousand prompts without a database">
+<meta name="twitter:description" content="No server, no database: the search on ansaribilal.art is a handful of JSON files, a substring check and 9 MB of prompt text fetched on the second keystroke.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Searching nineteen thousand prompts without a database", "description": "No server, no database: the search on ansaribilal.art is a handful of JSON files, a substring check and 9 MB of prompt text fetched on the second keystroke.", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "url": "https://ansaribilal.art/blog/search-without-a-database/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/search-without-a-database/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>Searching nineteen thousand prompts without a database</h1>
+    <p class="stamp"><time datetime="2026-12-17">17 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>There is no server behind the search on ansaribilal.art. No index service, no database, no API. The whole thing is a handful of JSON files and a few hundred lines of JavaScript, and it works because 19,244 rows is still a small number.</p>
+<p>Here is what actually ships.</p>
+<h2>What replaces a database</h2>
+<p>`facets.json` is one row per picture: id, image url, model, aspect, style, width, height. All 19,244 rows together are 2.79 MB, and it is the file that makes the filters work.</p>
+<p>The prompt words live somewhere else, in eight files under `/data/tokens/`, about 2,400 rows each and 6.9 MB in total. Row 4,000 in the token file is the searchable text of row 4,000 in `facets.json`, and nothing but that position connects them.</p>
+<p>`collections.json` is 1.9 KB and holds the twenty collection tiles. `index.json` is 42 bytes: how many pages of pictures there are, how many per page, how many in total.</p>
+<h2>The first keystroke is free, the second one is not</h2>
+<p>Nothing loads the prompt text until someone types two characters. One character filters nothing, so the 6.9 MB stays on disk until it can do any work. Most people who open the site scroll the grid and never type, and they never pay for the search.</p>
+<p>From the second character the eight token files are fetched in parallel. Each one fills its slice of the array and triggers a re-render, so the first matches appear while the rest are still arriving. A status line counts them off, "Searching… 3/8", so a slow first query does not look like a dead page.</p>
+<h2>Matching is indexOf and nothing else</h2>
+<p>The query is lowercased, split on spaces, and every word has to appear somewhere in the row's text. That is the whole algorithm: `indexOf(w) === -1` and skip. No stemming, no synonyms, no ranking. "premium portrait" finds the rows containing both substrings, in the order the rows were generated.</p>
+<p>It also means the search is literal in a way people do not expect. A plural does not find the singular. A word in the middle of a long prompt is found, a word that was cut off when the title was clipped is not, because that text was never in the row.</p>
+<h2>The rows with no words in them</h2>
+<p>1,170 of the 19,244 token rows are empty strings. Those items are in the grid, they open, they have their own page, and no search will ever return them. They are not broken, they are invisible, which is the worse of the two.</p>
+<p>The filters have a similar gap. 7,737 rows have no model recorded at all, against 8,383 for GPT Image, 2,051 for Nanobanana and 510 for Midjourney. So the model dropdown has an empty option in it, and picking any model excludes the 40% that have none recorded.</p>
+<h2>The cache-buster is a string I bump by hand</h2>
+<p>Everything under `/data/` is served with `max-age=31536000, immutable`, a year, which is the right call for files that only change when the data is regenerated. `app.js` gets four hours, so the code can be fixed faster than the data. The gap is that a browser holding an old `facets.json` will pair it with a fresh token file and draw results with no pictures in them. The `?v=` string is what stops that, and it is typed by hand into two files whenever the data is rebuilt. Nothing checks that the two agree.</p>
+<h2>What this costs</h2>
+<p>Nine megabytes of JSON for the full search, none of it until someone types. No server, no query cost, no cold start. Regenerating the index is a script that writes files, which means a mistake is recoverable by running it again.</p>
+<p>The 1,170 empty rows are the part I would fix first. They are the only failure here that says nothing when it happens: the item exists, it renders, and the search simply never mentions it.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
