@@ -92,7 +92,7 @@
             if (!tokens) tokens = new Array(facets ? facets.length : d.length * CHUNKS);
             const per = d.length;
             for (let i = 0; i < per; i++) tokens[k * per + i] = d[i];
-            loaded++;
+            loaded++; chunksIn = loaded;
             say(loaded < CHUNKS ? `Searching… ${loaded}/${CHUNKS}` : '');
             schedule();
             return d;
@@ -236,7 +236,7 @@
     const cEl = document.getElementById('count');
     cEl.hidden = false;
     cEl.textContent = `${state.matches.length.toLocaleString()} match${state.matches.length === 1 ? '' : 'es'}`;
-    if (state.q && tokens) {
+    if (state.q && tokens && chunksIn >= CHUNKS) {
       let withText = 0;
       for (const t of tokens) if (t) withText++;
       cEl.textContent += ` · prompt text is recorded for ${withText.toLocaleString()} of ${facets.length.toLocaleString()} pictures`;
@@ -244,6 +244,7 @@
     layout(PAGE);
   }
 
+  let chunksIn = 0;
   let t;
   const schedule = () => { clearTimeout(t); t = setTimeout(render, 140); };
 
