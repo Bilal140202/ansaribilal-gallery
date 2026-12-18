@@ -93,27 +93,47 @@
     .catch(() => { promptEl.textContent = 'Could not load the prompt.'; });
 
   if (rel && Number.isInteger(P.shard)) {
-    fetch(`/data/p${P.shard}.json?v=${DATA_V}`, { cache: 'force-cache' })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((items) => {
-        const self = items.find((x) => x.i === P.id);
-        const cat = self ? self.c : '';
-        const others = items.filter((x) => x.i !== P.id);
-        const same = cat ? others.filter((x) => x.c === cat) : [];
-        const pick = [...same, ...others.filter((x) => !same.includes(x))].slice(0, 12);
-        if (!pick.length) { rel.closest('.related').hidden = true; return; }
-        const frag = document.createDocumentFragment();
-        for (const it of pick) {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = `/p/${it.i}/`;
-          a.style.aspectRatio = `${it.w || 800} / ${it.h || 800}`;
-          const img = document.createElement('img');
-          img.loading = 'lazy'; img.decoding = 'async'; img.src = it.u; img.alt = it.a || '';
-          a.appendChild(img); frag.appendChild(a);
-        }
-        rel.appendChild(frag);
+    const drawStrip = (pick) => {
+      if (!pick.length) { rel.closest('.related').hidden = true; return; }
+      const frag = document.createDocumentFragment();
+      for (const it of pick) {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.href = `/p/${it.i}/`;
+        a.style.aspectRatio = `${it.w || 800} / ${it.h || 800}`;
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async'; img.src = it.u; img.alt = it.a || '';
+        a.appendChild(img); frag.appendChild(a);
+      }
+      rel.appendChild(frag);
+    };
+    // Fallback: the original shard-order strip. Runs when a neighbour file is
+    // missing or empty, so the page renders exactly as it always has.
+    const shardStrip = () => {
+      fetch(`/data/p${P.shard}.json?v=${DATA_V}`, { cache: 'force-cache' })
+        .then((r) => (r.ok ? r.json() : []))
+        .then((items) => {
+          const self = items.find((x) => x.i === P.id);
+          const cat = self ? self.c : '';
+          const others = items.filter((x) => x.i !== P.id);
+          const same = cat ? others.filter((x) => x.c === cat) : [];
+          drawStrip([...same, ...others.filter((x) => !same.includes(x))].slice(0, 12));
+        })
+        .catch(() => { rel.closest('.related').hidden = true; });
+    };
+    // Nearest neighbours by perceptual hash, built at build time
+    // (tools/build-related.py). Same collection only, never padded.
+    fetch(`/data/r/${P.id}.json`, { cache: 'force-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((near) => {
+        // A missing file means the table has not been built or deployed yet:
+        // fall back to the old strip. An empty list means the build found no
+        // close relative in the same collection, so the strip stays short or
+        // hidden rather than being padded.
+        if (Array.isArray(near)) {
+          drawStrip(near.map((n) => ({ i: n[0], u: n[1], w: n[2], h: n[3], a: n[4] })));
+        } else { shardStrip(); }
       })
-      .catch(() => { rel.closest('.related').hidden = true; });
+      .catch(shardStrip);
   }
 })();
