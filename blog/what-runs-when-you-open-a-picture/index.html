@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What runs when you open one picture — ansaribilal.art</title>
+<meta name="description" content="A picture page on ansaribilal.art is 4.7 KB of HTML, and everything you see arrives afterwards. What the page does when you open one, and the part of it that is guesswork.">
+<link rel="canonical" href="https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="What runs when you open one picture">
+<meta property="og:description" content="A picture page on ansaribilal.art is 4.7 KB of HTML, and everything you see arrives afterwards. What the page does when you open one, and the part of it that is guesswork.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What runs when you open one picture">
+<meta name="twitter:description" content="A picture page on ansaribilal.art is 4.7 KB of HTML, and everything you see arrives afterwards. What the page does when you open one, and the part of it that is guesswork.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What runs when you open one picture", "description": "A picture page on ansaribilal.art is 4.7 KB of HTML, and everything you see arrives afterwards. What the page does when you open one, and the part of it that is guesswork.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "url": "https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>What runs when you open one picture</h1>
+    <p class="stamp"><time datetime="2026-12-18">18 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>Every picture on ansaribilal.art has its own page, 19,244 of them, and the page you get from the server is 4.7 KB. Everything you actually see on it arrives afterwards, from four places.</p>
+<h2>Four kilobytes of markup</h2>
+<p>The HTML holds the title, the meta table, the prompt area with a "loading" class on it, and the id, shard and position of the picture in a single inline script. That is the whole document.</p>
+<p>After it loads, the browser pulls `post.js` at 5 KB, the stylesheet at 12.5 KB, the shard the picture belongs to at 25.7 KB, and the prompt shard at 157 KB. So opening one picture costs about 200 KB before a single image, and the biggest part of that is the prompts of the other ninety-nine pictures in the same shard, fetched so that one prompt can be read out of it.</p>
+<h2>The aspect ratio gets snapped</h2>
+<p>The static HTML carries the true ratio, something like `1.78:1`. A small script then maps it onto one of ten standard ratios: 1:1, 4:5, 3:4, 2:3, 9:16, 5:4, 4:3, 3:2, 16:9, 2:1. If the real number is within 2% of one of those, the page prints the standard one. Otherwise it prints two decimals.</p>
+<p>That is why a picture that is 1200 by 673 shows "16:9" and not "1.78:1". It is a lie of about half a percent, and it reads better than the truth.</p>
+<h2>Copy and download both have a second path</h2>
+<p>The copy button tries the clipboard API first. When that is refused, which happens in plenty of contexts, it falls back to a hidden textarea and the old `execCommand('copy')`, and if that fails too it tells you to select the prompt and copy it yourself. Three levels, because copying is the one thing the page exists for.</p>
+<p>Download does not use a plain link. It fetches the image, turns the response into a blob, and saves it under the picture's id. That means the file is named `mg_0003030366.jpg` instead of whatever the CDN calls it. If the fetch is blocked, the button puts the label back and says to open the image and save it from there.</p>
+<h2>More like this is not similarity</h2>
+<p>The strip at the bottom shows twelve pictures. It is built from the same 100-item shard as the page you are on: first the ones in the same collection, then the rest of the shard to fill the twelve.</p>
+<p>So it is not "more like this" in any real sense. It is "written into the same file", sorted so the collection matches first. For most pictures that is a decent stand-in, because the shards are contiguous chunks of the archive and the archive groups by collection. For a picture at the edge of a shard, the neighbours are simply whatever was written next.</p>
+<p>Doing it properly would mean a similarity pass over 19,244 images and a table of nearest neighbours. The strip would be better and the page would stop being a static file with 200 KB of extras.</p>
+<h2>The back link is the browser's job</h2>
+<p>The "back to the gallery" link calls `history.back()` whenever there is history to go back to, so the grid comes back at the scroll position you left it at, restored by the browser rather than by me. The link only does its own navigation when the page was opened cold from a search result.</p>
+<h2>The order things load in</h2>
+<p>The prompt loads last and it is the largest thing fetched, which is the right order for someone who came to copy a prompt: the picture and the button are there first, the text follows. The three-level copy fallback is the part I would keep if I rebuilt everything else.</p>
+<p>The strip is the only part of the page that pretends to know what you want next. What it actually knows is which hundred pictures were written into the same file.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
