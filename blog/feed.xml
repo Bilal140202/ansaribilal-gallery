@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-17T09:45:00+05:30</updated>
+  <updated>2026-12-18T09:30:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What runs when you open one picture</title>
+    <link href="https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/"/>
+    <id>https://ansaribilal.art/blog/what-runs-when-you-open-a-picture/</id>
+    <updated>2026-12-18T09:30:00+05:30</updated>
+    <published>2026-12-18T09:30:00+05:30</published>
+    <summary>A picture page on ansaribilal.art is 4.7 KB of HTML, and everything you see arrives afterwards. What the page does when you open one, and the part of it that is guesswork.</summary>
+  </entry>
   <entry>
     <title>Searching nineteen thousand prompts without a database</title>
     <link href="https://ansaribilal.art/blog/search-without-a-database/"/>
