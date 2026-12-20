@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-19T10:55:00+05:30</updated>
+  <updated>2026-12-20T09:30:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What the prompt asked for, and what came back</title>
+    <link href="https://ansaribilal.art/blog/what-the-prompt-asked-for/"/>
+    <id>https://ansaribilal.art/blog/what-the-prompt-asked-for/</id>
+    <updated>2026-12-20T09:30:00+05:30</updated>
+    <published>2026-12-20T09:30:00+05:30</published>
+    <summary>608 of 19,244 prompts carry settings. Of the 523 with a readable aspect ratio, 402 came back the shape they asked for and 121 did not, and the archive holds 1,055 distinct pixel sizes.</summary>
+  </entry>
   <entry>
     <title>One picture, four prompts</title>
     <link href="https://ansaribilal.art/blog/one-picture-four-prompts/"/>
