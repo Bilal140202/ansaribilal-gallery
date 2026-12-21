@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The prompt and the page it came from — ansaribilal.art</title>
+<meta name="description" content="912 of 19,244 prompt rows end in the build manifest of the page they came from. What the junk looks like, how one cut recorded it 912 times, and why search never sees it.">
+<link rel="canonical" href="https://ansaribilal.art/blog/the-prompt-and-the-page/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/the-prompt-and-the-page/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="The prompt and the page it came from">
+<meta property="og:description" content="912 of 19,244 prompt rows end in the build manifest of the page they came from. What the junk looks like, how one cut recorded it 912 times, and why search never sees it.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The prompt and the page it came from">
+<meta name="twitter:description" content="912 of 19,244 prompt rows end in the build manifest of the page they came from. What the junk looks like, how one cut recorded it 912 times, and why search never sees it.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The prompt and the page it came from", "description": "912 of 19,244 prompt rows end in the build manifest of the page they came from. What the junk looks like, how one cut recorded it 912 times, and why search never sees it.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "url": "https://ansaribilal.art/blog/the-prompt-and-the-page/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/the-prompt-and-the-page/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>The prompt and the page it came from</h1>
+    <p class="stamp"><time datetime="2026-12-21">21 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>912 of the 19,244 prompt rows in this archive do not end where the prompt ends. They end in a list of JavaScript file names: /_next/static/immutable/chunks/2st3k_639oe3d.js, and another, and another, and then a key called PromptContent. It is the build manifest of the page the prompt was recorded from, and it is sitting inside the prompt.</p>
+<h2>What the 912 rows look like</h2>
+<p>In 905 of them the manifest is at the end of the text, not the start. It takes up a median 34 per cent of the row. The median length of these rows is 6,602 characters, against 766 for the archive as a whole.</p>
+<p>The longest text in the whole archive is one of them. 21,220 characters, and the last six thousand of them are chunk paths. Whoever opens that page sees a prompt that turns into a file listing halfway down.</p>
+<h2>How it got there</h2>
+<p>The recorder pulled the prompt out of the page's own embedded data. On those pages the payload sat directly beside the prompt text, and both came back. Every one of the 912 has the same shape, which is why I think this is one cut in one place rather than 912 separate mistakes: a single recording pass that took one field too many, and it happened to catch 912 of them.</p>
+<h2>Search does not see it</h2>
+<p>The search index is built from the prompt separately, and it does not carry the manifest. 25 rows in the index contain the word chunks, and every one of them is a real use, a prompt about frozen chunks of something. None is a file path.</p>
+<p>What it does reach is the page. The prompt panel renders the text as stored, and the copy button copies whatever the panel holds. So a visitor who copies one of these 912 prompts gets the file list along with the prompt, and pastes it into their own tool.</p>
+<h2>Why I have not trimmed it yet</h2>
+<p>Trimming is not hard. Cut the text at the first brace before the manifest and 912 rows get shorter. But it changes what 912 pages show, and I would rather count the damage in public first and make the cut as its own change, with its own before and after, than quietly rewrite a slice of the archive and mention it later.</p>
+<p>If you copy a prompt here and it ends in .js, that is not the model's fault. That is my recorder.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
