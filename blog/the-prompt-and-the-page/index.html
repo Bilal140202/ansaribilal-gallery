@@ -41,9 +41,12 @@
 <h2>Search does not see it</h2>
 <p>The search index is built from the prompt separately, and it does not carry the manifest. 25 rows in the index contain the word chunks, and every one of them is a real use, a prompt about frozen chunks of something. None is a file path.</p>
 <p>What it does reach is the page. The prompt panel renders the text as stored, and the copy button copies whatever the panel holds. So a visitor who copies one of these 912 prompts gets the file list along with the prompt, and pastes it into their own tool.</p>
-<h2>Why I have not trimmed it yet</h2>
-<p>Trimming is not hard. Cut the text at the first brace before the manifest and 912 rows get shorter. But it changes what 912 pages show, and I would rather count the damage in public first and make the cut as its own change, with its own before and after, than quietly rewrite a slice of the archive and mention it later.</p>
-<p>If you copy a prompt here and it ends in .js, that is not the model's fault. That is my recorder.</p>
+<h2>What I did about it</h2>
+<p>I cut it. The payload starts where a React flight row starts: a number, a colon, a bracket. Everything from that point to the end of the row goes.</p>
+<p>125 of the 193 prompt shards changed. 3,018,458 characters came out, taking those shards from 7,945,513 characters to 4,927,055. The longest prompt in the archive went from 21,220 characters to 18,367 and now ends on "No spelling errors." instead of a list of .js files. No row was emptied.</p>
+<h2>Correction, same day</h2>
+<p>The 912 above was counted by rows that contain the JavaScript file list. When I made the cut I counted by the page payload instead, which is the same junk without the file list, and got 1,235 rows. All 1,235 are cut. The 323 rows the first count missed had the payload and no file list, which makes them exactly the ones nobody would think to look at.</p>
+<p>If you copied a prompt here before today and it ended in .js, that was not the model's fault. It was my recorder, and it is gone now.</p>
     <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
   </article>
 </main>
