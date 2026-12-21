@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-20T09:30:00+05:30</updated>
+  <updated>2026-12-21T10:05:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>The prompt and the page it came from</title>
+    <link href="https://ansaribilal.art/blog/the-prompt-and-the-page/"/>
+    <id>https://ansaribilal.art/blog/the-prompt-and-the-page/</id>
+    <updated>2026-12-21T10:05:00+05:30</updated>
+    <published>2026-12-21T10:05:00+05:30</published>
+    <summary>912 of 19,244 prompt rows end in the build manifest of the page they came from. What the junk looks like, how one cut recorded it 912 times, and why search never sees it.</summary>
+  </entry>
   <entry>
     <title>What the prompt asked for, and what came back</title>
     <link href="https://ansaribilal.art/blog/what-the-prompt-asked-for/"/>
