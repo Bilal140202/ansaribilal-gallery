@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-21T10:05:00+05:30</updated>
+  <updated>2026-12-22T09:20:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>Two filters, and only one of them is about the picture</title>
+    <link href="https://ansaribilal.art/blog/two-filters/"/>
+    <id>https://ansaribilal.art/blog/two-filters/</id>
+    <updated>2026-12-22T09:20:00+05:30</updated>
+    <published>2026-12-22T09:20:00+05:30</published>
+    <summary>The style filter has three values and they are the picture shape, not a style. The collection filter has twenty and five of them cover ninety per cent of the archive.</summary>
+  </entry>
   <entry>
     <title>The prompt and the page it came from</title>
     <link href="https://ansaribilal.art/blog/the-prompt-and-the-page/"/>
