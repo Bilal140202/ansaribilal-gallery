@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-22T09:20:00+05:30</updated>
+  <updated>2026-12-23T10:45:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What language the prompts are actually in</title>
+    <link href="https://ansaribilal.art/blog/what-language-the-prompts-are-in/"/>
+    <id>https://ansaribilal.art/blog/what-language-the-prompts-are-in/</id>
+    <updated>2026-12-23T10:45:00+05:30</updated>
+    <published>2026-12-23T10:45:00+05:30</published>
+    <summary>No language field was ever recorded, so I counted every letter by script. 6,332 prompts are mostly Chinese, 3,196 of them carry an English style line, and 351 have no letters at all.</summary>
+  </entry>
   <entry>
     <title>Two filters, and only one of them is about the picture</title>
     <link href="https://ansaribilal.art/blog/two-filters/"/>
