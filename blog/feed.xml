@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-23T10:45:00+05:30</updated>
+  <updated>2026-12-24T09:10:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>Which model made what, and what the archive does not know</title>
+    <link href="https://ansaribilal.art/blog/which-model-made-what/"/>
+    <id>https://ansaribilal.art/blog/which-model-made-what/</id>
+    <updated>2026-12-24T09:10:00+05:30</updated>
+    <published>2026-12-24T09:10:00+05:30</published>
+    <summary>Counting every model line in the archive: 10 named models, 40 per cent with nothing recorded, three Seedream rows, and a settings syntax that disagrees with the model field.</summary>
+  </entry>
   <entry>
     <title>What language the prompts are actually in</title>
     <link href="https://ansaribilal.art/blog/what-language-the-prompts-are-in/"/>
