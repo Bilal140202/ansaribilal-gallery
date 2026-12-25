@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-24T09:10:00+05:30</updated>
+  <updated>2026-12-25T10:22:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>The shortest prompts in this archive are not prompts</title>
+    <link href="https://ansaribilal.art/blog/prompt-lengths/"/>
+    <id>https://ansaribilal.art/blog/prompt-lengths/</id>
+    <updated>2026-12-25T10:22:00+05:30</updated>
+    <published>2026-12-25T10:22:00+05:30</published>
+    <summary>Every prompt measured: median 766 characters, 310 with no text, 132 at ten characters or fewer, and 39 that are only the text $26, a pointer to something the archive does not have.</summary>
+  </entry>
   <entry>
     <title>Which model made what, and what the archive does not know</title>
     <link href="https://ansaribilal.art/blog/which-model-made-what/"/>
