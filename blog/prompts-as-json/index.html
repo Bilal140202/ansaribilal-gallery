@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Some of the prompts are written as data — ansaribilal.art</title>
+<meta name="description" content="750 prompts in the archive are JSON objects. Another 165 start and end with a brace and parse as nothing: non-breaking spaces, missing commas, extra data, and one that is a template placeholder.">
+<link rel="canonical" href="https://ansaribilal.art/blog/prompts-as-json/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/prompts-as-json/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="Some of the prompts are written as data">
+<meta property="og:description" content="750 prompts in the archive are JSON objects. Another 165 start and end with a brace and parse as nothing: non-breaking spaces, missing commas, extra data, and one that is a template placeholder.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Some of the prompts are written as data">
+<meta name="twitter:description" content="750 prompts in the archive are JSON objects. Another 165 start and end with a brace and parse as nothing: non-breaking spaces, missing commas, extra data, and one that is a template placeholder.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Some of the prompts are written as data", "description": "750 prompts in the archive are JSON objects. Another 165 start and end with a brace and parse as nothing: non-breaking spaces, missing commas, extra data, and one that is a template placeholder.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "url": "https://ansaribilal.art/blog/prompts-as-json/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/prompts-as-json/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>Some of the prompts are written as data</h1>
+    <p class="stamp"><time datetime="2026-12-26">26 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>Not all the prompts in this archive are sentences. 750 of the 19,244 are JSON objects: a brace, a set of keys, a closing brace, and a picture at the end of it. I counted them this morning because one of the longest prompts in the archive turned out to be a spec sheet rather than a paragraph.</p>
+<h2>What the 750 look like</h2>
+<p>The keys repeat: subject in 256 of them, style in 253, type in 252, layout in 192, lighting in 188, composition in 169, environment in 110, camera in 106, quality in 98, colour palette in 96.</p>
+<p>Median length 2,027 characters, against 766 for the archive as a whole. The longest is 16,011. By model, 312 are filed under Nanobanana, 282 have no model recorded, and 142 under GPT Image, which is not what I expected: the structured ones are not mostly the newest model.</p>
+<h2>Another 165 look like JSON and are not</h2>
+<p>They start with a brace and end with one, and no parser will read any of them. I sorted the reasons:</p>
+<p>37 fail on invisible indentation. They were copied out of a web page that used non-breaking spaces instead of ordinary ones, and JSON does not allow a non-breaking space anywhere outside a string. Replace them and those 37 parse cleanly.</p>
+<p>59 fail on a missing comma. 32 on a key that was never quoted. 18 have something after the closing brace, which a parser calls extra data. 10 are missing a colon. 5 contain a raw control character. 4 have a value that is not a value.</p>
+<p>And at least one is not JSON at all: it opens with {{CITY_NAME}}, which is a template placeholder someone wrote in braces, and it happens to close with a brace too.</p>
+<h2>148 rows contain a non-breaking space</h2>
+<p>That is the copy-paste fingerprint, and it is not limited to the JSON rows: it turns up in ordinary prompts as well, where it does no harm until something tries to match the text exactly.</p>
+<h2>What the copy button gives you</h2>
+<p>For the 750, a working object you can paste into a tool that takes structured input. For the 165, a syntax error, or worse, a tool that half-reads it and quietly drops the fields after the break. The button does not tell you which kind you have.</p>
+<h2>I am not repairing them yet</h2>
+<p>Normalising the non-breaking spaces is safe and I will do that when you say so, because it changes no visible character. The other 128 are a different matter: a missing comma has an obvious place to go, but guessing where it belongs in someone else's spec is the kind of tidy edit that turns a record into my version of it.</p>
+<p>So this post is the label. If you copy one of these and it will not parse, that is not you.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
