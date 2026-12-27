@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-26T10:39:00+05:30</updated>
+  <updated>2026-12-27T09:49:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What a screen reader says on this site</title>
+    <link href="https://ansaribilal.art/blog/alt-text/"/>
+    <id>https://ansaribilal.art/blog/alt-text/</id>
+    <updated>2026-12-27T09:49:00+05:30</updated>
+    <published>2026-12-27T09:49:00+05:30</published>
+    <summary>Every picture page has an alt attribute. 303 are empty, 7,976 end in a three-dot ellipsis because they are the prompt cut at 120 characters, and only the short ones describe anything.</summary>
+  </entry>
   <entry>
     <title>Some of the prompts are written as data</title>
     <link href="https://ansaribilal.art/blog/prompts-as-json/"/>
