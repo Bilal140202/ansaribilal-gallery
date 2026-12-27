@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What a screen reader says on this site — ansaribilal.art</title>
+<meta name="description" content="Every picture page has an alt attribute. 303 are empty, 7,976 end in a three-dot ellipsis because they are the prompt cut at 120 characters, and only the short ones describe anything.">
+<link rel="canonical" href="https://ansaribilal.art/blog/alt-text/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/alt-text/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="What a screen reader says on this site">
+<meta property="og:description" content="Every picture page has an alt attribute. 303 are empty, 7,976 end in a three-dot ellipsis because they are the prompt cut at 120 characters, and only the short ones describe anything.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What a screen reader says on this site">
+<meta name="twitter:description" content="Every picture page has an alt attribute. 303 are empty, 7,976 end in a three-dot ellipsis because they are the prompt cut at 120 characters, and only the short ones describe anything.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a screen reader says on this site", "description": "Every picture page has an alt attribute. 303 are empty, 7,976 end in a three-dot ellipsis because they are the prompt cut at 120 characters, and only the short ones describe anything.", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "url": "https://ansaribilal.art/blog/alt-text/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/alt-text/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>What a screen reader says on this site</h1>
+    <p class="stamp"><time datetime="2026-12-27">27 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>Every picture on the site has an alt attribute. It is what a screen reader reads aloud in place of the image, and it is what a search engine indexes as the description. I had never looked at what is actually in it. This morning I counted all 19,244.</p>
+<h2>The numbers</h2>
+<p>303 rows have no alt text at all. The other 18,941 have something, median 60 characters, 90th percentile 110, and nothing longer than 120.</p>
+<p>So the field is capped somewhere around 120 characters, and most of the values sit far below it. That is the shape of a value that was cut rather than written.</p>
+<h2>7,976 of them end in an ellipsis</h2>
+<p>That is 42 per cent, and the cut is a literal three dots. Here is what that sounds like read aloud:</p>
+<p>"generate a collectible epic poster based on “Frieren: Bey..."</p>
+<p>"Use the downloaded product image as an exact reference. F..."</p>
+<p>"超真实手机照片，一位高颜值成年健身房女孩站在明亮现代健身房里，竖屏构图，人物从头到膝盖位置可见，正面对镜头，身体微..."</p>
+<p>Those are not descriptions of pictures. They are the first 120 characters of the instruction that made the picture, chopped wherever the 120th character fell, with three dots added.</p>
+<h2>11,160 start with the prompt</h2>
+<p>Which makes sense given the above: in 11,160 rows the alt text begins with the same 40 characters as the prompt, because it is the prompt.</p>
+<p>The other 8,055 end on a full stop, and some of those are genuinely useful: a short line like "蓝莓柠檬水广告海报", blueberry lemonade advert poster, tells you exactly what the picture is.</p>
+<h2>What this costs</h2>
+<p>A screen reader on a picture page hears an instruction fragment with three dots at the end. A person who cannot see the image is told what someone typed into a box, not what the picture shows. On the pages where the alt is a short title it works; on the 7,976 where it is a truncated paragraph it does not.</p>
+<p>I am not going to write 19,244 descriptions. I could not, and if I did they would be my reading of the pictures rather than what is there. What I can do is stop the truncated ones from pretending to be descriptions, and that is a change I will make separately rather than in a post.</p>
+<h2>One thing that did surprise me</h2>
+<p>The cap is at 120 characters and the median is 60. Half the archive had a short, specific line available and the other half got a cut-off paragraph. The field was there the whole time; nobody was filling it in with the same care.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
