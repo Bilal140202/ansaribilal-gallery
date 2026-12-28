@@ -23,13 +23,10 @@
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sgrid .card{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}
 .sgrid img{width:100%;height:auto;display:block}
+.sgrid .card{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416;min-height:120px}
+.sgrid .ph{display:grid;place-items:center;min-height:180px;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}
+.sgrid .card.missed{outline:1px solid #2a2a30}
 .sgrid .cap{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
-.sgrid .card{background:#1b1b20}
-.sgrid .ph{display:none}
-.sgrid .card.noimg img{display:none}
-.sgrid .card.noimg .cap{display:none}
-.sgrid .card.noimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;line-height:1.35;color:#a6a6ad;background:repeating-linear-gradient(135deg,#1e1e24,#1e1e24 10px,#232329 10px,#232329 20px)}
-
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
 .pager a,.pager span{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}
 .pager span.cur{background:#333}
@@ -44,76 +41,82 @@
 <h1>Portrait AI prompts</h1>
 <p class="lead">13,662 portrait image prompts from the archive, each shown with the picture it produced. Page 189 of 285.</p>
 <div class="sgrid">
-<a class="card" href="/p/sx_2d04c152b9/"><img src="/img/v1/w800/1f216330fa2ec57d968fbffbb4f1230abba067e55047ac209fd4652546511757.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d2f9a1c48/"><img src="/img/v1/w800/7e36795526cc0dce4651510cfd8213c922566d697dbd577bf5f6b764b420cc03.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d359382bc/"><img src="/img/v1/w800/1fa669cb5f24bcb5c4fd249418929e4d6c3db30ae613b8243667701ea6c57c50.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d39b5910c/"><img src="/img/v1/w800/4097df4cb8dfbd81feabe82bbd051adb4839ca1c65015e21208b75258669ecb2.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d3de7eb08/"><img src="/img/v1/w800/dd055178412df46f0b0497cbefb2d0c8a16fa1d575277e058318e212d4157115.jpg" width="803" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d4ad8395c/"><img src="/img/v1/w800/bd469f9a17723ffe8d5cb69e18274b9e3297e1ddfb12721090af58d6c975327f.jpg" width="898" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d562de3cf/"><img src="/img/v1/w800/162d3adaa10f3c3e9ab7f936674d025d5c6f6e4d01f7127dc44413b5ebe2cf60.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d60793e7f/"><img src="/img/v1/w800/737dd5832b1c748f95aec63df4feab3dbf90343f068a2ee95d96c414683b0310.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d69ded2b3/"><img src="/img/v1/w800/7be098f8a2a44245314929b7b5242b70c7c438ac5aaa1dd195ea5239566746aa.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d7d2932fd/"><img src="/img/v1/w800/3fd7f201a3c6251dd3f06cb72760b2405dfb685fa5b1acf1503159e7b6e70c76.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2d8e68c212/"><img src="/img/v1/w800/7a00ed0eb4b946c40409e8aeca4486c656b5a923e62f158c5294b869f5c7a964.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2dab274833/"><img src="/img/v1/w800/5eefcf4c4a523d4d0da26898338be754be08003e9ed39e09b120498d5dc98f8e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2dd9db9fcb/"><img src="/img/v1/w800/2cc17e186f63d39cc3b0ab8d77c488fa00776284abd986243d8e072edc517646.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2ddef9c9bb/"><img src="/img/v1/w800/2764c6319a9c88cf9344245f7058d91106af1abfeb8c7fd8b53a5f6e4e57dad3.jpg" width="1122" height="1402" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2de0dd1f6e/"><img src="/img/v1/w800/eee21b4cfc4f1778ec2b14d35b031bb8b55c3cdb9f4d9f50e6c47495b5e0119e.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2df9409118/"><img src="/img/v1/w800/1d72f84dbb253f82382ca4088f93307eb8b7fb92bdd7f44bc17358a108f72687.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2dfdcf2876/"><img src="/img/v1/w800/8d55b9f421cc4a8d16db9d740f9670c54797520fb0d659a73f48bc8bb0f294cd.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e054dbdea/"><img src="/img/v1/w800/56a9f7382948d1ad8cf1b0fca1ed620330efc168d6b71613c4d8eb0046392218.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e0d0c6120/"><img src="/img/v1/w800/1f4ba4f5df43805b9ee9b5a01b75bc41d0573eb10007d7df3a6d0ea409a7d28e.jpg" width="555" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e1121c0e0/"><img src="/img/v1/w800/8117e1f5c42b42c417d50e2aacaf008924e83aea2bab4471189ae6d0ef10bcb8.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e1ee3d80a/"><img src="/img/v1/w800/895b724cb2a589374ecbeb2cf0f576da1dfd321790fa1b5c1e76bc49e71071a2.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e397188af/"><img src="/img/v1/w800/81bd828fe0fa9eb1ec775a1d0a1b8b0e2cea62231e0e82387e8b2efcfb525bf9.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e43169620/"><img src="/img/v1/w800/004775a6748a2aaa60d79e50246e7ee6cb20226f5f7eaf086bbad4be021a108e.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e515b6f6f/"><img src="/img/v1/w800/3b69114e6f2e7e3f07394e0d0e34686995a4e52f49018ab2a0528c8e8750b089.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e82a46f12/"><img src="/img/v1/w800/4a4c22f5823432a235b7ed19fc57e191fba7131db776f24a325d3a72d08dac30.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2e8a9c852f/"><img src="/img/v1/w800/329aaf7a1b96272d260451906fb55949b15e766e9c169ac840da9efe03a37214.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2eb3fc7f70/"><img src="/img/v1/w800/78153037495c40079ffd2043865965b66eb9bb8d2dd2f87aae5be9e2dd6d3e3f.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2ebb82a67d/"><img src="/img/v1/w800/cf1d239dfd42bc824b8fe07fdbb581626533c10f3e4582527c680c86d047a4ab.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2eceef84f0/"><img src="/img/v1/w800/c120ce6b356f933f98a16d30868ec339c9adc2e262479ca2b159b24b0978b97d.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2ed7651c63/"><img src="/img/v1/w800/66be3828e75395e854e3c463f3ce1b2cb65e76c70bb63ae7f5701d931c276e3f.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2ef52c82fb/"><img src="/img/v1/w800/cf1c82b2caf3d0f1ff331f09e06a303f59fb852106157c25f6ea1b4e01f2d9e6.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2efc96e36c/"><img src="/img/v1/w800/b75d84bca094339b478e53575ca20c890a026f4d960ed7e6c7865fbc787b544d.jpg" width="670" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f0014440b/"><img src="/img/v1/w800/d977f89f25e0c33b0c09c56647e68fe49853b82c78454a228cc6f89a91b89de7.jpg" width="1086" height="1449" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f275ac970/"><img src="/img/v1/w800/70a0a3567fa96339aa50c8681744f8958da085c6405dbbba7b3cb45724318349.jpg" width="555" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f2b4c208f/"><img src="/img/v1/w800/cc33feae6c05f827c8e28baee50361c7892141ea9e910bede7cadc377bd64023.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f35f4d0cb/"><img src="/img/v1/w800/d494082f01b0127711d621bba5a814fc1bfdba95d57f2c2c8d8bf6a4a8d51e90.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f3d938b5e/"><img src="/img/v1/w800/dcad45c80779e73bcb4d6d0ab0db6d61a8bc55dd90f08c4c297277a14b16228e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f447f3bc9/"><img src="/img/v1/w800/654062f3796eb835fc3e46b8c9c32d2be3c129e9ea8d9cc9bab72bac7ea823c7.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f4fac771f/"><img src="/img/v1/w800/1c38180503e380882b7e1c77b9dac3d0b8639f46c990117c57a8fa5dee88d9e6.jpg" width="3076" height="4096" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f54d463bd/"><img src="/img/v1/w800/77fad1df16d457515a750d8c1a4b6358d0de4e52981eea13585e27502cae6ea0.jpg" width="1254" height="1254" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f73b266e6/"><img src="/img/v1/w800/016d32d5203ccde0d801c6ad436c69d3df345db855086033b5b1a5abc2aedf31.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f83173af2/"><img src="/img/v1/w800/d7afbe3ab74bea3ac78e3f9dfda0916957373604168a2fc9216e7a604a1d4f9e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f8cbd8224/"><img src="/img/v1/w800/a17fd1d39ef9801214c455e784e026fb97159196c9ed63fc8fa9e5bfaeac19d4.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f93703545/"><img src="/img/v1/w800/e390025a78b61117d9af140eb07756b135d4661ccf6b84175d65ac3d87be66a0.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2f98859926/"><img src="/img/v1/w800/ee46df59f99c78207603f6f0e200ec7376925939cfedd9630b601f27d27db371.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2fb6bba8ed/"><img src="/img/v1/w800/9517c23e53f4465d8d4237e00379f8fbe9898004305917dc3b0be49529413bbb.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2fbc661a29/"><img src="/img/v1/w800/19193cec1b997ddc5736dc2bf42a8fe66cf95ee4a80d912ce8cd21bf91cdf97f.jpg" width="849" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/sx_2fc9beb517/"><img src="/img/v1/w800/6608ff62982b61dc38b9190a7e69759b423f5bfcb863605eebfa56e7a730d41c.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
+<a class="card" href="/p/sx_2d04c152b9/"><img src="/img/v1/w800/1f216330fa2ec57d968fbffbb4f1230abba067e55047ac209fd4652546511757.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d2f9a1c48/"><img src="/img/v1/w800/7e36795526cc0dce4651510cfd8213c922566d697dbd577bf5f6b764b420cc03.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d359382bc/"><img src="/img/v1/w800/1fa669cb5f24bcb5c4fd249418929e4d6c3db30ae613b8243667701ea6c57c50.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d39b5910c/"><img src="/img/v1/w800/4097df4cb8dfbd81feabe82bbd051adb4839ca1c65015e21208b75258669ecb2.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d3de7eb08/"><img src="/img/v1/w800/dd055178412df46f0b0497cbefb2d0c8a16fa1d575277e058318e212d4157115.jpg" width="803" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d4ad8395c/"><img src="/img/v1/w800/bd469f9a17723ffe8d5cb69e18274b9e3297e1ddfb12721090af58d6c975327f.jpg" width="898" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d562de3cf/"><img src="/img/v1/w800/162d3adaa10f3c3e9ab7f936674d025d5c6f6e4d01f7127dc44413b5ebe2cf60.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d60793e7f/"><img src="/img/v1/w800/737dd5832b1c748f95aec63df4feab3dbf90343f068a2ee95d96c414683b0310.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d69ded2b3/"><img src="/img/v1/w800/7be098f8a2a44245314929b7b5242b70c7c438ac5aaa1dd195ea5239566746aa.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d7d2932fd/"><img src="/img/v1/w800/3fd7f201a3c6251dd3f06cb72760b2405dfb685fa5b1acf1503159e7b6e70c76.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2d8e68c212/"><img src="/img/v1/w800/7a00ed0eb4b946c40409e8aeca4486c656b5a923e62f158c5294b869f5c7a964.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2dab274833/"><img src="/img/v1/w800/5eefcf4c4a523d4d0da26898338be754be08003e9ed39e09b120498d5dc98f8e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2dd9db9fcb/"><img src="/img/v1/w800/2cc17e186f63d39cc3b0ab8d77c488fa00776284abd986243d8e072edc517646.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2ddef9c9bb/"><img src="/img/v1/w800/2764c6319a9c88cf9344245f7058d91106af1abfeb8c7fd8b53a5f6e4e57dad3.jpg" width="1122" height="1402" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2de0dd1f6e/"><img src="/img/v1/w800/eee21b4cfc4f1778ec2b14d35b031bb8b55c3cdb9f4d9f50e6c47495b5e0119e.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2df9409118/"><img src="/img/v1/w800/1d72f84dbb253f82382ca4088f93307eb8b7fb92bdd7f44bc17358a108f72687.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2dfdcf2876/"><img src="/img/v1/w800/8d55b9f421cc4a8d16db9d740f9670c54797520fb0d659a73f48bc8bb0f294cd.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e054dbdea/"><img src="/img/v1/w800/56a9f7382948d1ad8cf1b0fca1ed620330efc168d6b71613c4d8eb0046392218.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e0d0c6120/"><img src="/img/v1/w800/1f4ba4f5df43805b9ee9b5a01b75bc41d0573eb10007d7df3a6d0ea409a7d28e.jpg" width="555" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e1121c0e0/"><img src="/img/v1/w800/8117e1f5c42b42c417d50e2aacaf008924e83aea2bab4471189ae6d0ef10bcb8.jpg" width="900" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e1ee3d80a/"><img src="/img/v1/w800/895b724cb2a589374ecbeb2cf0f576da1dfd321790fa1b5c1e76bc49e71071a2.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e397188af/"><img src="/img/v1/w800/81bd828fe0fa9eb1ec775a1d0a1b8b0e2cea62231e0e82387e8b2efcfb525bf9.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e43169620/"><img src="/img/v1/w800/004775a6748a2aaa60d79e50246e7ee6cb20226f5f7eaf086bbad4be021a108e.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e515b6f6f/"><img src="/img/v1/w800/3b69114e6f2e7e3f07394e0d0e34686995a4e52f49018ab2a0528c8e8750b089.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e82a46f12/"><img src="/img/v1/w800/4a4c22f5823432a235b7ed19fc57e191fba7131db776f24a325d3a72d08dac30.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2e8a9c852f/"><img src="/img/v1/w800/329aaf7a1b96272d260451906fb55949b15e766e9c169ac840da9efe03a37214.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2eb3fc7f70/"><img src="/img/v1/w800/78153037495c40079ffd2043865965b66eb9bb8d2dd2f87aae5be9e2dd6d3e3f.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2ebb82a67d/"><img src="/img/v1/w800/cf1d239dfd42bc824b8fe07fdbb581626533c10f3e4582527c680c86d047a4ab.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2eceef84f0/"><img src="/img/v1/w800/c120ce6b356f933f98a16d30868ec339c9adc2e262479ca2b159b24b0978b97d.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2ed7651c63/"><img src="/img/v1/w800/66be3828e75395e854e3c463f3ce1b2cb65e76c70bb63ae7f5701d931c276e3f.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2ef52c82fb/"><img src="/img/v1/w800/cf1c82b2caf3d0f1ff331f09e06a303f59fb852106157c25f6ea1b4e01f2d9e6.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2efc96e36c/"><img src="/img/v1/w800/b75d84bca094339b478e53575ca20c890a026f4d960ed7e6c7865fbc787b544d.jpg" width="670" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f0014440b/"><img src="/img/v1/w800/d977f89f25e0c33b0c09c56647e68fe49853b82c78454a228cc6f89a91b89de7.jpg" width="1086" height="1449" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f275ac970/"><img src="/img/v1/w800/70a0a3567fa96339aa50c8681744f8958da085c6405dbbba7b3cb45724318349.jpg" width="555" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f2b4c208f/"><img src="/img/v1/w800/cc33feae6c05f827c8e28baee50361c7892141ea9e910bede7cadc377bd64023.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f35f4d0cb/"><img src="/img/v1/w800/d494082f01b0127711d621bba5a814fc1bfdba95d57f2c2c8d8bf6a4a8d51e90.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f3d938b5e/"><img src="/img/v1/w800/dcad45c80779e73bcb4d6d0ab0db6d61a8bc55dd90f08c4c297277a14b16228e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f447f3bc9/"><img src="/img/v1/w800/654062f3796eb835fc3e46b8c9c32d2be3c129e9ea8d9cc9bab72bac7ea823c7.jpg" width="1086" height="1448" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f4fac771f/"><img src="/img/v1/w800/1c38180503e380882b7e1c77b9dac3d0b8639f46c990117c57a8fa5dee88d9e6.jpg" width="3076" height="4096" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f54d463bd/"><img src="/img/v1/w800/77fad1df16d457515a750d8c1a4b6358d0de4e52981eea13585e27502cae6ea0.jpg" width="1254" height="1254" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f73b266e6/"><img src="/img/v1/w800/016d32d5203ccde0d801c6ad436c69d3df345db855086033b5b1a5abc2aedf31.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f83173af2/"><img src="/img/v1/w800/d7afbe3ab74bea3ac78e3f9dfda0916957373604168a2fc9216e7a604a1d4f9e.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f8cbd8224/"><img src="/img/v1/w800/a17fd1d39ef9801214c455e784e026fb97159196c9ed63fc8fa9e5bfaeac19d4.jpg" width="941" height="1672" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f93703545/"><img src="/img/v1/w800/e390025a78b61117d9af140eb07756b135d4661ccf6b84175d65ac3d87be66a0.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2f98859926/"><img src="/img/v1/w800/ee46df59f99c78207603f6f0e200ec7376925939cfedd9630b601f27d27db371.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2fb6bba8ed/"><img src="/img/v1/w800/9517c23e53f4465d8d4237e00379f8fbe9898004305917dc3b0be49529413bbb.jpg" width="1200" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2fbc661a29/"><img src="/img/v1/w800/19193cec1b997ddc5736dc2bf42a8fe66cf95ee4a80d912ce8cd21bf91cdf97f.jpg" width="849" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/sx_2fc9beb517/"><img src="/img/v1/w800/6608ff62982b61dc38b9190a7e69759b423f5bfcb863605eebfa56e7a730d41c.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
 </div>
 <div class="pager"><a href="/style/portraits/188/" rel="prev">Previous</a><span class="cur">Page 189 of 285</span><a href="/style/portraits/190/" rel="next">Next</a></div>
 <div class="catlist"><a class="cur" href="/style/portraits/">Portrait</a><a href="/style/characters/">Character</a><a href="/style/fashion-beauty/">Fashion and beauty</a><a href="/style/anime-illustration/">Anime and illustration</a><a href="/style/cinematic/">Cinematic</a><a href="/style/fantasy-scifi/">Fantasy and sci-fi</a><a href="/style/advertising/">Advertising</a><a href="/style/branding/">Branding</a><a href="/style/storyboard/">Storyboard</a><a href="/style/product-photograph/">Product photography</a><a href="/style/landscape-nature/">Landscape and nature</a></div>
 </main>
 <script>
-(function(){
-  var imgs = document.querySelectorAll('.sgrid img');
-  for (var i=0;i<imgs.length;i++){
-    imgs[i].addEventListener('error', function(){
-      var img = this, t = +(img.dataset.tries || 0);
-      if (t < 1) {
-        img.dataset.tries = t + 1;
-        var src = img.getAttribute('src');
-        img.removeAttribute('src');
-        setTimeout(function(){ if (src) img.setAttribute('src', src); }, 1500);
-      } else {
-        var card = img.closest('.card');
-        if (card) card.classList.add('noimg');
-      }
-    });
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG' || !img.closest('.sgrid')) return;
+  if (!img.dataset.retry) {
+    img.dataset.retry = '1';
+    setTimeout(function () {
+      var s = img.getAttribute('src') || '';
+      img.setAttribute('src', s + (s.indexOf('?') > -1 ? '&' : '?') + 'retry=1');
+    }, 1500);
+    return;
   }
-})();
+  var card = img.closest('.card');
+  var cap = card && card.querySelector('.cap');
+  var name = (cap && cap.textContent || '').trim() || 'Image unavailable';
+  img.style.display = 'none';
+  if (card) {
+    card.classList.add('missed');
+    var ph = document.createElement('div');
+    ph.className = 'ph';
+    ph.textContent = name;
+    card.insertBefore(ph, card.firstChild);
+  }
+}, true);
 </script>
 </body>
 </html>

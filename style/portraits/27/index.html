@@ -23,13 +23,10 @@
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .sgrid .card{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}
 .sgrid img{width:100%;height:auto;display:block}
+.sgrid .card{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416;min-height:120px}
+.sgrid .ph{display:grid;place-items:center;min-height:180px;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}
+.sgrid .card.missed{outline:1px solid #2a2a30}
 .sgrid .cap{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}
-.sgrid .card{background:#1b1b20}
-.sgrid .ph{display:none}
-.sgrid .card.noimg img{display:none}
-.sgrid .card.noimg .cap{display:none}
-.sgrid .card.noimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;line-height:1.35;color:#a6a6ad;background:repeating-linear-gradient(135deg,#1e1e24,#1e1e24 10px,#232329 10px,#232329 20px)}
-
 .pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
 .pager a,.pager span{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}
 .pager span.cur{background:#333}
@@ -44,76 +41,82 @@
 <h1>Portrait AI prompts</h1>
 <p class="lead">13,662 portrait image prompts from the archive, each shown with the picture it produced. Page 27 of 285.</p>
 <div class="sgrid">
-<a class="card" href="/p/mg_293f56ab8b/"><img src="/img/v1/w800/57/57e27bc0e0b64cd146485f4cbaec2364ea7970fc0791a582764670278c61dbd9.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2940b95e3e/"><img src="/img/v1/w800/b9/b9e7519049167995045dce9ad31256ba812e6ca1aa50dd4a4f3f5984faa522d1.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29431b7959/"><img src="/img/v1/w800/04/04e2ae12e21390458af96b4e2665f8a994bcfbaa57a867e6a3c09cccdf0fa09d.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_294dfe55cc/"><img src="/img/v1/w800/33/3333b78bc17ae7916648c1fcbe1a5c5c92b5db573f70313208255ec91ef1d0b3.jpg" width="1856" height="2304" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_295614244c/"><img src="/img/v1/w800/3f/3f9b0da311381b8e813fc319b05180f9323b63e441bbd6c88a3d679152be7774.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2957fa9808/"><img src="/img/v1/w800/62/62e9fde84a61004a73a06eab804c0a5a2895df64884f6d970ea2d612e0d1751f.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29605b43d9/"><img src="/img/v1/w800/5d/5d81ca932f897d5f9f9e3abca78993f30197012c896cebc38c835b23a6bce1d2.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2963d82613/"><img src="/img/v1/w800/f599785725e63a668ad95ce996e2b83e9c56585dc11e1a1ae8071621f9c76bbe.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2971552436/"><img src="/img/v1/w800/3d/3d7ce05de5a9c24a8d512b40b63eb56c3d7e5880e935d8cb24d64fdb2578a059.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29770e10fb/"><img src="/img/v1/w800/26/266e99f0fce5c80a257cd39b5be053ed99a4121540505209bca68e07b443fb8c.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_297e7244ab/"><img src="/img/v1/w800/94/940fd282c095f0cf4f62473d8c7765133cca8bad466758fe4361789f37e7840e.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2999ff4d99/"><img src="/img/v1/w800/ee/eeece20e19e8eb0ab4cabf488f51a6767fdffbbe6f4a6ccdbd60dfca9ba4f08e.jpg" width="1792" height="2400" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_29a34f3295/"><img src="/img/v1/w800/57/578c6ccd32d4c847b8ce9b468e8e47a6fd87bdbba4adafdd705389129551c746.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29a77aec6a/"><img src="/img/v1/w800/7c/7cc3da31f691422ca197abfde3a27dd7252408a94256e144565526822de03869.jpg" width="1360" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29aabf9b44/"><img src="/img/v1/w800/8a/8a595fad3a750720de2632a44035f1fdd8deea8230c606511fbeaead7c7333e7.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29ad7f8ec9/"><img src="/img/v1/w800/ff/ff87ec122232cfd1f2b95e5bee2f49b0ee88a9fc1c58a3e94acd754c91e6891b.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29afad0aeb/"><img src="/img/v1/w800/56/5641b393702e209079084933fc049b32abc459ccec6e2735b53a0c645fcabfe6.jpg" width="800" height="1424" alt="" loading="lazy" decoding="async"><span class="cap">Seedream 5.0 Pro</span><span class="ph">Seedream 5.0 Pro</span></a>
-<a class="card" href="/p/mg_29ba2646d7/"><img src="/img/v1/w800/27395247a4a9c515fc4b67857cf0d17682f487c9a1ad9e4fd2ad705bb62ea67f.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29d2432128/"><img src="/img/v1/w800/449ea25102d57372fd5538fa0a828b2f682c1478121d7b52df04e0b72033b61f.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_29d3cfe287/"><img src="/img/v1/w800/e94030051b75cd5d889d1f99434e4db5e766409fa76b26aba9207f8f0e5374e2.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_29d876b2b3/"><img src="/img/v1/w800/49d67fed5d61e841334e61955ab6a64e1e066403c2876667a9cab7f5c3f7d70a.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_29ddfdedbd/"><img src="/img/v1/w800/82bb71c99865bbc3a8cc98336df8add6465679ae17fa34dbd88ca76b8fa14f8f.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_29f6920f1a/"><img src="/img/v1/w800/1f/1f296e0f3b8da3e81c1577f8125403f9be93313cf8c641c9de5f0927e9527817.jpg" width="799" height="1200" alt="" loading="lazy" decoding="async"><span class="cap"></span><span class="ph"></span></a>
-<a class="card" href="/p/mg_29fd399b95/"><img src="/img/v1/w800/d9/d9282efce570165d48c471c2c2da1b870ce4724ff7cd4e21eafe05addf72696e.jpg" width="1536" height="2752" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_29fdb585ab/"><img src="/img/v1/w800/5d/5de46fd5b0bf4771e200ee04d488e3ea484b0883350f450da29f7bd2c4118f7b.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a005b8a3d/"><img src="/img/v1/w800/cc/ccaf19066513ad51dbbd5bb41c3132d8089630d751e95720d055892e275f3b19.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a033ef815/"><img src="/img/v1/w800/cc846fa92ba0eec500951cd86b0fcbc08a599a910577660a14398c90254a6439.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2a0847f4c1/"><img src="/img/v1/w800/57/573c44560aaeccd8d963f9df83405413338ea5137fd1bece14a4f4cfad10774c.jpg" width="1344" height="1776" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a0c9e97b3/"><img src="/img/v1/w800/7a/7a98389ad7b7b67399fef478d954b1bc68130794348b08e092e38d78ebc719eb.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a2f1ed787/"><img src="/img/v1/w800/86/862fe42057fff5d92de2d37e5b9e68ae0b864a61ff61960f5d2277e08e88381d.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a329265c2/"><img src="/img/v1/w800/1f/1f4dc7ee7567a42ca57e59e51651773a258d03d65043d7cfc96a1fb8cc1d531d.jpg" width="2048" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a52bb639f/"><img src="/img/v1/w800/d9/d975c15e44b4941484c5e781b1a121e93a74f3b18d643ee840deaaf3f455e9aa.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a58080813/"><img src="/img/v1/w800/86/86bf05b87818f83ac0133e7e4c2325df148fefbfb063d748b113bb75ea9614c8.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a588f96d8/"><img src="/img/v1/w800/cf/cf90cdb865dd238ee25250f65bfc15a4ada41505aa68bd5d1142730b8f2eebdf.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a6000f7a6/"><img src="/img/v1/w800/22/2205c652939bdd0ed02caa64e3953e9669be30e7b3931f01852d1116e331ac66.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a649e2f3b/"><img src="/img/v1/w800/48/487c9d031d45ec63dba55dddb39a40a42c55e7b2f2658c992864091ca85d5b04.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a68ea3ef3/"><img src="/img/v1/w800/f682f73481a72bf52f800208f76b8877df521d7352118f8b8507f08d487d0fb4.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2a72035c83/"><img src="/img/v1/w800/854169d414d290ffc67f22c944c19087ac7aa4a32b59c5f70b7ca8465aae14b0.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2a795da3a1/"><img src="/img/v1/w800/90/90b52b08f62cf4a57b1c0be7b4d5347d26696a2ddca6c02d1f8375cfe45a5567.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a85fc7b3f/"><img src="/img/v1/w800/55eade4ae6e10d28c9979ad81aa1045cf649d5fbc197be021dc3f8924b010a68.jpg" width="1029" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2a86c87a22/"><img src="/img/v1/w800/23/235613ea277cb5b6a98e38bfafb53fa7f50f21d48f9eb4fb9aaa77adf6475e1b.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2a8af5c630/"><img src="/img/v1/w800/f1/f108fe8b4c797d4fc90d0e1f8d1304a71d9f450151b46d3587221b366c997559.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async"><span class="cap">Flux 3 Image Klein</span><span class="ph">Flux 3 Image Klein</span></a>
-<a class="card" href="/p/mg_2a9593d171/"><img src="/img/v1/w800/d4/d44d14ed5cb69f8bf6d99aabc421432deb548887bf91dd0bf95150e8ca96276b.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2a9c79a800/"><img src="/img/v1/w800/92faf360a8dfe2929a20bed31439d8a6baf53c9a6f3351b063c0c29fe006e795.jpg" width="686" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
-<a class="card" href="/p/mg_2aa937692a/"><img src="/img/v1/w800/b9/b94b12bde5dfb16b47aee0ba4ba63d4766a5424e0643a9823b08001a4aa1203b.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2aaed7632f/"><img src="/img/v1/w800/25317894667087ed0e47b723c1e994fb80f0cb96ab2defc66aee3195fa79b1bc.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2ab1283bf6/"><img src="/img/v1/w800/42/42e641e1995c27e371d6e5b6d9a066e3b6d4448ada47e1735e54d034bad85327.jpg" width="908" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">GPT Image</span><span class="ph">GPT Image</span></a>
-<a class="card" href="/p/mg_2abaf64000/"><img src="/img/v1/w800/b403c1b46c4b39a117bee7872d30b6855ce9c8183a027b4101e24af32669a810.jpg" width="673" height="1200" alt="" loading="lazy" decoding="async"><span class="cap">Nanobanana</span><span class="ph">Nanobanana</span></a>
+<a class="card" href="/p/mg_293f56ab8b/"><img src="/img/v1/w800/57/57e27bc0e0b64cd146485f4cbaec2364ea7970fc0791a582764670278c61dbd9.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2940b95e3e/"><img src="/img/v1/w800/b9/b9e7519049167995045dce9ad31256ba812e6ca1aa50dd4a4f3f5984faa522d1.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29431b7959/"><img src="/img/v1/w800/04/04e2ae12e21390458af96b4e2665f8a994bcfbaa57a867e6a3c09cccdf0fa09d.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_294dfe55cc/"><img src="/img/v1/w800/33/3333b78bc17ae7916648c1fcbe1a5c5c92b5db573f70313208255ec91ef1d0b3.jpg" width="1856" height="2304" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_295614244c/"><img src="/img/v1/w800/3f/3f9b0da311381b8e813fc319b05180f9323b63e441bbd6c88a3d679152be7774.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2957fa9808/"><img src="/img/v1/w800/62/62e9fde84a61004a73a06eab804c0a5a2895df64884f6d970ea2d612e0d1751f.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29605b43d9/"><img src="/img/v1/w800/5d/5d81ca932f897d5f9f9e3abca78993f30197012c896cebc38c835b23a6bce1d2.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2963d82613/"><img src="/img/v1/w800/f599785725e63a668ad95ce996e2b83e9c56585dc11e1a1ae8071621f9c76bbe.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2971552436/"><img src="/img/v1/w800/3d/3d7ce05de5a9c24a8d512b40b63eb56c3d7e5880e935d8cb24d64fdb2578a059.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29770e10fb/"><img src="/img/v1/w800/26/266e99f0fce5c80a257cd39b5be053ed99a4121540505209bca68e07b443fb8c.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_297e7244ab/"><img src="/img/v1/w800/94/940fd282c095f0cf4f62473d8c7765133cca8bad466758fe4361789f37e7840e.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2999ff4d99/"><img src="/img/v1/w800/ee/eeece20e19e8eb0ab4cabf488f51a6767fdffbbe6f4a6ccdbd60dfca9ba4f08e.jpg" width="1792" height="2400" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_29a34f3295/"><img src="/img/v1/w800/57/578c6ccd32d4c847b8ce9b468e8e47a6fd87bdbba4adafdd705389129551c746.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29a77aec6a/"><img src="/img/v1/w800/7c/7cc3da31f691422ca197abfde3a27dd7252408a94256e144565526822de03869.jpg" width="1360" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29aabf9b44/"><img src="/img/v1/w800/8a/8a595fad3a750720de2632a44035f1fdd8deea8230c606511fbeaead7c7333e7.jpg" width="1008" height="1792" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29ad7f8ec9/"><img src="/img/v1/w800/ff/ff87ec122232cfd1f2b95e5bee2f49b0ee88a9fc1c58a3e94acd754c91e6891b.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29afad0aeb/"><img src="/img/v1/w800/56/5641b393702e209079084933fc049b32abc459ccec6e2735b53a0c645fcabfe6.jpg" width="800" height="1424" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Seedream 5.0 Pro</span></a>
+<a class="card" href="/p/mg_29ba2646d7/"><img src="/img/v1/w800/27395247a4a9c515fc4b67857cf0d17682f487c9a1ad9e4fd2ad705bb62ea67f.jpg" width="675" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29d2432128/"><img src="/img/v1/w800/449ea25102d57372fd5538fa0a828b2f682c1478121d7b52df04e0b72033b61f.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_29d3cfe287/"><img src="/img/v1/w800/e94030051b75cd5d889d1f99434e4db5e766409fa76b26aba9207f8f0e5374e2.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_29d876b2b3/"><img src="/img/v1/w800/49d67fed5d61e841334e61955ab6a64e1e066403c2876667a9cab7f5c3f7d70a.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_29ddfdedbd/"><img src="/img/v1/w800/82bb71c99865bbc3a8cc98336df8add6465679ae17fa34dbd88ca76b8fa14f8f.jpg" width="1080" height="1080" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_29f6920f1a/"><img src="/img/v1/w800/1f/1f296e0f3b8da3e81c1577f8125403f9be93313cf8c641c9de5f0927e9527817.jpg" width="799" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap"></span></a>
+<a class="card" href="/p/mg_29fd399b95/"><img src="/img/v1/w800/d9/d9282efce570165d48c471c2c2da1b870ce4724ff7cd4e21eafe05addf72696e.jpg" width="1536" height="2752" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_29fdb585ab/"><img src="/img/v1/w800/5d/5de46fd5b0bf4771e200ee04d488e3ea484b0883350f450da29f7bd2c4118f7b.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a005b8a3d/"><img src="/img/v1/w800/cc/ccaf19066513ad51dbbd5bb41c3132d8089630d751e95720d055892e275f3b19.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a033ef815/"><img src="/img/v1/w800/cc846fa92ba0eec500951cd86b0fcbc08a599a910577660a14398c90254a6439.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2a0847f4c1/"><img src="/img/v1/w800/57/573c44560aaeccd8d963f9df83405413338ea5137fd1bece14a4f4cfad10774c.jpg" width="1344" height="1776" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a0c9e97b3/"><img src="/img/v1/w800/7a/7a98389ad7b7b67399fef478d954b1bc68130794348b08e092e38d78ebc719eb.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a2f1ed787/"><img src="/img/v1/w800/86/862fe42057fff5d92de2d37e5b9e68ae0b864a61ff61960f5d2277e08e88381d.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a329265c2/"><img src="/img/v1/w800/1f/1f4dc7ee7567a42ca57e59e51651773a258d03d65043d7cfc96a1fb8cc1d531d.jpg" width="2048" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a52bb639f/"><img src="/img/v1/w800/d9/d975c15e44b4941484c5e781b1a121e93a74f3b18d643ee840deaaf3f455e9aa.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a58080813/"><img src="/img/v1/w800/86/86bf05b87818f83ac0133e7e4c2325df148fefbfb063d748b113bb75ea9614c8.jpg" width="1024" height="1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a588f96d8/"><img src="/img/v1/w800/cf/cf90cdb865dd238ee25250f65bfc15a4ada41505aa68bd5d1142730b8f2eebdf.jpg" width="1152" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a6000f7a6/"><img src="/img/v1/w800/22/2205c652939bdd0ed02caa64e3953e9669be30e7b3931f01852d1116e331ac66.jpg" width="1024" height="1344" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a649e2f3b/"><img src="/img/v1/w800/48/487c9d031d45ec63dba55dddb39a40a42c55e7b2f2658c992864091ca85d5b04.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a68ea3ef3/"><img src="/img/v1/w800/f682f73481a72bf52f800208f76b8877df521d7352118f8b8507f08d487d0fb4.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2a72035c83/"><img src="/img/v1/w800/854169d414d290ffc67f22c944c19087ac7aa4a32b59c5f70b7ca8465aae14b0.jpg" width="1024" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2a795da3a1/"><img src="/img/v1/w800/90/90b52b08f62cf4a57b1c0be7b4d5347d26696a2ddca6c02d1f8375cfe45a5567.jpg" width="960" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a85fc7b3f/"><img src="/img/v1/w800/55eade4ae6e10d28c9979ad81aa1045cf649d5fbc197be021dc3f8924b010a68.jpg" width="1029" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2a86c87a22/"><img src="/img/v1/w800/23/235613ea277cb5b6a98e38bfafb53fa7f50f21d48f9eb4fb9aaa77adf6475e1b.jpg" width="1632" height="2048" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2a8af5c630/"><img src="/img/v1/w800/f1/f108fe8b4c797d4fc90d0e1f8d1304a71d9f450151b46d3587221b366c997559.jpg" width="768" height="1024" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Flux 3 Image Klein</span></a>
+<a class="card" href="/p/mg_2a9593d171/"><img src="/img/v1/w800/d4/d44d14ed5cb69f8bf6d99aabc421432deb548887bf91dd0bf95150e8ca96276b.jpg" width="896" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2a9c79a800/"><img src="/img/v1/w800/92faf360a8dfe2929a20bed31439d8a6baf53c9a6f3351b063c0c29fe006e795.jpg" width="686" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
+<a class="card" href="/p/mg_2aa937692a/"><img src="/img/v1/w800/b9/b94b12bde5dfb16b47aee0ba4ba63d4766a5424e0643a9823b08001a4aa1203b.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2aaed7632f/"><img src="/img/v1/w800/25317894667087ed0e47b723c1e994fb80f0cb96ab2defc66aee3195fa79b1bc.jpg" width="675" height="1199" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2ab1283bf6/"><img src="/img/v1/w800/42/42e641e1995c27e371d6e5b6d9a066e3b6d4448ada47e1735e54d034bad85327.jpg" width="908" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">GPT Image</span></a>
+<a class="card" href="/p/mg_2abaf64000/"><img src="/img/v1/w800/b403c1b46c4b39a117bee7872d30b6855ce9c8183a027b4101e24af32669a810.jpg" width="673" height="1200" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cap">Nanobanana</span></a>
 </div>
 <div class="pager"><a href="/style/portraits/26/" rel="prev">Previous</a><span class="cur">Page 27 of 285</span><a href="/style/portraits/28/" rel="next">Next</a></div>
 <div class="catlist"><a class="cur" href="/style/portraits/">Portrait</a><a href="/style/characters/">Character</a><a href="/style/fashion-beauty/">Fashion and beauty</a><a href="/style/anime-illustration/">Anime and illustration</a><a href="/style/cinematic/">Cinematic</a><a href="/style/fantasy-scifi/">Fantasy and sci-fi</a><a href="/style/advertising/">Advertising</a><a href="/style/branding/">Branding</a><a href="/style/storyboard/">Storyboard</a><a href="/style/product-photograph/">Product photography</a><a href="/style/landscape-nature/">Landscape and nature</a></div>
 </main>
 <script>
-(function(){
-  var imgs = document.querySelectorAll('.sgrid img');
-  for (var i=0;i<imgs.length;i++){
-    imgs[i].addEventListener('error', function(){
-      var img = this, t = +(img.dataset.tries || 0);
-      if (t < 1) {
-        img.dataset.tries = t + 1;
-        var src = img.getAttribute('src');
-        img.removeAttribute('src');
-        setTimeout(function(){ if (src) img.setAttribute('src', src); }, 1500);
-      } else {
-        var card = img.closest('.card');
-        if (card) card.classList.add('noimg');
-      }
-    });
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG' || !img.closest('.sgrid')) return;
+  if (!img.dataset.retry) {
+    img.dataset.retry = '1';
+    setTimeout(function () {
+      var s = img.getAttribute('src') || '';
+      img.setAttribute('src', s + (s.indexOf('?') > -1 ? '&' : '?') + 'retry=1');
+    }, 1500);
+    return;
   }
-})();
+  var card = img.closest('.card');
+  var cap = card && card.querySelector('.cap');
+  var name = (cap && cap.textContent || '').trim() || 'Image unavailable';
+  img.style.display = 'none';
+  if (card) {
+    card.classList.add('missed');
+    var ph = document.createElement('div');
+    ph.className = 'ph';
+    ph.textContent = name;
+    card.insertBefore(ph, card.firstChild);
+  }
+}, true);
 </script>
 </body>
 </html>

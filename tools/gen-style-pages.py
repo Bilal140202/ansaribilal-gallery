@@ -24,9 +24,35 @@ def page_url(slug, n):
 def card(rec):
     pid, img, model, aspect, w, h = rec
     return (f'<a class="card" href="/p/{pid}/">'
-            f'<img src="{esc(img)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
-            f'<span class="cap">{esc(model)}</span>'
-            f'<span class="ph">{esc(model)}</span></a>')
+            f'<img src="{esc(img)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+            f'<span class="cap">{esc(model)}</span></a>')
+
+SCRIPT = """<script>
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG' || !img.closest('.sgrid')) return;
+  if (!img.dataset.retry) {
+    img.dataset.retry = '1';
+    setTimeout(function () {
+      var s = img.getAttribute('src') || '';
+      img.setAttribute('src', s + (s.indexOf('?') > -1 ? '&' : '?') + 'retry=1');
+    }, 1500);
+    return;
+  }
+  var card = img.closest('.card');
+  var cap = card && card.querySelector('.cap');
+  var name = (cap && cap.textContent || '').trim() || 'Image unavailable';
+  img.style.display = 'none';
+  if (card) {
+    card.classList.add('missed');
+    var ph = document.createElement('div');
+    ph.className = 'ph';
+    ph.textContent = name;
+    card.insertBefore(ph, card.firstChild);
+  }
+}, true);
+</script>
+"""
 
 HEAD = '''<!doctype html>
 <html lang="en">
@@ -51,13 +77,10 @@ HEAD = '''<!doctype html>
 .sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
 .sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}}
 .sgrid img{{width:100%;height:auto;display:block}}
+.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416;min-height:120px}}
+.sgrid .ph{{display:grid;place-items:center;min-height:180px;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}}
+.sgrid .card.missed{{outline:1px solid #2a2a30}}
 .sgrid .cap{{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
-.sgrid .card{{background:#1b1b20}}
-.sgrid .ph{{display:none}}
-.sgrid .card.noimg img{{display:none}}
-.sgrid .card.noimg .cap{{display:none}}
-.sgrid .card.noimg .ph{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;line-height:1.35;color:#a6a6ad;background:repeating-linear-gradient(135deg,#1e1e24,#1e1e24 10px,#232329 10px,#232329 20px)}}
-
 .pager{{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}}
 .pager a,.pager span{{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}}
 .pager span.cur{{background:#333}}
@@ -77,26 +100,7 @@ HEAD = '''<!doctype html>
 <div class="pager">{pager}</div>
 <div class="catlist">{cats}</div>
 </main>
-<script>
-(function(){{
-  var imgs = document.querySelectorAll('.sgrid img');
-  for (var i=0;i<imgs.length;i++){{
-    imgs[i].addEventListener('error', function(){{
-      var img = this, t = +(img.dataset.tries || 0);
-      if (t < 1) {{
-        img.dataset.tries = t + 1;
-        var src = img.getAttribute('src');
-        img.removeAttribute('src');
-        setTimeout(function(){{ if (src) img.setAttribute('src', src); }}, 1500);
-      }} else {{
-        var card = img.closest('.card');
-        if (card) card.classList.add('noimg');
-      }}
-    }});
-  }}
-}})();
-</script>
-</body>
+{retry}</body>
 </html>
 '''
 
@@ -133,7 +137,7 @@ for slug in BUILD:
             ogimg=BASE + (COLL.get(slug, {}).get('cover') or ''),
             slug=esc(slug), h1=esc(f'{label} AI prompts'),
             lead=esc(desc), cards='\n'.join(card(r) for r in chunk),
-            pager=''.join(pager), cats=cats)
+            pager=''.join(pager), cats=cats, retry=SCRIPT)
         d = f'{ROOT}{page_url(slug, n)}'
         os.makedirs(d, exist_ok=True)
         open(f'{d}index.html', 'w', encoding='utf-8').write(out)
