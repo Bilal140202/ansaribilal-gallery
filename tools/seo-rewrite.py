@@ -41,11 +41,13 @@ def cut_words(s, n):
 def label(a, n=58):
     a = clean(a)
     # first sentence if it fits, else word-boundary cut
+    truncated = False
     m = re.match(r'(.+?[.!?])(\s|$)', a)
     if m and len(m.group(1)) <= n:
         s = m.group(1).rstrip('.')
     else:
         s = cut_words(a, n)
+        truncated = len(s) < len(a)
     s = s.rstrip(' .,;:')
     STOP = {'a','an','the','of','with','in','on','at','and','for','to','by','from','as','is','that','which'}
     words = s.split()
@@ -54,7 +56,20 @@ def label(a, n=58):
     s = ' '.join(words)
     if s and s[0].islower():
         s = s[0].upper() + s[1:]
+    if truncated and s:
+        s += '\u2026'
     return s
+
+def too_thin(lab):
+    bare = lab.rstrip('\u2026').strip()
+    if not bare or len(bare) < 25:
+        return True
+    w = bare.split()
+    return len(w) == 1 and bare[:1].isupper()
+
+def panel_label(a, cat):
+    lab = label(a)
+    return cat if too_thin(lab) else lab
 
 def desc_from(a, n=150):
     a = clean(a)
@@ -87,7 +102,7 @@ def related_static(i, k=6):
     pool.sort(key=lambda y: hashlib.md5((i + y).encode()).hexdigest())
     out = []
     for y in pool[:k]:
-        lab = label(items[y].get('a') or '', 55)
+        lab = panel_label(items[y].get('a') or '', CAT.get(items[y].get('c') or 'other', 'Image'))
         if not lab:
             continue
         out.append(f'<li><a href="/p/{y}/">{html.escape(lab)}</a></li>')
@@ -141,7 +156,7 @@ for i in ids:
     if not a.strip():
         continue
     cat = CAT.get(items[i].get('c') or 'other', 'Image')
-    lab = label(a)
+    lab = label(a).rstrip('\u2026')
     if not lab:
         continue
     title = html.escape(f'{cat} prompt: {lab} — ansaribilal.art', quote=True)
