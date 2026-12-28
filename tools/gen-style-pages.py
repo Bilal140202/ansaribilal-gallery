@@ -25,7 +25,8 @@ def card(rec):
     pid, img, model, aspect, w, h = rec
     return (f'<a class="card" href="/p/{pid}/">'
             f'<img src="{esc(img)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
-            f'<span class="cap">{esc(model)}</span></a>')
+            f'<span class="cap">{esc(model)}</span>'
+            f'<span class="ph">{esc(model)}</span></a>')
 
 HEAD = '''<!doctype html>
 <html lang="en">
@@ -51,6 +52,12 @@ HEAD = '''<!doctype html>
 .sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}}
 .sgrid img{{width:100%;height:auto;display:block}}
 .sgrid .cap{{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
+.sgrid .card{{background:#1b1b20}}
+.sgrid .ph{{display:none}}
+.sgrid .card.noimg img{{display:none}}
+.sgrid .card.noimg .cap{{display:none}}
+.sgrid .card.noimg .ph{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:12px;line-height:1.35;color:#a6a6ad;background:repeating-linear-gradient(135deg,#1e1e24,#1e1e24 10px,#232329 10px,#232329 20px)}}
+
 .pager{{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}}
 .pager a,.pager span{{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}}
 .pager span.cur{{background:#333}}
@@ -70,6 +77,25 @@ HEAD = '''<!doctype html>
 <div class="pager">{pager}</div>
 <div class="catlist">{cats}</div>
 </main>
+<script>
+(function(){{
+  var imgs = document.querySelectorAll('.sgrid img');
+  for (var i=0;i<imgs.length;i++){{
+    imgs[i].addEventListener('error', function(){{
+      var img = this, t = +(img.dataset.tries || 0);
+      if (t < 1) {{
+        img.dataset.tries = t + 1;
+        var src = img.getAttribute('src');
+        img.removeAttribute('src');
+        setTimeout(function(){{ if (src) img.setAttribute('src', src); }}, 1500);
+      }} else {{
+        var card = img.closest('.card');
+        if (card) card.classList.add('noimg');
+      }}
+    }});
+  }}
+}})();
+</script>
 </body>
 </html>
 '''
