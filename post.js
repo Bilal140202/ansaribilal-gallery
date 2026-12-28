@@ -76,7 +76,9 @@
   });
 
   // Prompt text + related strip, both from the same 100-item shard as the grid.
-  const rel = document.getElementById('rel');
+  // If the page already carries a static related list in its HTML, that is the
+  // only related list: do not build the card strip on top of it.
+  const rel = document.querySelector('.related .rlist') ? null : document.getElementById('rel');
   const shardUrl = (kind) => `/data/${kind}${kind === 'txt' ? '/' : ''}${P.shard}.json`;
 
   fetch(`/data/txt/${P.shard}.json`, { cache: 'force-cache' })
