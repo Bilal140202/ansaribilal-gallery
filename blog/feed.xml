@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-27T09:49:00+05:30</updated>
+  <updated>2026-12-28T09:25:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What a 64-bit fingerprint of every picture finds</title>
+    <link href="https://ansaribilal.art/blog/twins/"/>
+    <id>https://ansaribilal.art/blog/twins/</id>
+    <updated>2026-12-28T09:25:00+05:30</updated>
+    <published>2026-12-28T09:25:00+05:30</published>
+    <summary>Every picture has a 64-bit perceptual hash. 1,967 pictures share a hash with another picture, 735 of those groups are the same file, 201 are different files, and 2,528 pairs sit within eight bits.</summary>
+  </entry>
   <entry>
     <title>What a screen reader says on this site</title>
     <link href="https://ansaribilal.art/blog/alt-text/"/>
