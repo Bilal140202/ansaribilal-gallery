@@ -1,7 +1,7 @@
 import json, os, html, shutil, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://ansaribilal.art'
-PER = 48
+PER = 24
 MODELS = [('gpt-image', 'GPT Image'), ('nanobanana', 'Nanobanana'), ('midjourney', 'Midjourney')]
 facets = json.load(open(f'{ROOT}/data/facets.json'))
 by_model = {}
