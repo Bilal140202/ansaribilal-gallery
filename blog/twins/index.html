@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What a 64-bit fingerprint of every picture finds — ansaribilal.art</title>
+<meta name="description" content="Every picture has a 64-bit perceptual hash. 1,967 pictures share a hash with another picture, 735 of those groups are the same file, 201 are different files, and 2,528 pairs sit within eight bits.">
+<link rel="canonical" href="https://ansaribilal.art/blog/twins/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ansaribilal.art/blog/twins/">
+<meta property="og:site_name" content="ansaribilal.art">
+<meta property="og:title" content="What a 64-bit fingerprint of every picture finds">
+<meta property="og:description" content="Every picture has a 64-bit perceptual hash. 1,967 pictures share a hash with another picture, 735 of those groups are the same file, 201 are different files, and 2,528 pairs sit within eight bits.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="What a 64-bit fingerprint of every picture finds">
+<meta name="twitter:description" content="Every picture has a 64-bit perceptual hash. 1,967 pictures share a hash with another picture, 735 of those groups are the same file, 201 are different files, and 2,528 pairs sit within eight bits.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Writing — ansaribilal.art" href="/blog/feed.xml">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a 64-bit fingerprint of every picture finds", "description": "Every picture has a 64-bit perceptual hash. 1,967 pictures share a hash with another picture, 735 of those groups are the same file, 201 are different files, and 2,528 pairs sit within eight bits.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "url": "https://ansaribilal.art/blog/twins/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ansaribilal.art/blog/twins/"}, "author": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com", "sameAs": ["https://github.com/Bilal140202", "https://dev.to/ansaribilal"]}, "publisher": {"@type": "Person", "name": "Ansari Bilal", "url": "https://ansaribilal.com"}, "isPartOf": {"@type": "Blog", "name": "Writing — ansaribilal.art", "url": "https://ansaribilal.art/blog/"}, "inLanguage": "en"}</script>
+
+</head>
+<body class="post article">
+<header class="bar">
+  <a class="back" href="/">&#8592; Gallery</a>
+  <a class="back" href="/blog/" style="font-weight:400">Writing</a>
+  <a class="back" href="/projects/" style="margin-left:auto;font-weight:400">Projects</a>
+</header>
+<main class="wrap">
+  <article class="piece">
+    <h1>What a 64-bit fingerprint of every picture finds</h1>
+    <p class="stamp"><time datetime="2026-12-28">28 December 2026</time> · By <a href="https://ansaribilal.com">Ansari Bilal</a></p>
+<p>Every picture in this archive has a perceptual hash: a 64-bit number computed by shrinking the image to nine by eight pixels of grey, comparing each pixel with its neighbour, and writing down which way the brightness went. Two pictures with the same hash look the same at that size. It is a blunt instrument, and it is enough to find twins.</p>
+<p>I counted what it finds this morning.</p>
+<h2>936 groups hold more than one picture</h2>
+<p>1,967 of the 19,244 pictures sit in a group with at least one other picture that has exactly the same hash.</p>
+<p>735 of those groups are the same image file listed under two different prompts, which is the duplicate-row story from last week: 19,244 rows over 18,420 files.</p>
+<p>201 of them are different files. Different URLs, different bytes on the server, identical 64-bit fingerprint. That means the same picture was uploaded twice, or two pictures that a 9 by 8 grey reduction cannot tell apart.</p>
+<p>One example: mg_03eaa962a5 and sx_34d5128597 are two files with the same hash, and one is filed under portraits and the other under characters. At 64 bits the two are indistinguishable.</p>
+<h2>Widen it to eight bits and the count grows</h2>
+<p>Exact matches only catch twins. Allow the hashes to differ in up to eight of the 64 bits and the archive produces 2,528 pairs, which join up into 1,000 clusters covering 2,463 pictures. The four largest clusters hold 84, 84, 76 and 54 pictures each.</p>
+<p>The distance histogram, if you want the shape of it: 1,142 pairs are identical, 72 differ by one bit, 24 by two, 36 by three, 74 by four, then 124, 191, 345 and 520 as the allowance widens. It falls away fast and then flattens, which is what a real population of similar-looking pictures looks like rather than a pile of duplicates.</p>
+<h2>What identical does not mean</h2>
+<p>A 64-bit hash ignores colour entirely, ignores detail, and ignores anything smaller than one ninth of the width. Two very different posters with the same layout land on the same number. So 201 groups are not 201 proven duplicates; they are 201 places where I would look with my own eyes before saying anything.</p>
+<p>The 735 that share a file are not in doubt. Those are the same bytes.</p>
+<h2>I am not merging any of them</h2>
+<p>Merging rows would change what the archive says about how many prompts exist, and that is the number I keep counting. The pictures are what a removal request deletes, and the hash table is how I would find every row pointing at a file if I ever had to.</p>
+<p>So the fingerprint stays a tool for finding things, not a reason to delete them. If you want to see the 201, the pairs are in the data file the page loads, and this post is the map.</p>
+    <p class="stamp end-note">The archive is at <a href="/">ansaribilal.art</a>.</p>
+  </article>
+</main>
+</body>
+</html>
