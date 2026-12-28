@@ -118,12 +118,21 @@
     const box = document.getElementById('collections');
     if (!box) return;
     try {
-      const list = await fetch(`/data/collections.json?v=${DATA_V}`, { cache: 'force-cache' }).then((r) => r.json());
+      // legacy style canonical: /?style=x points its canonical at the real hub page
+    try {
+      const sp = new URLSearchParams(location.search);
+      const st = sp.get('style');
+      if (st) {
+        const link = document.querySelector('link[rel=canonical]');
+        if (link) link.href = `https://ansaribilal.art/style/${encodeURIComponent(st)}/`;
+      }
+    } catch (e) {}
+    const list = await fetch(`/data/collections.json?v=${DATA_V}`, { cache: 'force-cache' }).then((r) => r.json());
       if (!list.length) return;
       for (const c of list) {
         const a = document.createElement('a');
         a.className = 'coll';
-        a.href = `/?style=${encodeURIComponent(c.slug)}`;
+        a.href = `/style/${encodeURIComponent(c.slug)}/`;
         a.dataset.style = c.slug;
         const img = document.createElement('img');
         img.src = c.cover; img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';

@@ -34,10 +34,3 @@
   for = "/search.js"
   [headers.values]
     Cache-Control = "no-cache"
-
-# Legacy URL redirects live in an edge function, not in redirect rules:
-# the old build left ~2,385 dead /p/<id> URLs and a rule list that size is
-# what Netlify advises against. See netlify/edge-functions/legacy-redirects.ts.
-[[edge_functions]]
-  path = "/*"
-  function = "legacy-redirects"
