@@ -1,0 +1,106 @@
+import json, os, html, shutil, math
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = 'https://ansaribilal.art'
+PER = 48
+MODELS = [('gpt-image', 'GPT Image'), ('nanobanana', 'Nanobanana'), ('midjourney', 'Midjourney')]
+facets = json.load(open(f'{ROOT}/data/facets.json'))
+by_model = {}
+for rec in facets:
+    pid, img, model, aspect, cat, w, h = rec
+    if model:
+        by_model.setdefault(model, []).append((pid, img, model, aspect, w, h))
+
+def esc(s): return html.escape(s or '', quote=True)
+def url(slug, n): return f'/model/{slug}/' if n == 1 else f'/model/{slug}/{n}/'
+
+def card(rec):
+    pid, img, model, aspect, w, h = rec
+    return (f'<a class="card" href="/p/{pid}/">'
+            f'<img src="{esc(img)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+            f'<span class="cap">{esc(aspect)}</span></a>')
+
+HEAD = '''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canon}">
+{prev}{next}<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{ogimg}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
+<link rel="stylesheet" href="/style.css?v=3">
+<style>
+.stylewrap{{max-width:1100px;margin:0 auto;padding:18px 14px 60px}}
+.stylewrap h1{{font-size:clamp(22px,4vw,34px);margin:18px 0 6px}}
+.stylewrap p.lead{{opacity:.75;margin:0 0 18px;max-width:60ch}}
+.sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
+.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}}
+.sgrid img{{width:100%;height:auto;display:block}}
+.sgrid .cap{{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
+.pager{{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}}
+.pager a,.pager span{{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}}
+.pager span.cur{{background:#333}}
+.catlist{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}}
+.catlist a{{padding:6px 10px;border-radius:999px;background:#1b1b1f;color:#ddd;text-decoration:none;font-size:13px}}
+.catlist a.cur{{background:#eee;color:#111}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="back" href="/">&#8592; Gallery</a><span class="count">{slug}</span></header>
+<main class="stylewrap">
+<h1>{h1}</h1>
+<p class="lead">{lead}</p>
+<div class="sgrid">
+{cards}
+</div>
+<div class="pager">{pager}</div>
+<div class="catlist">{cats}</div>
+</main>
+</body>
+</html>
+'''
+
+shutil.rmtree(f'{ROOT}/model', ignore_errors=True)
+written = 0; urls = []
+for slug, label in MODELS:
+    recs = by_model.get(label, [])
+    if not recs:
+        continue
+    recs = sorted(recs, key=lambda r: (0 if (r[5] or 0) >= (r[4] or 1) else 1, r[0]))
+    total = len(recs); pages = math.ceil(total / PER)
+    for n in range(1, pages + 1):
+        chunk = recs[(n-1)*PER:n*PER]
+        title = (f'{label} prompts — {total:,} examples with images — ansaribilal.art' if n == 1
+                 else f'{label} prompts, page {n} of {pages} — ansaribilal.art')
+        desc = (f'{total:,} image prompts made with {label}, each shown with the picture it produced.'
+                + ('' if n == 1 else f' Page {n} of {pages}.'))
+        canon = BASE + url(slug, n)
+        prev = f'<link rel="prev" href="{BASE}{url(slug, n-1)}">\n' if n > 1 else ''
+        nxt = f'<link rel="next" href="{BASE}{url(slug, n+1)}">\n' if n < pages else ''
+        pager = []
+        if n > 1: pager.append(f'<a href="{url(slug, n-1)}" rel="prev">Previous</a>')
+        pager.append(f'<span class="cur">Page {n:,} of {pages:,}</span>')
+        if n < pages: pager.append(f'<a href="{url(slug, n+1)}" rel="next">Next</a>')
+        cats = ''.join(
+            f'<a class="cur" href="{url(s,1)}">{l}</a>' if s == slug else f'<a href="{url(s,1)}">{l}</a>'
+            for s, l in MODELS)
+        cats += '<a href="/style/portraits/">Browse by style</a>'
+        out = HEAD.format(title=esc(title), desc=esc(desc), canon=canon, prev=prev, next=nxt,
+                          ogimg=BASE + chunk[0][1], slug=esc(slug),
+                          h1=esc(f'{label} prompts'), lead=esc(desc),
+                          cards='\n'.join(card(r) for r in chunk),
+                          pager=''.join(pager), cats=cats)
+        d = f'{ROOT}{url(slug, n)}'
+        os.makedirs(d, exist_ok=True)
+        open(f'{d}index.html', 'w', encoding='utf-8').write(out)
+        written += 1; urls.append(canon)
+print(json.dumps({'pages_written': written,
+                  'models': {l: len(by_model.get(l, [])) for _, l in MODELS},
+                  'urls': len(urls)}, indent=1))
+json.dump(urls, open('/tmp/model-urls.json', 'w'))

@@ -24,6 +24,13 @@
 <link rel="icon" href="/logo-240.png" sizes="240x240" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css?v=3">
+<style>
+.modelnav{display:flex;gap:8px;align-items:center;padding:6px 10px 2px;overflow-x:auto;scrollbar-width:none}
+.modelnav::-webkit-scrollbar{display:none}
+.modelnav .mlabel{flex:0 0 auto;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.modelnav a{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:13px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent)}
+.modelnav a:hover{background:color-mix(in srgb,var(--fg) 9%,var(--card))}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -31,6 +38,13 @@
   <span class="count" id="count" hidden></span>
   <nav class="navlinks"><a href="/studio/">Studio</a><a href="/projects/">Projects</a><a href="/blog/">Writing</a></nav>
 </header>
+<nav class="modelnav" aria-label="Browse by model">
+  <span class="mlabel">Browse by model</span>
+  <a href="/model/gpt-image/">GPT Image</a>
+  <a href="/model/nanobanana/">Nanobanana</a>
+  <a href="/model/midjourney/">Midjourney</a>
+</nav>
+
 <div class="tools" id="tools">
   <label class="search">
     <span class="ico" aria-hidden="true">&#9906;</span>
@@ -53,6 +67,6 @@
 <p id="end" class="end" hidden>That's the whole gallery. <a href="/projects/">Projects</a> · <a href="/blog/">Writing</a></p>
 <noscript><p class="end">This gallery needs JavaScript to load images.</p></noscript>
 <script src="/app.js?v=2" defer></script>
-<script src="/search.js?v=7" defer></script>
+<script src="/search.js?v=8" defer></script>
 </body>
 </html>
