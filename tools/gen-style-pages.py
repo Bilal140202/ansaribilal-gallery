@@ -23,9 +23,11 @@ def page_url(slug, n):
 
 def card(rec):
     pid, img, model, aspect, w, h = rec
+    label = esc(model)
     return (f'<a class="card" href="/p/{pid}/">'
+            f'<div class="ph">{label}</div>'
             f'<img src="{esc(img)}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-            f'<span class="cap">{esc(model)}</span></a>')
+            f'<span class="cap">{label}</span></a>')
 
 SCRIPT = """<script>
 document.addEventListener('error', function (e) {
@@ -40,16 +42,8 @@ document.addEventListener('error', function (e) {
     return;
   }
   var card = img.closest('.card');
-  var cap = card && card.querySelector('.cap');
-  var name = (cap && cap.textContent || '').trim() || 'Image unavailable';
   img.style.display = 'none';
-  if (card) {
-    card.classList.add('missed');
-    var ph = document.createElement('div');
-    ph.className = 'ph';
-    ph.textContent = name;
-    card.insertBefore(ph, card.firstChild);
-  }
+  if (card) card.classList.add('missed');
 }, true);
 </script>
 """
@@ -75,12 +69,11 @@ HEAD = '''<!doctype html>
 .stylewrap h1{{font-size:clamp(22px,4vw,34px);margin:18px 0 6px}}
 .stylewrap p.lead{{opacity:.75;margin:0 0 18px;max-width:60ch}}
 .sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
-.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416}}
-.sgrid img{{width:100%;height:auto;display:block}}
-.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#141416;min-height:120px}}
-.sgrid .ph{{display:grid;place-items:center;min-height:180px;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}}
+.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#1b1b1f;min-height:120px}}
+.sgrid .ph{{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}}
+.sgrid img{{position:relative;z-index:1;width:100%;height:auto;display:block}}
 .sgrid .card.missed{{outline:1px solid #2a2a30}}
-.sgrid .cap{{position:absolute;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
+.sgrid .cap{{position:absolute;z-index:2;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
 .pager{{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}}
 .pager a,.pager span{{padding:8px 12px;border-radius:8px;background:#1b1b1f;color:#eee;text-decoration:none;font-size:14px}}
 .pager span.cur{{background:#333}}
