@@ -71,7 +71,7 @@ HEAD = '''<!doctype html>
 .sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}}
 .sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#1b1b1f;min-height:120px}}
 .sgrid .ph{{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}}
-.sgrid img{{position:relative;z-index:1;width:100%;height:auto;display:block}}
+.sgrid img{{position:relative;z-index:1;width:100%;height:auto;display:block;opacity:1}}
 .sgrid .card.missed{{outline:1px solid #2a2a30}}
 .sgrid .cap{{position:absolute;z-index:2;left:0;right:0;bottom:0;font-size:11px;padding:4px 6px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff}}
 .pager{{display:flex;gap:10px;align-items:center;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}}
