@@ -87,7 +87,8 @@ for kind, val in blocks:
         lis = ''.join(f'<li>{inline(x)}</li>' for x in val)
         body.append(f'<ul class="plain">{lis}</ul>')
     elif kind == 'updated':
-        body.append(f'<p class="stamp updated"><time datetime="{upd_date}">{html.escape(val, quote=False)}</time></p>')
+        if upd_date != pub_date:
+            body.append(f'<p class="stamp updated"><time datetime="{upd_date}">{html.escape(val, quote=False)}</time></p>')
     elif kind == 'code':
         esc = html.escape(val, quote=False)
         body.append('<div class="pblock">'
@@ -103,6 +104,7 @@ STYLE = """<style>
 .shot img{width:100%;height:auto;display:block;border-radius:var(--radius);background:var(--card)}
 .piece h3{margin:28px 0 6px;font-size:17px}
 .piece ul.plain{padding-left:18px}
+.bar .back + .back{margin-left:14px;padding-left:14px;border-left:1px solid color-mix(in srgb,var(--fg) 18%,transparent)}
 </style>
 """
 
