@@ -68,8 +68,12 @@ HEAD = '''<!doctype html>
 .stylewrap{{max-width:1100px;margin:0 auto;padding:18px 14px 60px}}
 .stylewrap h1{{font-size:clamp(22px,4vw,34px);margin:18px 0 6px}}
 .stylewrap p.lead{{opacity:.75;margin:0 0 18px;max-width:60ch}}
-.sgrid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-items:start}}
-.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#1b1b1f;min-height:120px}}
+.sgrid{{columns:6;column-gap:10px}}
+@media(max-width:1100px){{.sgrid{{columns:5}}}}
+@media(max-width:900px){{.sgrid{{columns:4}}}}
+@media(max-width:680px){{.sgrid{{columns:3}}}}
+@media(max-width:460px){{.sgrid{{columns:2}}}}
+.sgrid .card{{display:block;position:relative;border-radius:10px;overflow:hidden;background:#1b1b1f;min-height:120px;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 10px}}
 .sgrid .ph{{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font-size:12px;line-height:1.3;color:#c9c9cf;background:#1b1b1f}}
 .sgrid img{{position:relative;z-index:1;width:100%;height:auto;display:block;opacity:1}}
 .sgrid .card.missed{{outline:1px solid #2a2a30}}
