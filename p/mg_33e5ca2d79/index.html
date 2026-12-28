@@ -47,7 +47,69 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "subject": "Karina from K-pop group aespa, a woman in her early 20s with her signature sharp V-shaped face, large cat-like dark brown eyes, high bridge nose, and small mole on the left side of her chin. Long, silky straight black hair parted in the middle. Fair, porcelain skin with natural texture and pores. Wearing a tight black latex crop top and black leather shorts. Long manicured nails on right hand. Sharp eyeliner and glossy lips.",
+  "pose": "Leaning forward toward camera, upper body tilted down, head jutted slightly forward while eating. Right hand raised to mouth holding partially eaten waffle cone with light ice cream; lips parted around the cone taking a bite. Left arm out of frame. Shoulders slightly hunched. Natural candid mid-action moment.",
+  "environment": "Outdoor old town square in Prague at twilight/early night. Slightly blurred background with classic European buildings and lit arched windows. Paved stone ground.",
+  "camera": "Medium portrait from mid-thigh up, eye-level to slightly high angle pointing downward. Captures full torso and head with strong 3D depth.",
+  "lighting": "Direct hard frontal lighting from camera flash or strong street light, evenly illuminating face, chest, and arms. Soft shadows behind her. Background lit by warm ambient street and building lights against dark blue twilight sky.",
+  "mood_and_expression": "Casual, candid, relaxed night out. Focused expression on taking a bite of ice cream, spontaneous and unposed.",
+  "style_and_realism": "Extreme photorealism, amateur flash photography style. Raw, unedited candid snapshot. No beauty filters, no airbrushing, no smoothing. Full skin imperfections and natural shadows retained.",
+  "colors_and_tone": "High contrast with natural skin tones. Sleek black latex and leather textures against warmer dim background with yellow/orange lights and deep twilight sky.",
+  "quality_and_technical_details": "High resolution, crisp focus on face, hands, ice cream, and torso. Accurate subsurface scattering, reflective latex material texture, and specular highlights on lips and nails.",
+  "aspect_ratio_and_output": "9:16",
+  "controlnet": {
+    "pose_control": {
+      "model_type": "DWPose",
+      "purpose": "Exact skeletal and pose lock",
+      "constraints": [
+        "preserve shoulder width",
+        "preserve hip angle",
+        "preserve spine curvature",
+        "preserve limb placement"
+      ],
+      "recommended_weight": 1.0
+    },
+    "depth_control": {
+      "model_type": "ZoeDepth",
+      "purpose": "Depth, volume, and spatial lock",
+      "constraints": [
+        "preserve chest foreground dominance",
+        "prevent flat or compressed depth",
+        "maintain torso-to-background separation"
+      ],
+      "recommended_weight": 0.85
+    }
+  },
+  "negative_prompt": {
+    "forbidden_elements": [
+      "anatomy normalization",
+      "body proportion averaging",
+      "smaller bust than reference",
+      "reduced chest volume",
+      "flattened or compressed breasts",
+      "artificially supported breasts",
+      "slimmed torso",
+      "beauty standard enforcement",
+      "camera angles that reduce volume",
+      "wide-angle distortion not in reference",
+      "lens compression not in reference",
+      "cropping that removes volume",
+      "depth flattening",
+      "mirror selfies",
+      "phone-in-hand selfies",
+      "reflections",
+      "beautification filters",
+      "skin smoothing",
+      "plastic skin",
+      "airbrushed texture",
+      "stylized realism",
+      "editorial fashion proportions",
+      "more realistic reinterpretation",
+      "naturalization of prominent features"
+    ]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

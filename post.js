@@ -92,7 +92,7 @@
         promptEl.textContent = 'No prompt text recorded for this image.';
       }
     })
-    .catch(() => { promptEl.textContent = 'Could not load the prompt.'; });
+    .catch(() => { if (promptEl.classList.contains('loading')) promptEl.textContent = 'Could not load the prompt.'; });
 
   if (rel && Number.isInteger(P.shard)) {
     fetch(`/data/p${P.shard}.json?v=${DATA_V}`, { cache: 'force-cache' })

@@ -47,7 +47,111 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "generation_request": {
+    "meta_data": {
+      "tool": "NanoBanana Pro",
+      "task_type": "minimal_dance_editorial_9panel_grid",
+      "language": "en",
+      "priority": "highest",
+      "version": "v1.1_NEW_LOOK_NEW_BACKGROUND_NEW_POSES"
+    },
+    "input": {
+      "mode": "text_to_image",
+      "notes": "Create a photoreal 3x3 minimalist dance-fashion editorial grid featuring one adult woman across nine panels. Keep the same woman with strong facial consistency in all panels, but change the styling, background, and poses from the original concept. The visual style should still feel modern, clean, intimate, and movement-driven, but more elevated and visually fresh. She now wears a soft dove-gray or muted taupe fitted asymmetrical dance top paired with fluid high-waisted charcoal wide-leg pants or a refined draped dance-fashion bottom. The outfit should feel sophisticated, minimal, and architectural, with elegant fabric movement and no harness straps. Her hair should remain a chic short dark bob, but styled more polished and softly textured. The background should change to a muted warm-gray or pale stone editorial studio with soft tonal depth instead of pure white. Every panel should show a different expressive dance-inspired pose, with more sculptural body lines, stronger asymmetry, refined curves, floor work, kneeling positions, seated poses, stretched limbs, and elegant off-balance shapes. The result should feel like a high-end contemporary dance fashion editorial, subtle yet visually compelling."
+    },
+    "output_settings": {
+      "aspect_ratio": "4:5",
+      "orientation": "portrait",
+      "resolution_target": "ultra_high_res",
+      "num_images": 1,
+      "layout": {
+        "type": "grid",
+        "rows": 3,
+        "cols": 3,
+        "gutter": "thin",
+        "outer_border": "none",
+        "panel_consistency": "very_high"
+      },
+      "render_style": "minimal_editorial_realism",
+      "sharpness": "editorial_crisp",
+      "grain": "subtle_film",
+      "dynamic_range": "soft_clean_natural",
+      "color_grade": "stone_gray_editorial"
+    },
+    "subject": {
+      "identity": "one woman with highly consistent facial features across all nine panels",
+      "hair": "short polished dark bob with soft natural texture",
+      "outfit": "muted dove-gray or taupe asymmetrical fitted dance top with charcoal fluid wide-leg pants or refined draped dance-fashion bottoms",
+      "beauty": "clean editorial makeup, softly defined eyes, natural skin texture, understated modern finish"
+    },
+    "scene": {
+      "environment": "muted warm-gray or pale stone studio wall and floor with subtle tonal depth and no clutter",
+      "mood": "modern, sculptural, intimate, movement-led, refined, artistic",
+      "panel_direction": {
+        "panel_1": "low seated pose with one knee bent, one arm trailing across the floor, direct calm gaze",
+        "panel_2": "standing asymmetrical pose with one shoulder lifted and both arms forming a sculptural curve around the face",
+        "panel_3": "soft side-facing pose with elongated torso, one leg extended, and elegant neck line",
+        "panel_4": "floor-based contemporary pose with one arm reaching upward and the other grounded for balance",
+        "panel_5": "close seated portrait with one hand resting across the collarbone and a poised expression",
+        "panel_6": "standing pose with one arm overhead and the body slightly arched into a refined off-balance line",
+        "panel_7": "kneeling pose with the fabric pooling naturally, torso twisted gently, expressive hand placement",
+        "panel_8": "elongated diagonal pose with one leg folded under, one arm lifted, and subtle hair motion",
+        "panel_9": "cropped fashion-dance pose with hands near the waist and a strong sculptural torso line"
+      }
+    },
+    "camera": {
+      "framing": "mixed full body, seated portrait, and mid-body fashion compositions",
+      "angle": "clean editorial studio angles",
+      "focus": "sharp on face, body lines, fabric movement, and pose structure",
+      "depth_of_field": "clean studio clarity"
+    },
+    "lighting": {
+      "type": "soft directional editorial lighting",
+      "quality": "gentle sculpting with subtle shadow depth, clean skin tones, and refined shape definition",
+      "skin_rendering": "realistic skin texture, no plastic effect"
+    },
+    "must_have": [
+      "3x3 grid layout",
+      "one woman across all panels with strong identity consistency",
+      "new outfit design",
+      "new background setting",
+      "new dance-inspired poses",
+      "short dark bob hair",
+      "modern sculptural movement",
+      "minimal high-end editorial feel",
+      "photoreal quality",
+      "perfect anatomy",
+      "realistic hands",
+      "physically accurate posture and body balance",
+      "sharp face in every panel"
+    ],
+    "negative_prompt": [
+      "different identity in each panel",
+      "original white top and black harness outfit",
+      "pure white background",
+      "same exact poses as before",
+      "bright colorful background",
+      "glamorous nightclub setting",
+      "awkward limbs",
+      "bad anatomy",
+      "extra fingers",
+      "missing fingers",
+      "deformed hands",
+      "broken wrists",
+      "stiff shoulders",
+      "unnatural spine",
+      "plastic skin",
+      "blurry face",
+      "duplicate limbs",
+      "cartoon",
+      "low detail",
+      "text",
+      "logo",
+      "watermark"
+    ]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

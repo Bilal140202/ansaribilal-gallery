@@ -47,7 +47,388 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "meta": {
+    "image_quality": "Very High",
+    "image_type": "Digital Art / AI Generation (Triptych Montage)",
+    "resolution_estimation": "High definition vertical collage",
+    "file_characteristics": {
+      "compression_artifacts": "Low",
+      "noise_level": "Low",
+      "lens_type_estimation": "Varied per panel (Wide for car, Portrait/85mm for woman, Wide for diner)"
+    }
+  },
+  "global_context": {
+    "scene_description": "A vertical triptych montage displaying three distinct retro-cinematic scenes sharing a 'synthwave' or 'neo-noir' aesthetic. \n\nTop Panel: A side-profile view of a yellow classic muscle car parked at a gas station at night with wet pavement reflections and strong orange neon lighting. \n\nMiddle Panel: A cinematic portrait of a young woman with dark curly hair and a leather jacket, standing in a foggy, backlit urban environment with soft bokeh. \n\nBottom Panel: A highly detailed interior view of a retro diner counter, featuring stools, a tiled bar, kitchen equipment, and a glowing overhead menu board.",
+    "environment_type": "Composite (Outdoor/Outdoor/Indoor)",
+    "time_of_day": "Night",
+    "weather_atmosphere": "Moody, Wet, Foggy, Atmospheric",
+    "lighting": {
+      "source": "Artificial (Neon signage, street lamps, interior tungsten)",
+      "direction": "Mixed (Top-down for car, Backlit for woman, Overhead diffused for diner)",
+      "quality": "Soft, Diffused, Volumetric",
+      "color_temperature": "Warm Amber/Orange dominant with cool Teal/Blue shadows"
+    },
+    "color_palette": {
+      "dominant_hex_estimates": [
+        "#FF9900",
+        "#1A1A1A",
+        "#0B2226",
+        "#E6B800",
+        "#5E3A18"
+      ],
+      "accent_colors": [
+        "#00FFFF",
+        "#FF3300",
+        "#888888"
+      ],
+      "contrast_level": "High"
+    }
+  },
+  "composition": {
+    "camera_angle": "Eye-level (all panels)",
+    "framing": "Wide (Top), Medium Close-up (Middle), Wide (Bottom)",
+    "depth_of_field": "Deep (Top), Shallow (Middle), Deep (Bottom)",
+    "focal_point": "Panel 1: Car center; Panel 2: Woman's face; Panel 3: Illuminated menu board",
+    "symmetry_type": "Horizontal stacking",
+    "rule_of_thirds_alignment": "Woman aligned center; Car aligned lower third of top panel; Diner counter aligned lower third of bottom panel"
+  },
+  "objects": [
+    {
+      "id": "panel1_car",
+      "label": "Classic Muscle Car",
+      "category": "Vehicle",
+      "location": {
+        "relative_position": "Top Panel - Center/Bottom",
+        "bounding_box_percentage": {
+          "x": 0.15,
+          "y": 0.15,
+          "width": 0.7,
+          "height": 0.15
+        }
+      },
+      "dimensions_relative": "Large",
+      "distance_from_camera": "Mid",
+      "pose_orientation": "Side profile facing left",
+      "material": "Metal, Glass, Chrome",
+      "surface_properties": {
+        "texture": "Smooth automotive paint",
+        "reflectivity": "High",
+        "micro_details": "Chrome window trim, door handle, side marker light, hood scoop",
+        "wear_state": "Pristine/Restored"
+      },
+      "color_details": {
+        "base_color_hex": "#FFA500",
+        "secondary_colors": [
+          "#000000",
+          "#C0C0C0"
+        ],
+        "gradient_or_pattern": "Solid yellow with orange lighting gradients"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Sharp shadows underneath on wet pavement",
+        "highlight_zones": "Roof line, rear quarter panel, hood",
+        "translucency": "None"
+      }
+    },
+    {
+      "id": "panel1_gas_station",
+      "label": "Gas Station Canopy &amp; Pumps",
+      "category": "Structure",
+      "location": {
+        "relative_position": "Top Panel - Top/Left",
+        "bounding_box_percentage": {
+          "x": 0.0,
+          "y": 0.0,
+          "width": 0.5,
+          "height": 0.25
+        }
+      },
+      "dimensions_relative": "Large",
+      "distance_from_camera": "Mid",
+      "pose_orientation": "Structural background",
+      "material": "Metal, Plastic, Concrete",
+      "surface_properties": {
+        "texture": "Industrial",
+        "reflectivity": "Medium",
+        "micro_details": "Strip lighting, fuel pump nozzles, support pillars",
+        "wear_state": "Clean"
+      },
+      "color_details": {
+        "base_color_hex": "#FF4500",
+        "secondary_colors": [
+          "#FFFF00"
+        ],
+        "gradient_or_pattern": "Linear neon strips"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Casts orange glow onto car and ground",
+        "highlight_zones": "Light tubes",
+        "translucency": "None"
+      }
+    },
+    {
+      "id": "panel1_pavement",
+      "label": "Wet Asphalt",
+      "category": "Environment",
+      "location": {
+        "relative_position": "Top Panel - Bottom",
+        "bounding_box_percentage": {
+          "x": 0.0,
+          "y": 0.25,
+          "width": 1.0,
+          "height": 0.08
+        }
+      },
+      "dimensions_relative": "Wide",
+      "distance_from_camera": "Near to Mid",
+      "pose_orientation": "Horizontal plane",
+      "material": "Asphalt/Water",
+      "surface_properties": {
+        "texture": "Rough but wet",
+        "reflectivity": "High (Mirror-like reflections)",
+        "micro_details": "Puddles, ripples, reflected neon",
+        "wear_state": "Wet"
+      },
+      "color_details": {
+        "base_color_hex": "#050505",
+        "secondary_colors": [
+          "#FFA500"
+        ],
+        "gradient_or_pattern": "Reflective gradients"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "None",
+        "highlight_zones": "Puddle reflections",
+        "translucency": "None"
+      }
+    },
+    {
+      "id": "panel2_woman",
+      "label": "Portrait Subject",
+      "category": "Person",
+      "location": {
+        "relative_position": "Middle Panel - Center",
+        "bounding_box_percentage": {
+          "x": 0.3,
+          "y": 0.35,
+          "width": 0.4,
+          "height": 0.3
+        }
+      },
+      "dimensions_relative": "Medium",
+      "distance_from_camera": "Near",
+      "pose_orientation": "Front facing, head slightly tilted, gaze direct",
+      "material": "Skin, Hair, Leather Fabric",
+      "surface_properties": {
+        "texture": "Soft skin, frizzy/curly hair, glossy leather",
+        "reflectivity": "Low (skin), Medium (leather)",
+        "micro_details": "Flyaway hairs, collar details, zipper highlights",
+        "wear_state": "N/A"
+      },
+      "color_details": {
+        "base_color_hex": "#E0AC69",
+        "secondary_colors": [
+          "#101010",
+          "#333333"
+        ],
+        "gradient_or_pattern": "N/A"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Soft facial shadowing",
+        "highlight_zones": "Cheekbone, hair rim light, leather jacket ridges",
+        "translucency": "Subsurface scattering on skin"
+      }
+    },
+    {
+      "id": "panel2_background",
+      "label": "Urban Fog Environment",
+      "category": "Background",
+      "location": {
+        "relative_position": "Middle Panel - Full Background",
+        "bounding_box_percentage": {
+          "x": 0.0,
+          "y": 0.33,
+          "width": 1.0,
+          "height": 0.33
+        }
+      },
+      "dimensions_relative": "Background",
+      "distance_from_camera": "Far",
+      "pose_orientation": "N/A",
+      "material": "Fog/Atmosphere",
+      "surface_properties": {
+        "texture": "Gaseous/Hazy",
+        "reflectivity": "None",
+        "micro_details": "Bokeh circles, light diffusion",
+        "wear_state": "N/A"
+      },
+      "color_details": {
+        "base_color_hex": "#CC7A00",
+        "secondary_colors": [
+          "#004444"
+        ],
+        "gradient_or_pattern": "Gradient from warm center to cool edges"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "None",
+        "highlight_zones": "Light sources behind fog",
+        "translucency": "High"
+      }
+    },
+    {
+      "id": "panel3_menu_board",
+      "label": "Illuminated Menu",
+      "category": "Signage",
+      "location": {
+        "relative_position": "Bottom Panel - Top Center",
+        "bounding_box_percentage": {
+          "x": 0.15,
+          "y": 0.67,
+          "width": 0.7,
+          "height": 0.05
+        }
+      },
+      "dimensions_relative": "Medium width",
+      "distance_from_camera": "Mid",
+      "pose_orientation": "Horizontal overhead",
+      "material": "Plastic/Acrylic",
+      "surface_properties": {
+        "texture": "Smooth",
+        "reflectivity": "Low",
+        "micro_details": "Internal illumination, text lines",
+        "wear_state": "New"
+      },
+      "color_details": {
+        "base_color_hex": "#FFCC00",
+        "secondary_colors": [
+          "#FF0000"
+        ],
+        "gradient_or_pattern": "Glowing yellow box"
+      },
+      "text_content": {
+        "raw_text": "Cromonys ... Prooc... (Pseudo-text illegible)",
+        "font_style": "Cursive script and small sans-serif list",
+        "font_weight": "Regular",
+        "text_case": "Mixed",
+        "alignment": "Center/Spread",
+        "color_hex": "#CC0000"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Source of light for counter",
+        "highlight_zones": "Entire surface glowing",
+        "translucency": "Translucent plastic"
+      }
+    },
+    {
+      "id": "panel3_counter",
+      "label": "Diner Counter &amp; Stools",
+      "category": "Furniture",
+      "location": {
+        "relative_position": "Bottom Panel - Bottom",
+        "bounding_box_percentage": {
+          "x": 0.0,
+          "y": 0.85,
+          "width": 1.0,
+          "height": 0.15
+        }
+      },
+      "dimensions_relative": "Wide",
+      "distance_from_camera": "Near",
+      "pose_orientation": "Horizontal foreground",
+      "material": "Tile, Chrome, Vinyl",
+      "surface_properties": {
+        "texture": "Grid tiles on wall, smooth stool tops",
+        "reflectivity": "Medium (Chrome legs)",
+        "micro_details": "Grout lines, chrome reflections of floor",
+        "wear_state": "Clean"
+      },
+      "color_details": {
+        "base_color_hex": "#8B4513",
+        "secondary_colors": [
+          "#C0C0C0",
+          "#EFEFEF"
+        ],
+        "gradient_or_pattern": "Square tile pattern under counter"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Stools cast shadows on floor",
+        "highlight_zones": "Chrome rims of stools",
+        "translucency": "None"
+      },
+      "relationships": [
+        {
+          "type": "supporting",
+          "target_object_id": "panel3_stools"
+        }
+      ]
+    },
+    {
+      "id": "panel3_kitchen",
+      "label": "Back Kitchen Area",
+      "category": "Interior",
+      "location": {
+        "relative_position": "Bottom Panel - Center Depth",
+        "bounding_box_percentage": {
+          "x": 0.0,
+          "y": 0.72,
+          "width": 1.0,
+          "height": 0.13
+        }
+      },
+      "dimensions_relative": "Full Width",
+      "distance_from_camera": "Far",
+      "pose_orientation": "Background depth",
+      "material": "Stainless steel, Glass, Ceramic",
+      "surface_properties": {
+        "texture": "Cluttered, metallic",
+        "reflectivity": "High (steel equipment)",
+        "micro_details": "Stacks of plates, coffee machine, cups, dispensers",
+        "wear_state": "In use"
+      },
+      "color_details": {
+        "base_color_hex": "#A9A9A9",
+        "secondary_colors": [
+          "#FFFFFF",
+          "#FFA500"
+        ],
+        "gradient_or_pattern": "N/A"
+      },
+      "interaction_with_light": {
+        "shadow_casting": "Complex internal shadows",
+        "highlight_zones": "Reflections on coffee machine",
+        "translucency": "None"
+      }
+    }
+  ],
+  "background_details": {
+    "texture": "Panel 1: Sky/Trees; Panel 2: Fog; Panel 3: Kitchen clutter",
+    "patterns": "Panel 1: Horizontal neon; Panel 3: Grid tiles",
+    "lighting_behavior": "Top: Directional neon; Middle: Backlit diffusion; Bottom: Warm overhead flood",
+    "additional_elements": [
+      "Bare tree branches in top panel background",
+      "Blurred street lights in middle panel",
+      "Refrigerator unit on right side of bottom panel"
+    ]
+  },
+  "foreground_elements": {
+    "particles": "Top: Rain/Mist on ground; Middle: Atmospheric haze",
+    "artifacts": "Slight chromatic aberration in middle panel, soft glow bloom on all light sources"
+  },
+  "reconstruction_notes": {
+    "mandatory_elements_for_recreation": [
+      "Three-panel vertical layout",
+      "Yellow 1969 Camaro-style car",
+      "Wet pavement reflections",
+      "Woman with curly hair and leather jacket",
+      "Volumetric fog",
+      "Diner interior with overhead yellow menu",
+      "Warm orange/yellow dominant lighting scheme"
+    ],
+    "sensitivity_factors": "The specific 'glow' and 'bloom' of the lights is critical to the retro-cinematic vibe. The color grading must match the amber/teal contrast.",
+    "ambiguities": "The text on the diner menu is AI-generated gibberish and should be treated as stylized shapes rather than readable content. Specific car model is generic muscle car mix."
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

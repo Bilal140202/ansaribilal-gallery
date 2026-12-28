@@ -47,7 +47,40 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+"task": "editorial print poster, gritty collage style",
+"canvas": {
+"aspect_ratio": "4:5",
+"base": "off-white aged paper, creases, fold marks, risograph grain"
+},
+"fixed_structure": {
+"typography": {
+"content": "[Word]",
+"style": "ultra-condensed heavy sans, distressed letterpress ink, black",
+"layout": "single word fills the entire frame, bleeding off edges, sitting behind the subject"
+},
+"subject": {
+"content": "[Subject With Prop]",
+"treatment": "black &amp; white halftone newsprint cutout",
+"edge": "thin neon blue-green sticker outline",
+"position": "center, lower two-thirds, overlapping the giant word"
+},
+"accents": {
+"brush_strokes": "rough dry-brush marks in cyan, magenta, orange-red and amber, crossing diagonally behind the subject",
+"doodle": "one continuous thin black scribble line weaving through the composition"
+},
+"handwritten_note": {
+"content": "[Tagline]",
+"style": "casual black marker script, small, placed in negative space"
+},
+"finish": "slight ink misregistration, print texture overlay"
+},
+"variables_this_run": {
+"WORD": "TUNE",
+"SUBJECT_WITH_PROP": "young man in a windbreaker holding a vintage transistor radio up beside his head, eyes half closed",
+"TAGLINE": "find the hidden frequency"
+}
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

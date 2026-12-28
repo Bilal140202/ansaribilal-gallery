@@ -45,7 +45,7 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">SELECT warrior_profile, internal_battlefield, typography_overlay FROM Editorial_History_Posters WHERE empire = '{argument name="faction" default="[FACTION]"}' AND milestone = '{argument name="event" default="[EVENT]"}'; /* 视觉渲染逻辑 */ -- 基础色：# FFFFFF（纯白）。 -- 战士侧写：威严的侧写半身像。高对比度，粗犷的阴影。 -- 内部战场：将战士的躯干/面部内部替换为 AI_INFER（针对 {argument name="event" default="[EVENT]"} 的广阔景观、城堡和冲锋骑兵）。 -- 边缘处理：半身像底部渐变为尘埃、烟雾和行进的士兵。 -- 排版：在负空间中清晰浮现。优雅的博物馆展品格式。</p>
     </details>
     <p class="note" id="note"></p>
   </section>

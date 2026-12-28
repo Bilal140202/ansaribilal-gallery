@@ -47,7 +47,70 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">Image: 1
+Use the uploaded TARGET IMAGE as the exact master reference.
+
+Use the uploaded REFERENCE IMAGE only for the person's face and identity.
+
+Replace ONLY the main woman's face in the TARGET IMAGE with the face from the REFERENCE IMAGE. Preserve the reference person's recognizable facial features, eyes, nose, lips, face shape, skin texture and natural identity.
+
+IMPORTANT:
+- Remove the small reference/inset photo visible at the bottom-right corner completely.
+- Do NOT keep or recreate that inset image.
+- Do NOT change the main subject's body, pose, clothing, hair, background, lighting, camera angle, framing, composition, colors, shadows, or cinematic motion-blur effect.
+- Keep the black coat exactly the same.
+- Keep the long auburn/red hair exactly as it appears in the TARGET IMAGE.
+- Keep the subway/station background and horizontal motion blur exactly the same.
+- Keep the original image dimensions and overall composition.
+
+Only two changes are allowed:
+1. Replace the main subject's face with the face from the REFERENCE IMAGE.
+2. Completely remove the small inset/reference image from the bottom-right corner and naturally reconstruct that area to match the surrounding background.
+
+Everything else must remain absolutely unchanged.
+Photorealistic, seamless face integration, natural skin texture, accurate lighting and shadows, no identity drift, no extra objects, no redesign.
+
+Image: 2
+Use the uploaded TARGET IMAGE as the exact master image.
+
+Use the uploaded REFERENCE IMAGE only for the person's identity.
+
+Replace ONLY the face of the main central person with the face from the reference image.
+
+The face must match the reference person's:
+- exact facial identity
+- facial structure
+- eyes, eyebrows, nose, lips and jawline
+- skin tone and natural facial details
+- beard/moustache exactly as shown in the reference
+- hairstyle, hairline, hair texture and hair shape exactly as shown in the reference
+
+IMPORTANT:
+If the reference person has no beard or moustache, the final person must also have NO beard or moustache.
+If the reference person has a beard or moustache, preserve it naturally.
+
+Do NOT change anything else in the TARGET IMAGE.
+
+Preserve exactly:
+- black-and-white monochrome style
+- sunglasses
+- white suit and white shirt
+- body, physique and proportions
+- pose and posture
+- hands
+- background
+- all surrounding people
+- foreground silhouettes
+- lighting and shadows
+- camera angle
+- framing and composition
+- depth of field
+- image quality and cinematic atmosphere
+
+Do not alter, remove, add, or redesign any element.
+
+FINAL RULE:
+Only the main person's face, identity, hair and facial hair should come from the REFERENCE IMAGE. Everything else must remain exactly the same as the TARGET IMAGE.</p>
     </details>
     <p class="note" id="note"></p>
   </section>

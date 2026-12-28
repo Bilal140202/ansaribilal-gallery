@@ -46,7 +46,80 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个复杂的 JSON 配置，用于模拟超逼真的 MacBook 屏幕，显示一对特定情侣的 Photo Booth 自拍，包括物理屏幕伪影、UI 布局和严格的身份保留设置。
+
+提示词
+翻译前
+```json
+{
+  "task_configuration": {
+    "task_type": "screen_simulation_photorealism",
+    "target_model": "SDXL_1.0_Refiner",
+    "aspect_ratio": "3:4",
+    "resolution": {
+      "width": 1152,
+      "height": 1536
+    }
+  },
+  "visual_hierarchy": {
+    "layer_1_physical_macro": {
+      "camera_angle": "俯视，高角度",
+      "framing": "MacBook 屏幕占据画面 95%",
+      "surface_imperfections": [
+        "细微的像素网格纹理（莫尔条纹）",
+        "玻璃上的微小灰尘颗粒",
+        "光面屏幕上微弱的环境光反射",
+        "指纹污迹"
+      ],
+      "foreground_anchor": "下边缘可见一小条物理键盘"
+    },
+    "layer_2_digital_interface": {
+      "theme": "深色模式 (macOS)",
+      "window_layout": {
+        "left_panel": "Spotify“我喜欢的歌曲”播放列表（暗淡）",
+        "right_panel": "Photo Booth 实时预览窗口（主要焦点）"
+      }
+    },
+    "layer_3_nested_subject_content": {
+      "context": "Photo Booth 窗口内",
+      "environment": "昏暗的卧室，米白色墙壁，凌乱的床上用品",
+      "lighting_simulation": "冷色屏幕光与暖色肤色混合，深邃的夜间阴影",
+      "subjects": {
+        "shared_attributes": [
+          "超大黑色连帽衫",
+          "帽子向后推（脸部完全可见）",
+          "斜倚姿势",
+          "看着屏幕"
+        ],
+        "subject_a_guy": {
+          "identity_target": "{argument name=\"guy reference image in english\" default=\"2nd image attached\"}",
+          "action": "右手拿着一部带有透明反光手机壳的手机",
+          "position": "右/中"
+        },
+        "subject_b_girl": {
+          "identity_target": "{argument name=\"girl reference image in english\" default=\"1st image attached\"}",
+          "action": "紧挨着主体 A 休息",
+          "position": "左/中"
+        }
+      }
+    }
+  },
+  "prompt_assembly": {
+    "positive_prompt": "MacBook 屏幕的超写实俯视镜头。屏幕表面有可见的灰尘、像素网格和反射。屏幕显示一个 Photo Booth 窗口，其中有一对情侣在一个黑暗的房间里。[主体描述]。他们穿着黑色连帽衫。灯光昏暗，自然，夜间，带蓝色屏幕光。高保真，原始照片，未经编辑。",
+    "negative_prompt": "矢量图，截图，平面数字图像，干净的玻璃，完美的屏幕，日光，明亮的影室灯，卡通，3D 渲染，绘画，水印"
+  },
+  "identity_preservation_settings": {
+    "strictness_level": "CRITICAL",
+    "methodology": {
+      "face_restoration": false,
+      "note": "禁用通用面部修复器 (CodeFormer) 以避免出现“塑料感”。使用 IP-Adapter。",
+      "control_net_stack_multiline_placeholder": "[ControlNet configuration continues here]"
+    }
+  }
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

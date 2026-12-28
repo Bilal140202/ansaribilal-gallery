@@ -47,7 +47,54 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_style": {
+    "type": "photorealistic",
+    "aesthetic": "Instagram shot",
+    "effects": [
+      "film grain",
+      "direct flash"
+    ]
+  },
+  "composition": {
+    "framing": "waist-up photograph",
+    "aspect_ratio": "9:16"
+  },
+  "subject": {
+    "description": " woman Sydney Sweeney",
+    "constraint_note": "do not alter the sensitivity of the face and features",
+    "pose": {
+      "orientation": "facing the camera directly",
+      "head": "tilted slightly to the side",
+      "eyes": "closed",
+      "action": "covering her face with her hand, pulling her elbow away and lifting it to the side",
+      "mood": [
+        "elegant",
+        "pensive",
+        "playful"
+      ]
+    },
+    "appearance": {
+      "attire": [
+        "black velvet corset",
+        "expensive black cape"
+      ],
+      "hair": "loose",
+      "makeup": {
+        "style": "nude",
+        "lipstick": "matte nude"
+      },
+      "details": [
+        "décolletage highlighted",
+        "long, square black nails"
+      ]
+    }
+  },
+  "setting": {
+    "background": "white wall",
+    "foreground_elements": "art object placed in front of the wall"
+}
+ }</p>
     </details>
     <p class="note" id="note"></p>
   </section>

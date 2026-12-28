@@ -46,7 +46,24 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "background": "real photographic location, natural/slightly desaturated",
+    "subject": "real person photo, white-outlined cut-out sticker treatment, placed ON background",
+    "props": "all floating elements also white-outlined cut-outs: real product photos, illustrated badges, sticker decals",
+    "typography": "2-line title: top line RED, bottom line BLUE, comic bold rounded with white stroke",
+    "subtitle": "yellow pill/capsule badge below title",
+    "extras": "speech bubble with symbols, lightning bolt decoratives",
+    "format": "16:9 horizontal"
+  },
+  "negative": "composited/blended subject, gradient background, clean minimal, subject shadow-matched to scene",
+  "variables": {
+    "subject": "[Person With A Distinct Job/Activity + Colorful Outfit]",
+    "location": "[Real Vivid Background: Specific Indoor Or Outdoor Environment]",
+    "title": "[2-Line Event/Activity Name: Red Top + Blue Bottom]",
+    "prop_stickers": "[5-8 Themed Cut-Out Props From Their World]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -46,7 +46,7 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">class ModernistExhibitionPoster:     def __init__(self, topic="[Topic]"):         self .style = "Swiss modernist + Bauhaus editorial poster"         self.canvas = "square or vertical poster"         self.grid = "strict asymmetric grid with large negative space"         self.palette = AI_INFER("3-5 bold colors from topic mood and cultural context")         self.typography = "oversized condensed sans or elegant modern serif"      def infer_hero_image(self):         return AI_INFER(             "the most iconic visual representation of TOPIC: portrait, object, silhouette, artifact, architecture, animal, machine, landscape, symbol, or scene"         )      def poster_system(self):         return {             "title": AI_INFER("one short powerful title derived from TOPIC"),             "subtitle": AI_INFER("2-5 word exhibition phrase"),             "index_number": AI_INFER("series number / chapter mark / archive code"),             "microcopy": AI_INFER("small location/date/collection-style text"),             "geometry": AI_INFER("rectangles, circles, bars, margins, rules, or blocks that echo TOPIC")         }  # EXECUTE: # Render TOPIC as a premium modernist exhibition poster. # One dominant hero image + strict grid + bold color geometry + museum-grade typography.</p>
     </details>
     <p class="note" id="note"></p>
   </section>

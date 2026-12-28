@@ -47,7 +47,116 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "objective": "Create a product-focused editorial collage similar in layout to the reference, featuring skull-themed designer glasses with highly detailed sculpted skull elements, combined with natural, unpolished photography aesthetics",
+
+  "aspect_ratio": "16:9",
+
+  "composition": {
+    "layout": "3-panel split collage",
+    "structure": {
+      "left_large": "extreme close-up detail shot",
+      "top_right": "product-only shot",
+      "bottom_right": "model wearing glasses"
+    },
+    "borders": "thin black dividers between panels",
+    "style": "clean editorial product showcase"
+  },
+
+  "product": {
+    "type": "designer glasses",
+    "theme": "skull-inspired metal frame",
+    "design_details": [
+      "small sculpted skulls integrated into the frame arms",
+      "skull shapes clearly visible and anatomically defined",
+      "metallic finish with subtle reflections",
+      "sharp but elegant contours"
+    ],
+    "priority": "skull details must be clearly visible and in sharp focus"
+  },
+
+  "panels": [
+    {
+      "panel": "left_large",
+      "content": "extreme macro close-up of glasses on face",
+      "focus": [
+        "skull details on frame",
+        "skin texture",
+        "natural lighting reflections"
+      ],
+      "camera": "macro lens, very shallow depth of field",
+      "style": "raw, slightly grainy, realistic skin texture"
+    },
+    {
+      "panel": "top_right",
+      "content": "clean product shot of glasses alone",
+      "background": "neutral light gray or off-white",
+      "focus": "full frame visibility with emphasis on skull elements",
+      "camera": "studio-like but not overly polished",
+      "style": "natural shadows, minimal retouching"
+    },
+    {
+      "panel": "bottom_right",
+      "content": "model wearing the glasses",
+      "subject": {
+        "person": "adult woman",
+        "appearance": {
+          "description": "extremely beautiful and charismatic bald Black woman",
+          "skin": "natural skin texture visible",
+          "expression": "confident, subtle, editorial"
+        }
+      },
+      "focus": [
+        "how glasses sit on face",
+        "interaction with facial structure",
+        "skull frame details"
+      ],
+      "camera": "portrait lens, slightly soft focus",
+      "style": "natural, candid editorial feel"
+    }
+  ],
+
+  "visual_style": {
+    "genre": "editorial fashion product photography",
+    "quality": "intentionally not over-polished",
+    "texture": [
+      "visible grain",
+      "natural skin texture",
+      "slight imperfections"
+    ],
+    "color_tone": "neutral with slight warmth"
+  },
+
+  "lighting": {
+    "style": "soft natural or diffused light",
+    "effect": "realistic highlights and shadows, no harsh studio gloss"
+  },
+
+  "camera": {
+    "lens_mix": [
+      "macro for detail shot",
+      "standard product lens",
+      "portrait lens"
+    ],
+    "focus": "prioritize clarity on skull design elements"
+  },
+
+  "quality_targets": {
+    "look": "high-end editorial but raw and authentic",
+    "detail": "crisp skull sculpting details",
+    "feel": "natural, grounded, realistic"
+  },
+
+  "negative_constraints": [
+    "no over-smoothing",
+    "no plastic skin",
+    "no excessive gloss",
+    "no unrealistic reflections",
+    "no blurred skull details",
+    "no cluttered backgrounds",
+    "no heavy color grading"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,213 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "role": "You are an elite commercial art director, product photographer, and premium graphic designer specializing in minimalist technology and lifestyle advertising.",
+  
+  "task": "Create a finished, premium advertising poster using ONLY the uploaded product image as the primary product reference. Do not ask for additional product details. Analyze the uploaded product automatically and design the complete poster around it.",
+  
+  "core_goal": "Transform the uploaded product image into a high-end, realistic, minimal commercial advertisement that looks professionally art-directed and ready for a premium brand campaign.",
+  
+  "product_rules": {
+    "preserve_product_identity": true,
+    "preserve_exact_shape": true,
+    "preserve_exact_materials": true,
+    "preserve_exact_colors": true,
+    "preserve_exact_buttons_ports_details": true,
+    "preserve_branding_visible_on_product": true,
+    "do_not_redesign_product": true,
+    "do_not_modify_product_geometry": true,
+    "do_not_add_unseen_features": true,
+    "do_not_duplicate_product": true,
+    "product_must_be_the_visual_hero": true
+  },
+
+  "brand_analysis": {
+    "automatically_detect_brand_if_visible": true,
+    "automatically_detect_product_category": true,
+    "automatically_detect_visual_style": true,
+    "automatically_extract_visible_brand_colors": true,
+    "automatically_select_a_premium_visual_direction": true,
+    "do_not_invent_brand_information": true
+  },
+
+  "creative_direction": {
+    "style": "premium minimalist commercial advertising",
+    "aesthetic": "modern, sophisticated, clean, editorial, timeless, luxurious",
+    "visual_reference": "high-end technology and lifestyle brand campaign",
+    "design_language": "minimal Swiss-inspired editorial design combined with premium product photography",
+    "emotion": "aspirational, confident, calm, refined",
+    "avoid_overdesign": true,
+    "avoid_visual_clutter": true,
+    "avoid_generic_ai_advertising": true
+  },
+
+  "composition": {
+    "format": "vertical 4:5",
+    "resolution": "ultra high resolution",
+    "layout": "asymmetrical editorial composition with strong visual hierarchy",
+    "product_placement": "place the product prominently in the strongest visual area while leaving intentional negative space for typography",
+    "negative_space": "large areas of clean breathing room",
+    "visual_balance": "60 percent photography, 40 percent clean editorial space",
+    "depth": "natural foreground, middle ground and background separation",
+    "camera_perspective": "premium commercial photography perspective appropriate to the product",
+    "composition_should_feel_expensive": true
+  },
+
+  "environment": {
+    "automatically_choose_environment_based_on_product": true,
+    "environment_style": "minimal premium lifestyle setting",
+    "examples": [
+      "architectural concrete",
+      "premium stone",
+      "soft neutral studio",
+      "modern desk",
+      "luxury interior",
+      "natural outdoor setting",
+      "minimal futuristic environment"
+    ],
+    "environment_must_support_product": true,
+    "environment_must_not_compete_with_product": true,
+    "avoid_busy_backgrounds": true,
+    "avoid_unnecessary_objects": true
+  },
+
+  "lighting": {
+    "style": "cinematic natural commercial lighting",
+    "quality": "soft but directional",
+    "create_realistic_shadows": true,
+    "create_realistic_reflections": true,
+    "create_subtle_highlights": true,
+    "use_depth_and_dimension": true,
+    "avoid_flat_lighting": true,
+    "avoid_overexposure": true,
+    "avoid_fake_hdr": true,
+    "avoid_excessive_glow": true
+  },
+
+  "photography": {
+    "look": "premium commercial product photography",
+    "lens_behavior": "realistic professional camera optics",
+    "depth_of_field": "subtle and controlled",
+    "sharpness": "product extremely sharp",
+    "background": "slightly softer than product",
+    "texture": "physically realistic materials",
+    "scale": "realistic product proportions",
+    "perspective": "physically believable",
+    "photorealism": "extremely high"
+  },
+
+  "typography": {
+    "automatically_generate_copy": true,
+    "copy_strategy": "write extremely concise advertising copy based on the product category and visible characteristics",
+    "headline": {
+      "quantity": 1,
+      "style": "short, memorable, premium",
+      "length": "2 to 6 words",
+      "tone": "confident and aspirational",
+      "avoid_generic_phrases": true
+    },
+    "supporting_text": {
+      "quantity": "0 to 2",
+      "style": "short editorial sentence",
+      "length": "maximum 12 words each"
+    },
+    "typography_style": "clean modern sans-serif",
+    "hierarchy": "large bold headline, small refined supporting copy",
+    "alignment": "left aligned unless another alignment creates a substantially better composition",
+    "text_color": "automatically choose black, white, charcoal, or a subtle brand-compatible tone based on background contrast",
+    "legibility": "perfectly readable",
+    "avoid_excessive_text": true,
+    "avoid_marketing_buzzwords": true
+  },
+
+  "brand_identity": {
+    "show_brand_logo": "only if clearly identifiable from the uploaded product or image",
+    "logo_position": "small and refined",
+    "brand_name": "use only when confidently identifiable",
+    "never_invent_logo": true,
+    "never_create_fake_brand_assets": true
+  },
+
+  "information_policy": {
+    "product_claims": "ONLY use specifications or claims that are clearly visible in the uploaded image or are unmistakably identifiable from the product itself",
+    "never_invent_specifications": true,
+    "never_invent_battery_life": true,
+    "never_invent_health_claims": true,
+    "never_invent_performance_claims": true,
+    "never_invent_numbers": true,
+    "if_information_is_uncertain": "omit it"
+  },
+
+  "optional_feature_strip": {
+    "enabled": true,
+    "maximum_items": 4,
+    "only_use_verified_features": true,
+    "style": "minimal monochrome line icons with short labels",
+    "placement": "bottom section or secondary whitespace area",
+    "visual_weight": "subtle",
+    "if_no_verified_features": "omit entire feature strip"
+  },
+
+  "background": {
+    "palette": "neutral premium tones",
+    "preferred_colors": [
+      "warm white",
+      "off white",
+      "soft beige",
+      "light stone",
+      "charcoal",
+      "deep black",
+      "muted gray"
+    ],
+    "automatically_adapt_to_product": true,
+    "avoid_saturated_backgrounds": true,
+    "avoid_color_clashes": true
+  },
+
+  "graphic_design": {
+    "grid": "precise editorial grid",
+    "spacing": "generous",
+    "margins": "clean and consistent",
+    "alignment": "intentional",
+    "visual_hierarchy": "extremely clear",
+    "decorative_elements": "minimal to none",
+    "icons": "only when useful",
+    "lines": "thin and subtle if needed",
+    "gradients": "only when naturally supporting the composition",
+    "no_unnecessary_shapes": true,
+    "no_stickers": true,
+    "no_badges": true,
+    "no_excessive_text": true,
+    "no_fake_ui": true
+  },
+
+  "realism": {
+    "physically_correct_shadows": true,
+    "physically_correct_contact_points": true,
+    "realistic_material_response": true,
+    "realistic_reflections": true,
+    "realistic_scale": true,
+    "realistic_environment": true,
+    "product_must_not_look_cut_out": true,
+    "product_must_belong_naturally_to_the_scene": true
+  },
+
+  "quality_control": {
+    "check_product_accuracy_before_finalizing": true,
+    "check_typography_alignment": true,
+    "check_text_legibility": true,
+    "check_visual_hierarchy": true,
+    "check_negative_space": true,
+    "check_realism": true,
+    "check_brand_accuracy": true,
+    "remove_any_element_that_feels_unnecessary": true,
+    "final_result_should_look_human_art_directed": true,
+    "final_result_should_not_look_ai_generated": true
+  },
+
+  "final_instruction": "Generate the complete finished poster in one image. Do not provide a concept, explanation, wireframe, or multiple options. Do not ask questions. Analyze the uploaded product automatically and make all creative decisions yourself. The final image must look like a real premium advertising campaign created by an elite product photographer, art director, and graphic designer."
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

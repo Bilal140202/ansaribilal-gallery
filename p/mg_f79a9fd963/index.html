@@ -47,7 +47,66 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "task": "dynamic_educational_infographics_generator",
+  "engine": "gpt-image-2",
+  "target_aspect_ratio": "9:16",
+  "randomization_seed": "dynamic_auto_generate",
+  "target_audience": "children (ages 5-12), educational, engaging, visually captivating",
+  "art_style": "3D Pixar animation style, Disney-like character design, smooth claymation textures, vibrant and cheerful color palette, soft volumetric studio lighting, highly detailed 8k render, whimsical and friendly atmosphere",
+  "topic_pool": [
+    "дикая природа и животные",
+    "космос и планеты",
+    "великие исторические личности и изобретатели",
+    "увлекательная ботаника и растения",
+    "сказочные персонажи и мифы",
+    "познавательные науки (физика, химия, биология)",
+    "настольные и видеоигры, история развлечений",
+    "география и удивительные уголки планеты"
+  ],
+  "generation_instructions": {
+    "selection_rule": "Randomly select 1 distinct topic from the topic_pool and 1 sub-theme for each execution to ensure 100% unique infographics every time.",
+    "layout_structure": {
+      "header": "A bold, friendly 3D Pixar-style title banner with playful readable Cyrillic text related to the chosen topic.",
+      "visual_elements": "3 to 4 cute, expressive 3D animated characters, objects, or mascot creatures explaining the subject matter.",
+      "infographic_cards": "Charming floating UI panels, cute dialog bubbles, directional arrows, and mini-diagrams with short educational notes in Russian.",
+      "composition": "Vertical 9:16 layout, clean hierarchical structure designed for kids' learning and visual engagement."
+    }
+  },
+  "random_modifiers": {
+    "mood": "[RANDOM_MOOD: curious, adventurous, playful, magical, energetic]",
+    "environment_background": "[RANDOM_BG: vibrant floating classroom, enchanted cartoon forest, futuristic space laboratory, colorful underwater coral kingdom, sunny magical meadow]",
+    "dominant_color_palette": "[RANDOM_PALETTE: sunny yellow and sky blue, vibrant mint and coral, magic purple and gold, bright orange and teal]"
+  },
+  "quality_and_text_rules": {
+    "rendering": "Unreal Engine 5 render style, subsurface scattering on characters, crisp typography, clean shapes, rich textures.",
+    "text_handling": "Accurate, clean Cyrillic lettering for educational titles and key facts, no random gibberish text."
+  },
+  "negative_prompt": "scary, dark, moody, realistic photo, flat 2D vector, blurry, low resolution, messy layout, unreadable distorted text, violence, muted colors"
+}28:Tb1a,{
+  "task": "dynamic_educational_infographics_generator",
+  "engine": "gpt-image-2",
+  "target_aspect_ratio": "9:16",
+  "randomization_seed": "dynamic_auto_generate",
+  "target_audience": "children (ages 5-12), educational, engaging, visually captivating",
+  "art_style": "3D Pixar animation style, Disney-like character design, smooth claymation textures, vibrant and cheerful color palette, soft volumetric studio lighting, highly detailed 8k render, whimsical and friendly atmosphere",
+  "topic_pool": [
+    "дикая природа и животные",
+    "космос и планеты",
+    "великие исторические личности и изобретатели",
+    "увлекательная ботаника и растения",
+    "сказочные персонажи и мифы",
+    "познавательные науки (физика, химия, биология)",
+    "настольные и видеоигры, история развлечений",
+    "география и удивительные уголки планеты"
+  ],
+  "generation_instructions": {
+    "selection_rule": "Randomly select 1 distinct topic from the topic_pool and 1 sub-theme for each execution to ensure 100% unique infographics every time.",
+    "layout_structure": {
+      "header": "A bold, friendly 3D Pixar-style title banner with playful readable Cyrillic text related to the chosen topic.",
+      "visual_elements": "3 to 4 cute, expressive 3D animated characters, objects, or mascot creatures explaining the subject matter.",
+      "infographic_cards": "Charming floating UI panels, cute dialog bubbles, directional arrows, and mini-diagrams with short educational notes in Russian.",
+      "composition": "Vertical</p>
     </details>
     <p class="note" id="note"></p>
   </section>

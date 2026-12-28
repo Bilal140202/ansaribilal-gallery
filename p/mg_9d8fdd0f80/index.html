@@ -47,7 +47,32 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_request": {
+    "format": "4-panel collage",
+    "style": "Realistic portrait",
+    "perspective": "High-angle shot, close to face",
+    "constraints": "Face must be 100% identical across all panels",
+    "subject": {
+      "appearance": "Beautiful young woman with fair, smooth, flawless skin that looks healthy and naturally glowing. Shiny brown hair styled in a loose bun (messy bun). Soft, gentle makeup with flushed pink lips.",
+      "accessories": ["Thick, large, transparent clear-frame glasses with a pink tone (clear frame 1.2)", "Small silver butterfly necklace"],
+      "clothing": "Pink T-shirt",
+      "gaze": "Directly at the camera"
+    },
+    "lighting_and_tone": {
+      "lighting_type": "Direct flash with a soft, diffused glow effect",
+      "lighting_characteristics": "Flash light spreads evenly, highlights slightly overexposed, soft reflective highlights on skin",
+      "color_palette": "Creamy white / creamy mauve",
+      "skin_glow": "Slightly pinkish glow"
+    },
+    "panels": {
+      "panel_1": "Sweet laughing pose",
+      "panel_2": "Peace sign pose",
+      "panel_3": "Metal hand sign pose",
+      "panel_4": "Cute pose"
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

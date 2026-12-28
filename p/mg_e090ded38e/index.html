@@ -47,7 +47,151 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "type": "image_generation_prompt",
+  "style": "Polaroid-style candid photography",
+  "camera_style": {
+    "camera": "Polaroid instant camera",
+    "look": "ordinary snapshot",
+    "effects": [
+      "slight blur",
+      "soft focus",
+      "flash-lit dark room glow",
+      "light scattering from on-camera flash",
+      "subtle film grain",
+      "slight exposure falloff"
+    ]
+  },
+  "identity_preservation": {
+    "use_reference_images": true,
+    "strict_identity_lock": true,
+    "alter_face": false,
+    "notes": "Do not change or distort either person’s facial features, expressions, or proportions."
+  },
+  "subjects": [
+    {
+      "gender": "female",
+      "identity": "user",
+      "pose": "cute, casual pose standing close to the boy",
+      "prop": "holding a burger",
+      "expression": "natural, playful, candid"
+    },
+    {
+      "gender": "male",
+      "identity": "boy from reference",
+      "pose": "cute, relaxed pose next to the girl",
+      "prop": "holding a red Coca-Cola can",
+      "expression": "natural, playful, candid"
+    }
+  ],
+  "interaction": {
+    "relationship": "friendly and cute",
+    "body_language": "standing close together, relaxed, slightly leaning toward each other"
+  },
+  "environment": {
+    "background": "plain white curtains",
+    "location": "indoor room",
+    "lighting": {
+      "type": "single on-camera flash",
+      "quality": "consistent, frontal flash lighting",
+      "mood": "cozy, intimate, nostalgic"
+    }
+  },
+  "composition": {
+    "framing": "medium shot",
+    "angle": "eye-level",
+    "balance": "centered, casual snapshot composition"
+  },
+  "aesthetic": {
+    "vibe": "cute, nostalgic, intimate",
+    "era_feel": "classic instant film look",
+    "imperfections": [
+      "minor blur",
+      "soft edges",
+      "natural exposure inconsistencies"
+    ]
+  },
+  "constraints": [
+    "No change to faces",
+    "No dramatic posing",
+    "No artificial glamour or studio look",
+    "No text or watermarks",
+    "Must look like a real Polaroid photo"
+  ],
+  "output_goal": "Create a realistic Polaroid-style instant photo of a boy and girl posing cutely together indoors, with white curtains behind them, flash-lit from a dark room, the boy holding a red Coca-Cola can and the girl holding a burger, maintaining an authentic, nostalgic snapshot feel."
+}28:T917,{
+  "type": "image_generation_prompt",
+  "style": "Polaroid-style candid photography",
+  "camera_style": {
+    "camera": "Polaroid instant camera",
+    "look": "ordinary snapshot",
+    "effects": [
+      "slight blur",
+      "soft focus",
+      "flash-lit dark room glow",
+      "light scattering from on-camera flash",
+      "subtle film grain",
+      "slight exposure falloff"
+    ]
+  },
+  "identity_preservation": {
+    "use_reference_images": true,
+    "strict_identity_lock": true,
+    "alter_face": false,
+    "notes": "Do not change or distort either person’s facial features, expressions, or proportions."
+  },
+  "subjects": [
+    {
+      "gender": "female",
+      "identity": "user",
+      "pose": "cute, casual pose standing close to the boy",
+      "prop": "holding a burger",
+      "expression": "natural, playful, candid"
+    },
+    {
+      "gender": "male",
+      "identity": "boy from reference",
+      "pose": "cute, relaxed pose next to the girl",
+      "prop": "holding a red Coca-Cola can",
+      "expression": "natural, playful, candid"
+    }
+  ],
+  "interaction": {
+    "relationship": "friendly and cute",
+    "body_language": "standing close together, relaxed, slightly leaning toward each other"
+  },
+  "environment": {
+    "background": "plain white curtains",
+    "location": "indoor room",
+    "lighting": {
+      "type": "single on-camera flash",
+      "quality": "consistent, frontal flash lighting",
+      "mood": "cozy, intimate, nostalgic"
+    }
+  },
+  "composition": {
+    "framing": "medium shot",
+    "angle": "eye-level",
+    "balance": "centered, casual snapshot composition"
+  },
+  "aesthetic": {
+    "vibe": "cute, nostalgic, intimate",
+    "era_feel": "classic instant film look",
+    "imperfections": [
+      "minor blur",
+      "soft edges",
+      "natural exposure inconsistencies"
+    ]
+  },
+  "constraints": [
+    "No change to faces",
+    "No dramatic posing",
+    "No artificial glamour or studio look",
+    "No text or watermarks",
+    "Must look like a real Polaroid photo"
+  ],
+  "output_goal": "Create a realistic Polaroid-style instant photo of a boy and girl posing cutely together indoors, with white curtains behind them, flash-lit from a dark room, the boy holding a red Coca-Cola can and the girl holding a burger, maintaining an authentic, nostalgic snapshot feel."
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

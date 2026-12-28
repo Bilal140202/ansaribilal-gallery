@@ -46,7 +46,71 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">task: "编辑图像：添加加宽的撕纸分层效果"
+
+base_image:
+  use_reference_image: true
+  preserve_everything:
+    - 角色身份
+    - 面部特征和表情
+    - 发型和解剖结构
+    - 服装设计和颜色
+    - 背景、光照、构图
+    - 整体艺术风格
+
+rules:
+  - 只修改撕纸的内部区域。
+  - 不要改变姿势、解剖结构、比例、服装细节、阴影或场景元素。
+
+effects:
+  - effect: "torn-paper-reveal"
+    placement: "胸部高度"
+    description:
+      - 在胸部区域添加一个宽阔、自然的水平撕裂效果。
+      - 撕裂的内部使用 `interior_style` 中定义的样式。
+
+  - effect: "torn-paper-reveal"
+    placement: "下腹部高度"
+    description:
+      - 在下腹部添加一个宽阔的水平撕裂效果。
+      - 撕裂的内部使用 `interior_style` 中定义的样式。
+
+interior_style:
+  mode: line-art
+
+  style_settings:
+    line-art:
+      palette: "单色"
+      line_quality: "干净、清晰"
+      paper: "带有细微横线的笔记本纸"
+
+    sumi-e:
+      palette: "黑色墨水色调"
+      brush_texture: "柔和的渗化边缘"
+      paper: "普通纹理纸"
+
+    figure-render:
+      material: "PVC 质感"
+      shading: "半写实高光"
+      paper: "普通光滑表面"
+
+    colored-pencil:
+      stroke_texture: "可见的铅笔纹理"
+      palette: "柔和分层色调"
+      paper: "粗糙的速写本纸"
+
+    watercolor:
+      palette: "柔和透明颜料"
+      blending: "平滑渗化"
+      edges: "柔和轮廓"
+      paper: "水彩纸纹理"
+
+    pencil-drawing:
+      graphite_texture: "可见的铅笔纹理"
+      shading: "平滑渐变"
+      line_quality: "混合锐利和柔和"
+      tone: "灰度"
+      paper: "带有淡淡横线的笔记本纸"</p>
     </details>
     <p class="note" id="note"></p>
   </section>

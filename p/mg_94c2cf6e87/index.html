@@ -47,7 +47,62 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/fashion-beauty/">Fashion and beauty</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "task": "dynamic_multidisciplinary_generation",
+  "engine": "gpt-image-2",
+  "target_aspect_ratio": "9:16",
+  "randomization_seed": "auto_dynamic",
+  "core_tags_pool": [
+    "реклама",
+    "товары",
+    "брэнд",
+    "логотип",
+    "иллюстрация",
+    "3D",
+    "постер",
+    "визуал",
+    "карта персонажа",
+    "персонаж",
+    "портрет",
+    "раскадровка",
+    "обои"
+  ],
+  "generation_instructions": {
+    "mode": "dynamic_blend",
+    "rule": "Select at random 2 or 3 tags from the core_tags_pool for each new execution to create a unique hybrid commercial or artistic concept. Ensure high commercial value, professional lighting, and cinematic composition.",
+    "aspect_ratio_enforcement": "Vertical aspect ratio 9:16, perfect for mobile displays, stories, and high-end vertical posters."
+  },
+  "stylistic_parameters": {
+    "visual_style": "[RANDOM_STYLE: cyberpunk, minimalist luxury, surreal 3D render, vibrant pop-art, dark moody cinematic, clean corporate commercial, futuristic vector illustration, high-fashion editorial]",
+    "lighting": "[RANDOM_LIGHTING: studio softbox lighting, neon rim light, dramatic chiaroscuro, golden hour sunlight, volumetric moody glow]",
+    "color_palette": "[RANDOM_PALETTE: vibrant cyberpunk neon, pastel aesthetic, monochrome metallic, rich earth tones, high-contrast dynamic palette]",
+    "quality_modifiers": "Ultra-detailed 8k resolution, photorealistic render, sharp focus, professional composition, commercial grade visual storytelling"
+  },
+  "negative_prompt": "blurry, low quality, distorted anatomy, amateur framing, incorrect aspect ratio, watermark, noisy, jpeg artifacts"
+}28:T708,{
+  "task": "dynamic_multidisciplinary_generation",
+  "engine": "gpt-image-2",
+  "target_aspect_ratio": "9:16",
+  "randomization_seed": "auto_dynamic",
+  "core_tags_pool": [
+    "реклама",
+    "товары",
+    "брэнд",
+    "логотип",
+    "иллюстрация",
+    "3D",
+    "постер",
+    "визуал",
+    "карта персонажа",
+    "персонаж",
+    "портрет",
+    "раскадровка",
+    "обои"
+  ],
+  "generation_instructions": {
+    "mode": "dynamic_blend",
+    "rule": "Select at random 2 or 3 tags from the core_tags_pool for each new execution to create a unique hybrid commercial or artistic concept. Ensure high commercial value, professional lighting, and cinematic composition.",
+    "aspect_ratio_enforcement": "Vertical aspect ratio</p>
     </details>
     <p class="note" id="note"></p>
   </section>

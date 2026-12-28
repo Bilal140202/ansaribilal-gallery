@@ -47,7 +47,24 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/storyboard/">Storyboard</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "background": "white",
+    "typography": "black condensed bold, distressed texture, top-left, 2-3 word imperative",
+    "photo": "full-color action shot, subject airborne, fragmented into overlapping tilted panels",
+    "ink_brush": "black calligraphic brush arcs sweeping around subject",
+    "wireframe": "thin black architectural line drawings (scaffolding) filling negative space",
+    "speed_lines": "white diagonal slash lines for motion",
+    "metadata": "bottom-left, small caps, 3-line descriptor",
+    "format": "16:9 horizontal"
+  },
+  "negative": "black background, serif fonts, motion blur, clean minimal layout, gradients",
+  "variables": {
+    "subject": "[Subject Description]",
+    "headline": "[Headline]",
+    "metadata": "[Metadata]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

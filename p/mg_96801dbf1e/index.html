@@ -46,7 +46,26 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style": "pink-anime-motorcycle-spec-poster",
+  "aspect_ratio": "4:5",
+  "swap": {
+    "BIKE": "one de-badged superbike archetype",
+    "RIDER": "one original anime rider, wardrobe matched to the bike",
+    "MODEL_CODE": "short alphanumeric headline",
+    "ACCENT": "one bike-specific color per case",
+    "TAGLINE": "short invented campaign line",
+    "SPECS": "plausible invented numbers"
+  },
+  "lock": {
+    "layout": "model code upper-left; magenta halftone rider echo upper-right; bike in low front 3/4 across the lower-middle; full-body rider beside it; 3 bordered detail crops; black spec card at the bottom",
+    "palette": "warm cream #F7F0EC ~65%, hot pink #E95A91 + magenta #C93470 ~20%, ink black ~10%, bike accent ~5%",
+    "render": "semi-real glossy bike + clean cel-shaded rider on one page; halftone dots + paper grain",
+    "graphics": "checkered micro-strips, triple slashes, racing-number boxes, slanted ribbons, sparkles",
+    "rule": "magenta stays in every case, even when the bike brings red / lime / blue"
+  },
+  "negative": "real manufacturer logos, sponsor marks, copied livery, photoreal documentary look, multiple bikes, watermarks, QR codes"
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -46,7 +46,24 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">16:9, 2x2 grid, do this for 4 low rank teams at world cup 2026 void render_national_avatar(string nation = "[National Team]") {
+    // Semantic Anatomy Mapping
+    string style = infer_footballing_philosophy(nation); // e.g., Joga Bonito, Tiki-Taka, Catenaccio
+    mat4 colossus = infer_playstyle_anatomy(style); 
+    vec3 base_mat = infer_national_geology_material(nation); // e.g., Brazil = Emerald/Jade, Argentina = Marble/Silver
+    
+    // Texture &amp; Form
+    apply_kit_texture(colossus, infer_home_jersey_design(nation));
+    add_dynamic_pose(colossus, action: infer_signature_celebration(nation));
+    add_weathering(colossus, era: classical_ruin);
+    
+    // Render
+    render_mesh(colossus, base_mat, camera: extreme_low_angle);
+    apply_lighting(golden_hour_stadium_lights, dust_particles: true);
+    
+    // UI Overlay
+    draw_2D_overlay(top_left, infer_national_football_crest(nation), style: embossed_gold);
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

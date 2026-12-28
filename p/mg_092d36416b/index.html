@@ -47,7 +47,76 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "prompt": "Create a stylized illustration of {character_name} from {franchise}.",
+
+  "character_analysis": {
+    "personality_archetype": "Derive core archetype (heroic, calm, mysterious, aggressive) based on canon portrayal",
+    "signature_color": "Extract primary color from original design and use as main visual accent"
+  },
+
+  "pose_and_body_language": {
+    "heroic": "dynamic action, wide stance, explosive movement",
+    "calm_confident": "balanced relaxed posture, minimal motion",
+    "dark_mysterious": "low stance, subtle movement, hidden or sharp gaze",
+    "aggressive_intense": "forward-leaning attack stance, visible tension, clenched fists"
+  },
+
+  "facial_expression": "Match expression precisely to personality and emotional tone",
+
+  "art_style": [
+    "anime",
+    "streetwear",
+    "graphic poster hybrid",
+    "clean lineart",
+    "semi-flat shading",
+    "high contrast",
+    "modern minimal design"
+  ],
+
+  "composition": {
+    "format": "vertical ({aspect_ratio})",
+    "subject_position": "off-center placement",
+    "visual_flow": "strong diagonal composition",
+    "depth": "layered depth for dynamic poster feel"
+  },
+
+  "outfit_design": {
+    "style": "modern streetwear / techwear reinterpretation",
+    "rule": "preserve recognizable identity elements of original character"
+  },
+
+  "color_palette": {
+    "background": "clean white dominant background",
+    "primary_accent": "signature character color",
+    "secondary_accent": "complementary or analogous tone",
+    "rule": "minimal, bold, high-contrast palette"
+  },
+
+  "background": {
+    "type": "abstract geometric poster layout",
+    "style": "negative space focused",
+    "accents": "subtle integration of character color theme"
+  },
+
+  "effects": [
+    "energy strokes",
+    "paint lines",
+    "motion accents aligned with character energy"
+  ],
+
+  "lighting": {
+    "type": "sharp directional lighting",
+    "shadows": "crisp shadows",
+    "glow": "subtle signature color glow"
+  },
+
+  "rendering_quality": {
+    "style": "ultra-clean vector finish",
+    "output": "poster-quality composition",
+    "resolution": "4K high detail"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

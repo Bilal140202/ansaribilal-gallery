@@ -46,7 +46,51 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">2x2 grid, 16;9, do this for 4 fallen kingdoms {
+  "input": {
+    "subject": "[Subject]",
+    "surrounding_relic_system": "[Surrounding Relic System]",
+    "transformation_event": "[Transformation Event]",
+    "mood": "[Mood]"
+  },
+  "hardcoding": false,
+  "task": "generate a cinematic aftermath diorama.",
+  "subject": {
+    "identity": "infer_from_input",
+    "pose": "infer_resting_ruling_surviving_collapsing_transforming_or_waiting",
+    "surface_condition": "infer_damage_or_material_state",
+    "emotion": "infer_from_mood_and_event",
+    "visibility": "high_priority"
+  },
+  "relic_world": {
+    "object_family": "infer_from_surrounding_relic_system",
+    "arrangement": "infer_piles_stacks_ruins_altar_wreckage_or_landscape",
+    "symbolic_meaning": "infer_memory_decay_technology_culture_nature_or_other",
+    "foreground_debris": "generate_only_from_object_family"
+  },
+  "material_event": {
+    "damage_type": "infer_burn_freeze_melt_corrode_shatter_decay_crystallize_or_other",
+    "surface_texture": "infer_cracks_soot_dust_patina_flakes_residue",
+    "internal_energy": "infer_glow_heat_cold_light_data_life_force_or_none",
+    "atmosphere": "infer_smoke_mist_sparks_ash_steam_dust_or_particles"
+  },
+  "lighting": { 
+    "symbolic_source": "infer_backlight_portal_ring_window_flame_screen_moon_or_other",
+    "rim_light": "infer_if_supported",
+    "color_grade": "infer_from_event_and_mood",
+    "shadows": "physically_grounded"
+  },
+  "negative_rules": [
+    "no hard-coded character type",
+    "no hard-coded relic objects",
+    "no fixed electronics",
+    "no fixed fire ring",
+    "no random debris",
+    "no clean untouched props",
+    "no disconnected atmosphere",
+    "no pasted subject"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

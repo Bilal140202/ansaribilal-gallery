@@ -45,7 +45,52 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">create image:
+{
+  "style": "mosaic stained glass emblem",
+  "object": "brand logo",
+  "brand": {
+    "name": "Spotify",
+    "logo_shape": "circular",
+    "icon_style": "three curved bars",
+    "color_palette": {
+      "primary": "#1DB954",
+      "secondary": "#1ED760",
+      "glass_variants": ["#147A3E", "#0F5C30", "#26C178"]
+    }
+  },
+  "material": {
+    "type": "colored glass",
+    "effect": "semi-transparent with light reflections",
+    "outline": {
+      "color": "#111111",
+      "width": "medium",
+      "style": "lead-line traditional mosaic"
+    }
+  },
+  "composition": {
+    "layout": "logo composed of tessellated glass pieces",
+    "geometry": "irregular but fitted glass shapes",
+    "contrast": "dark outlines define shape clearly"
+  },
+  "lighting": {
+    "type": "diffused natural light",
+    "highlight": "glass texture and color depth emphasized"
+  },
+  "background": {
+    "type": "flat surface",
+    "color": "#F4F4F4"
+  },
+  "camera": {
+    "angle": "top-down",
+    "focus": "centered on entire logo"
+  },
+  "render": {
+    "quality": "high",
+    "shadows": "soft",
+    "reflections": "minimal"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

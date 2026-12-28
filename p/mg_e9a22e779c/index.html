@@ -47,7 +47,35 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+ "A girl sitting in the black open trunk of a Gelik in an underground parking lot, surrounded by many flowers; the entire trunk is filled with white roses. She is wearing a black tracksuit. Her hair is long, styled in the Old Money style. Her lips are painted soft matte pink, and her eyelashes are lush. She is looking at the flowers in the trunk, posing like a fashion shoot.",
+      "pose": "Seated inside the trunk with legs bent slightly, hands lightly touching the flowers, looking at the roses with a gentle, contemplative expression."
+    },
+    "environment": {
+      "location": "Underground parking lot",
+      "lighting": "Flash photography, high contrast to highlight the girl and white roses, subtle reflections on the car's surface",
+      "background": "Concrete walls and floor of parking lot, dim ambient light"
+    },
+    "objects": [
+      {
+        "type": "Car",
+        "model": "Gelik",
+        "color": "Black",
+        "position": "Open trunk facing camera"
+      },
+      {
+        "type": "Flowers",
+        "species": "Roses",
+        "color": "White",
+        "placement": "Entire trunk filled, some spilling slightly around the girl"
+      }
+    ],
+    "style": {
+      "photography": "Fashion editorial, flash photography, cinematic",
+      "format": "3:4",
+      "mood": "Elegant, serene, high-end fashion vibe"
+    },
+    "reference_image_ids": ["&lt;your_uploaded_photo_id&gt;"]</p>
     </details>
     <p class="note" id="note"></p>
   </section>

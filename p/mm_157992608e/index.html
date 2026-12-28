@@ -45,7 +45,48 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_generation_prompt": {
+    "full_text": "An ultra-realistic 8K UHD photograph of a rainy night scene at a rural Japanese bus stop. A person (based on the attached photos, with a normal build) is standing, holding a small red umbrella, wearing a red jumpsuit, blue boots, and a yellow t-shirt, looking to the side with an expression of apprehension and curiosity. Beside him, a gigantic, realistic Totoro creature, with wet fur and a leaf on its head, waits in the rain. The setting includes an aged bus stop sign, dense wet forest trees in the background, and the lighting comes from a dim lamppost and the moon, with realistic rain reflections on the wet asphalt. Wide shot. The face must be sharp and expressive.",
+    "technical_specs": {
+      "medium": "Photograph",
+      "resolution": "8K UHD",
+      "style": "Ultra-realistic",
+      "composition": "Wide shot",
+      "focus": "Sharp and expressive face"
+    },
+    "lighting": {
+      "sources": ["Dim lamppost", "Moon"],
+      "effects": ["Realistic rain reflections on wet asphalt"]
+    },
+    "environment": {
+      "location": "Rural Japanese bus stop",
+      "weather": "Rainy night",
+      "background": "Dense wet forest trees",
+      "props": ["Aged bus stop sign"]
+    },
+    "subjects": [
+      {
+        "type": "Human",
+        "reference_source": "Attached photos",
+        "build": "Normal",
+        "attire": {
+          "clothing": "Red jumpsuit, yellow t-shirt",
+          "footwear": "Blue boots",
+          "accessories": "Small red umbrella"
+        },
+        "pose": "Standing, looking to the side",
+        "expression": "Apprehension and curiosity"
+      },
+      {
+        "type": "Creature",
+        "identity": "Gigantic realistic Totoro",
+        "details": ["Wet fur", "Leaf on head"],
+        "action": "Waiting in the rain"
+      }
+    ]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

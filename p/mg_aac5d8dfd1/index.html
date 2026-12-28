@@ -46,7 +46,37 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">2x2 grid, 16:9, do this for 4 famous manga: input_topic ::= "[Movie / Game / Manga / Franchise]"
+
+[topic_analysis]
+from input_topic, infer and assign:
+- structure: the most iconic multi-space location (base, ship, tower, household, hq).
+- rooms: 3–4 distinct zones inside, each with its own function and palette.
+- residents: 5–7 characters distributed across rooms, each mid-action and appropriate to its zone.
+- easter_eggs: 10+ recognizable props, signage, and a deep_cut detail hidden in one room.
+- light_logic: how each zone is lit differently (screen glow, warm lamp, daylight slot).
+
+&lt;scene&gt; ::= &lt;shell&gt; "+" &lt;room_grid&gt; "+" &lt;residents&gt; "+" &lt;dense_dressing&gt; "+" &lt;render_env&gt;
+
+&lt;shell&gt; ::= "a single isometric building-block of structure with two adjoining walls and the roof
+             cut away on a clean section line, floating in a plain neutral void, true architecture and materials"
+
+&lt;room_grid&gt; ::= "rooms stacked and adjacent inside the shell — each a fully realized tiny space with
+                 its own [light_logic], floor, and furniture, separated by visible interior walls and stairs"
+
+&lt;residents&gt; ::= "residents placed one-to-two per room, each genuinely doing something tied to that
+                 zone (cooking, repairing, monitoring, resting), correctly scaled to the furniture;
+                 two of them interacting across a doorway"
+
+&lt;dense_dressing&gt; ::= "easter_eggs distributed by room — props, posters, gear, clutter that is full but
+                      readable — with the deep_cut detail tucked into one corner for fans to find"
+
+&lt;render_env&gt; ::= "clean 3d render, soft global illumination plus the per-room practical lights, gentle
+                  ambient occlusion in the corners, true isometric 45° camera, neutral seamless backdrop, crisp throughout"
+
+[instruction]
+render one image of &lt;scene&gt;, deriving structure, rooms, residents, and easter_eggs from input_topic.
+density is zoned: each room reads on its own, residents act, lighting differs per space. miniature isometric cutaway.28:T7f9,2x2 grid,</p>
     </details>
     <p class="note" id="note"></p>
   </section>

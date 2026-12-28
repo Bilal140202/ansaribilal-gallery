@@ -47,7 +47,119 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_request": {
+    "identity_constraints": {
+      "reference_image": "Use attached reference photo",
+      "face_lock": true,
+      "instructions": "Do not alter facial features; keep the exact same face as the reference image"
+    },
+    "subject": {
+      "type": "Young woman",
+      "skin": {
+        "tone": "Fair",
+        "texture": "Realistic, detailed skin texture with natural pores",
+        "finish": "Smooth, luminous glow with subtle blush on cheeks",
+        "details": "Small beauty mark visible near the cheek"
+      },
+      "expression": {
+        "mood": "Calm, dreamy, intimate",
+        "eyes": "Soft, half-relaxed gaze looking directly at the camera",
+        "lips": "Soft coral-pink, slightly relaxed expression"
+      }
+    },
+    "hair": {
+      "color": "Medium brown",
+      "style": "Softly wavy, naturally spread around the face",
+      "lighting_effect": "Warm sunlight creating golden highlights and glowing edge strands",
+      "ornaments": [
+        "Delicate gold leaf details",
+        "Small pearl accents",
+        "Botanical decorative elements"
+      ]
+    },
+    "pose_and_framing": {
+      "body_position": "Lying on her side in a natural setting",
+      "framing": "Tight close-up from forehead to hands",
+      "face_orientation": "Face tilted slightly toward the camera",
+      "hand_position": "Right hand raised near lips"
+    },
+    "butterfly_detail": {
+      "type": "Orange and black butterfly",
+      "interaction": "Resting delicately against her fingers and near her mouth",
+      "focus": "Sharp, detailed wings partially open",
+      "importance": "Primary focal point alongside the eyes"
+    },
+    "wardrobe": {
+      "garment": {
+        "type": "Soft white lace strapless chiffon garment",
+        "texture": "Fine lace and chiffon texture visible near wrist and shoulder",
+        "style": "Romantic, ethereal, non-distracting"
+      }
+    },
+    "environment": {
+      "setting": "Lush natural greenery",
+      "foreground_elements": [
+        "Green leaves",
+        "Hanging clusters of small white pearl-like berries entering from the top of the frame"
+      ],
+      "background": {
+        "description": "Fully blurred lush green environment",
+        "effect": "Creamy bokeh with warm highlights",
+        "restrictions": "No visible structures, no distractions"
+      }
+    },
+    "lighting": {
+      "type": "Natural sunlight only",
+      "quality": "Golden, warm, directional light filtering through foliage",
+      "effects": [
+        "Dappled highlights on hair and skin",
+        "Soft natural shadows for depth"
+      ],
+      "restrictions": [
+        "No flash",
+        "No studio lighting"
+      ]
+    },
+    "camera_and_technical": {
+      "camera": "Full-frame digital camera",
+      "lens": "85mm prime lens",
+      "aperture": "f/1.8",
+      "shutter_speed": "Approximately 1/320s",
+      "iso": "100",
+      "white_balance": "Warm daylight",
+      "depth_of_field": "Extremely shallow",
+      "focus_points": [
+        "Eyes",
+        "Lips",
+        "Butterfly"
+      ],
+      "bokeh": "Creamy, soft falloff"
+    },
+    "color_grading": {
+      "tone": "Warm, golden, romantic",
+      "contrast": "Gentle, natural",
+      "midtones": "Rich and soft",
+      "highlights": "Glowing",
+      "grain": "Subtle film-like grain",
+      "restrictions": [
+        "No harsh shadows",
+        "No oversharpening",
+        "No HDR look"
+      ]
+    },
+    "style_and_quality": {
+      "genre": [
+        "Fine-art editorial photography",
+        "Ethereal",
+        "Fairycore",
+        "Romantic realism"
+      ],
+      "resolution": "Ultra-high resolution",
+      "aesthetic": "Cinematic softness with natural textures"
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

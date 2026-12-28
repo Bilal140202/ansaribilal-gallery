@@ -45,7 +45,89 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "scene": {
+    "environment": {
+      "location_type": "modern gallery hallway",
+      "left_wall": "black-and-white optical swirl mural, matte finish",
+      "right_wall": "framed monochrome manga panels with sparse Japanese onomatopoeia",
+      "floor": "light gray polished tile with 2x2 m matte gray vinyl sheet under subject to kill reflections",
+      "depth": "short corridor depth with subtle falloff",
+      "clutter": "none"
+    },
+    "time": "indoors, artificial light",
+    "mood": "cool, composed, slightly mysterious",
+    "color_palette": "neutral-cool grays, olive top, desaturated denim blues"
+  },
+  "subject": {
+    "type": "human",
+    "gender": "female",
+    "approx_age": "early 20s",
+    "appearance": {
+      "skin_tone": "fair-light with neutral undertone",
+      "hair": "jet-black, very long, straight, center part; clean specular sheen",
+      "face": "oval face, soft makeup, subtle gloss on lips, light eyeliner and mascara",
+      "earrings": "large silver hoop earrings"
+    },
+    "wardrobe": {
+      "top": "fitted olive/khaki ribbed tank with small rhinestone cross motifs (check glue before shoot)",
+      "bottom": "high-waisted distressed denim shorts with heavy frayed hem and beige repair patches (tape rear hem flat)",
+      "footwear": "out_of_frame"
+    },
+    "pose": {
+      "stance": "leans back and slightly left with head resting against mural wall",
+      "torso": "relaxed, angled 10–15° to camera",
+      "arms_hands": "right arm behind torso/out_of_frame, left arm relaxed by side",
+      "expression": "calm, neutral-to-soft gaze past camera",
+      "chin": "slightly down; head tilt toward left shoulder"
+    }
+  },
+  "framing_composition": {
+    "shot_type": "mid-thigh portrait (three-quarter length)",
+    "orientation": "vertical",
+    "framing": "subject placed on left third; right third shows manga panels",
+    "leading_lines": "doorframe/panel edges vertical; swirl mural adds texture without overpowering subject",
+    "background_separation": "subtle; background softly defocused but still readable"
+  },
+  "camera": {
+    "sensor": "full-frame mirrorless",
+    "lens": {
+      "focal_length_mm": 50,
+      "type": "prime",
+      "character": "neutral rendering, low distortion"
+    },
+    "settings": {
+      "aperture": "f/3.2",
+      "shutter_speed": "1/250",
+      "iso": 400,
+      "white_balance": "custom grey-card @ 4600 K",
+      "focus": "eye-AF + 3-frame focus bracket (±1 cm)",
+      "stabilisation": "IBIS on"
+    },
+    "perspective": "camera at chest level; minimal keystoning; maintain straight verticals"
+  },
+  "lighting": {
+    "key": "broad, soft overhead/ceiling panel light",
+    "fill": "60×60 cm white bounce 30 cm below bust line, ~1.3 stops under key",
+    "rim": "narrow 1×2 ft strip-light behind subject camera-right, ½ stop over key",
+    "quality": "soft, diffuse; no hard shadows",
+    "exposure_target": "skin at ~65 IRE; rhinestones clipped &lt; 90 IRE",
+    "specular_control": "micro-specular on hair; avoid plastic skin sheen"
+  },
+  "rendering_intent": {
+    "photorealism": "high",
+    "texture": "retain fabric weave, denim fray strands, hair strands",
+    "background_text_policy": "allow only existing manga panel text; do not invent extra signage or captions"
+  },
+  "post_processing": {
+    "color_grade": "neutral-cool base with gentle contrast curve; slight cyan in shadows, warm bias on skin",
+    "tone_curve": "soft S-curve (lift shadows +3, compress highlights -5)",
+    "clarity_texture": "clarity -5 on skin via masked adjustment; texture +5 on denim/frayed hem only (separate mask)",
+    "noise_reduction": "luma 10, chroma 15",
+    "sharpening": "amount 40, radius 0.7, detail 25, masking 60 (protect background)",
+    "vignette": "subtle -0.1 EV centre-weighted",
+    "geometry": "verticals upright; crop 4:5 with space above head and right-side manga visible",
+  }</p>
     </details>
     <p class="note" id="note"></p>
   </section>

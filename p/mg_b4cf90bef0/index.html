@@ -47,7 +47,55 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "meta_data": {
+    "prompt_version": "2.0",
+    "use_case": "Photorealistic Image Generation",
+    "main_subject_count": 1
+  },
+  "subject_layer": {
+    "anatomy": {
+      "demographics": {
+        "gender": "Female",
+        "age_group": "Young adult",
+        "ethnicity": "Western",
+        "skin_tone": "Tanned"
+      },
+      "face_detail": {
+        "same_as_reference": true,
+        "expression": "Slight smirk",
+        "makeup": "Natural"
+      },
+      "hair": {
+        "color": "Blonde",
+        "length": "Long",
+        "style": "Straight"
+      },
+      "body": {
+        "pose": "Standing confidently",
+        "attire": {
+          "top": "Sexy grey halter-neck draped top with deep plunge neckline",
+          "bottom": "Light blue denim mini shorts"
+        }
+      }
+    }
+  },
+  "environment_layer": {
+    "location": "Modern bright art gallery",
+    "elements": [
+      "Contemporary abstract paintings",
+      "White walls",
+      "High ceiling with skylight",
+      "Polished concrete floor"
+    ],
+    "lighting": "Soft natural gallery lighting"
+  },
+  "photography_layer": {
+    "style": "Professional fashion photography",
+    "resolution": "8k",
+    "details": "Ultra detailed, realistic"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

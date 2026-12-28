@@ -47,7 +47,95 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_request": {
+    "identity_constraints": {
+      "reference_image": "Concept reference image",
+      "face_lock": true,
+      "priority": "HIGH",
+      "instructions": "Maintain a natural face consistent with the reference concept. Do not over-alter facial proportions or expressions. Preserve realism and authenticity."
+    },
+    "subject": {
+      "type": "Charming woman",
+      "pose": {
+        "stance": "Standing gracefully",
+        "hands": {
+          "left_hand": "Resting on hip",
+          "right_hand": "Gently touching the pearl details at the waist"
+        },
+        "head_position": "Slightly tilted",
+        "posture": "Confident and elegant"
+      },
+      "expression": {
+        "emotion": "Calm confidence",
+        "facial_quality": "Natural, refined, poised"
+      }
+    },
+    "appearance": {
+      "skin": {
+        "tone": "Radiant bronze glow",
+        "finish": "Luminous, healthy, smooth with realistic texture"
+      },
+      "lips": "Naturally full, softly defined",
+      "hair": {
+        "style": "Loose and natural",
+        "details": "A few stray strands for softness and realism"
+      }
+    },
+    "wardrobe_and_jewelry": {
+      "outfit": {
+        "material": "Layered pearls and crystals",
+        "construction": [
+          "Overlapping pearl formations",
+          "Dimensional depth",
+          "Asymmetrical edges",
+          "Transparent base fabric"
+        ],
+        "visual_effect": "Subtle shimmer under warm studio lighting",
+        "style": "High-fashion couture, editorial luxury"
+      },
+      "accessories": [
+        "Diamond and pearl earrings",
+        "Pearl and diamond necklace",
+        "Bracelets",
+        "Diamond watch on left wrist"
+      ]
+    },
+    "environment": {
+      "background": {
+        "color": "Copper-gold",
+        "focus": "Slightly blurred",
+        "design_element": "3D 'Dior' logo subtly integrated"
+      },
+      "atmosphere": "Luxury studio setting"
+    },
+    "lighting": {
+      "type": "Studio lighting",
+      "quality": "Warm, diffused, cinematic",
+      "effects": [
+        "Soft golden reflections on pearls and skin",
+        "Gentle highlights enhancing texture",
+        "Subtle vignette darkening around edges"
+      ]
+    },
+    "camera_and_composition": {
+      "framing": "Mid-length editorial portrait",
+      "focus": "Sharp on face, jewelry, and outfit details",
+      "depth_of_field": "Moderate background blur for subject separation"
+    },
+    "rendering_and_style": {
+      "resolution": "Ultra-realistic 16K",
+      "lighting_style": "Modern editorial",
+      "color_grading": "Luxurious, warm, gold-accented tones",
+      "finish": [
+        "High realism",
+        "Soft diffusion",
+        "No harsh shadows",
+        "No plastic or over-smoothed skin"
+      ]
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

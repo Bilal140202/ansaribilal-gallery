@@ -46,7 +46,32 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "character": "3D cartoon athlete — exaggerated proportions (oversized hands/head, stocky muscular build), fierce expression, flushed cheeks. Pixar/AAA game quality.",
+    "character_outfit": "purple + neon lime green team uniform with PRINTED SPONSOR LOGOS + team name + player number on fabric",
+    "background": "photorealistic 3D sports venue with ACTIVE EVENT INFRASTRUCTURE: LED screens showing event name, arena sponsor banners, crowd in team colors, broadcast-style lighting",
+    "title": "2-word event name, white distressed/grunge texture, ultra-bold condensed — red-orange brush stroke slash cutting through letters",
+    "sub_title": "white smaller text below title: event subtitle (Lane Zero / Power Play / Ride or Die / Grand Final)",
+    "stat_badges": "lower left: 3 small icon+text pairs in a row (lightning/target/shield style icons with 2-line slogans like 'MAX POWER / FULL FORCE')",
+    "sub_brand_label": "lower right: orange-red diagonal chevron stripe + white bold text (series identifier)",
+    "fictional_ecosystem": "MUST include 3+ of: fake sponsor logos on uniform, teammate NPCs in background, LED scoreboard/timer with numbers, arena LED text slogans, event banner signage — all cross-referencing the same fictional brand universe",
+    "particles": "sport-specific particles filling frame: water splash / ice shards / dirt chunks / keyboard sparks + confetti",
+    "color_system": "deep purple + neon lime green + red-orange accent, consistent across character + environment + UI",
+    "format": "16:9 horizontal"
+  },
+  "negative": "clean/minimal layout, single character in isolation, no sponsors or event branding, static pose, pastel colors, realistic human",
+  "variables": {
+    "sport": "[swimming / ice hockey / BMX / esports]",
+    "event_name": "[2-word title: AQUA SPRINT / ICE BLITZ / AIR SUMMIT / GG CLASH]",
+    "event_subtitle": "[sub-event: Lane Zero / Power Play / Ride or Die / Grand Final]",
+    "character_type": "[swimmer in cap+goggles / hockey player in full pads / BMX rider in helmet / esports player in jersey]",
+    "sponsor_names": "[2-4 fake brand names on uniform: Voltic / HyperX / NEXUS / CTRL]",
+    "teammate_tags": "[2-3 gamertag/player names for background NPCs: SHADOWZ / GLITCH / NIGHTFALL]",
+    "arena_slogans": "[2-3 broadcast-style phrases on LED screens: MAKE NOISE / CHAMPIONS START HERE / NO MERCY JUST IMPACT]",
+    "stat_badge_texts": "[3 icon+slogan pairs: MAX POWER FULL FORCE / PRECISION NO MERCY / DEFEND AT ALL COSTS]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

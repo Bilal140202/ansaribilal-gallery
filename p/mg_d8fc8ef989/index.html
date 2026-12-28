@@ -47,7 +47,89 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "type": "image_generation_prompt",
+  "style": "hyper-realistic, cinematic, 2000s street racing culture",
+  "identity_preservation": {
+    "use_reference_image": true,
+    "strict_identity_lock": true,
+    "alter_face": false,
+    "notes": "Preserve 100% of the woman’s facial features, hairstyle, skin tone, body proportions, age, and expression exactly as in the reference image."
+  },
+  "composition": {
+    "aspect_ratio": "3:4",
+    "framing": "full-body",
+    "camera_angle": "eye-level to slightly low angle",
+    "depth_of_field": "shallow, cinematic separation from background"
+  },
+  "subject": {
+    "gender": "female",
+    "pose": {
+      "position": "sitting casually on the front door of the car",
+      "posture": "relaxed, confident, street-racer attitude"
+    },
+    "expression": "cool, confident, effortless",
+    "appearance": {
+      "wardrobe": "street racing–inspired outfit from the early 2000s (urban, edgy, fitted)",
+      "hair": {
+        "style": "unchanged from reference",
+        "notes": "Do not modify hair length, color, or texture"
+      }
+    }
+  },
+  "vehicle": {
+    "model": "Nissan Skyline GTR R34",
+    "inspiration": "2 Fast 2 Furious",
+    "details": {
+      "body_color": "silver",
+      "decals": "blue racing stripes and blue street racing vinyl sticker along the side",
+      "spoiler": "large rear spoiler",
+      "wheels": "chrome rims"
+    }
+  },
+  "environment": {
+    "location": "busy city street at night",
+    "background": {
+      "buildings": "many tall office buildings",
+      "lighting": "urban night lighting with warm highlights",
+      "activity": "city life implied, softly blurred"
+    }
+  },
+  "lighting": {
+    "type": "cinematic night lighting",
+    "quality": "warm, dramatic, realistic",
+    "effects": [
+      "soft shadows",
+      "subtle reflections on car body",
+      "natural highlights on skin and clothing"
+    ]
+  },
+  "camera": {
+    "resolution": "8K",
+    "look": "cinematic street photography",
+    "focus": "sharp on subject and car, background softly blurred"
+  },
+  "color_grading": {
+    "palette": [
+      "silver",
+      "blue accents",
+      "warm urban night tones"
+    ],
+    "contrast": "moderate to high",
+    "saturation": "cinematic but realistic"
+  },
+  "mood": {
+    "atmosphere": "urban, rebellious, stylish",
+    "era_influence": "early 2000s street racing culture"
+  },
+  "constraints": [
+    "No facial alteration",
+    "No distortion of anatomy",
+    "No cartoon or illustration style",
+    "No logos or text errors"
+  ],
+  "output_goal": "Create a hyper-realistic 8K full-body image of a woman, using her exact face from the reference photo, sitting casually on a Nissan Skyline GTR R34 inspired by 2 Fast 2 Furious, set in a cinematic night-time city street with a strong 2000s street racing vibe."
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,57 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/characters/">Character</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+"description": "Create a highly detailed, photorealistic miniature diorama style isometric map of [CITY/LOCATION] placed on a vintage textured paper map.",
+  "perspective": {
+    "type": "isometric",
+    "angle": "45 degree top down",
+    "look": "macro photography with tilt-shift miniature effect"
+  },
+  "geography": {
+    "shape": "follows real geographic shape of [CITY/LOCATION]",
+    "landmarks": {
+      "oversized": true,
+      "dominant": true,
+      "primary_focus": "monuments",
+      "secondary_elements": "smaller and simplified"
+    },
+    "architecture": "ultra detailed miniature",
+    "roads": "selective",
+    "greenery": true,
+    "water_bodies": true,
+    "terrain": true,
+    "materials": ["stone", "wood", "concrete", "glass", "foliage"]
+  },
+  "lighting": {
+    "type": "soft cinematic daylight",
+    "effects": ["natural shadows", "warm highlights", "subtle atmospheric depth"]
+  },
+  "water": {
+    "rivers": true,
+    "coastlines": true,
+    "depth_gradients": "smooth",
+    "reflections": "gentle"
+  },
+  "map_base": {
+    "type": "old world cartographic paper",
+    "features": ["visible grid lines", "paper grain", "printed place names"]
+  },
+  "focus": {
+    "sharp_on_landmarks": true,
+    "edge_falloff": "gentle"
+  },
+  "quality": {
+    "museum_quality": true,
+    "handcrafted_diorama_realism": true,
+    "ultra_high_resolution": true
+  },
+  "background": {
+    "color": "clean pure white",
+    "restrictions": ["no floating text", "no logos", "no watermarks", "no futuristic or cartoon elements"]
+  },
+  "aspect_ratio": "4:5"
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

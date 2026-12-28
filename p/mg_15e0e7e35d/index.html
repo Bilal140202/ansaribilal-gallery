@@ -47,7 +47,66 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "objective": "Create a detailed product showcase image of a table design with multiple perspectives and material information",
+  "image_specifications": {
+    "style": "Realistic 3D render or high-quality product illustration",
+    "layout": "Split view",
+    "aspect_ratio": "3:2 or 4:3",
+    "background": "Neutral (light gray or white) to enhance clarity and contrast"
+  },
+  "left_side": {
+    "section_title": "Table Perspectives",
+    "views": [
+      {
+        "view": "Top-down",
+        "description": "Display the full table from above, showing tabletop shape, surface texture, and edge details"
+      },
+      {
+        "view": "Side view",
+        "description": "Profile of the table to show leg design, table height, and tabletop thickness"
+      },
+      {
+        "view": "Front view",
+        "description": "Straight-on view to show width, symmetry, and leg alignment"
+      }
+    ],
+    "visual_style": "Consistent lighting and shadows for realism, subtle shadows to define form"
+  },
+  "right_side": {
+    "section_title": "Material Breakdown",
+    "content": [
+      {
+        "material": "Tabletop Surface",
+        "material_type": "Solid wood / engineered wood",
+        "swatch_image": "Close-up wood texture sample",
+        "label_style": "Clean sans-serif text with arrows pointing to table sections"
+      },
+      {
+        "material": "Legs",
+        "material_type": "Polished oak wood or metal",
+        "swatch_image": "Close-up material texture sample",
+        "label_style": "Consistent labeling with visual connection to perspective images"
+      },
+      {
+        "material": "Frame",
+        "material_type": "Matte black steel",
+        "swatch_image": "Small metallic texture sample",
+        "label_style": "Minimalist annotations"
+      }
+    ]
+  },
+  "visual_elements": {
+    "separation": "Vertical dividing line or subtle split background",
+    "color_palette": "Natural tones for materials, grayscale for background and lines",
+    "typography": "Modern, readable font for labels and section titles"
+  },
+  "output_format": {
+    "type": "Image",
+    "high_resolution": true,
+    "use_case": ["Product sheet", "Interior design catalog", "Furniture showcase"]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

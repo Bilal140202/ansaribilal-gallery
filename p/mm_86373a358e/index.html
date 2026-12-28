@@ -46,7 +46,60 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个为 Nano Banana Pro 设计的详细图像生成提示，用于创建一张柔和、内省的镜面自拍肖像。该提示详细说明了摄像机角度、光线、主体细节（姿势、表情、服装）、环境以及美学特征，如自然的皮肤纹理和干净的调色板，重点是通过镜面反射实现特写、平视拍摄。
+
+提示词
+翻译前
+```json
+{
+  "image_generation": {
+    "face": {
+      "preserve_original": true,
+      "reference_match": true
+    },
+    "photo_style": {
+      "type": "镜面自拍肖像",
+      "camera_angle": "特写到中景，通过镜面反射实现平视视角",
+      "lighting": "柔和温暖的室内光线，低对比度",
+      "mood": "平静、内省、极简",
+      "texture": "自然的皮肤纹理，柔和的阴影，细微的颗粒感",
+      "focus": "主体和手机反射清晰对焦，背景柔和模糊"
+    },
+    "subject": {
+      "pose": "站在室内，举起智能手机进行镜面自拍，头部略微转向一侧",
+      "expression": "中性、沉思、放松",
+      "hair": {
+        "style": "长发，直发或微卷，散开",
+        "color": "自然棕色"
+      },
+      "clothing": {
+        "type": "休闲居家服",
+        "details": "宽松的深色 T 恤，款式极简"
+      },
+      "accessories": {
+        "phone": "手中可见智能手机，摄像头界面在镜中反射"
+      }
+    },
+    "environment": {
+      "setting": "卧室或更衣室",
+      "background": "镜面、衣架、抽屉、柔和照明的室内空间",
+      "atmosphere": "安静、私密、舒适的室内环境"
+    },
+    "aesthetic": {
+      "style": "自然生活方式自拍",
+      "features": [
+        "镜面反射构图",
+        "柔和的环境室内照明",
+        "极简主义时尚",
+        "休闲日常场景",
+        "干净的中性色调"
+      ]
+    }
+  }
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

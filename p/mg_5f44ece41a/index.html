@@ -47,7 +47,66 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "subject": "A young woman with tanned skin, dark brown hair, and striking dark eyes. She has a high-volume, prominent bust that matches the reference in scale and natural weight, with clear forward and outward projection. Her facial features include full pink lips, groomed eyebrows, and long lashes. She is wearing gold bamboo hoop earrings, several gold and silver chain bracelets on one wrist, and a thin gold bracelet on the other. Her attire is a light blue bra-style top with white lace trim and a black string tie in the center.",
+  "pose": "A close-up selfie-style posture where she is slightly angled. Her right arm is raised with her hand gently touching her hair near her temple. Her head is tilted slightly to the right while her gaze is directed straight into the lens. Her shoulders are slightly hunched forward, emphasizing the depth and volume of her torso and chest area.",
+  "environment": "Outdoor setting under a bright clear blue sky. In the background, the thin, spindly branches of a tree with sparse green leaves are visible against the sky. To the right, a sun-bleached hillside with dry brush and greenery is visible under the direct sunlight.",
+  "camera": "Close-up shot, eye-level perspective with a slight downward tilt. The framing captures her from the mid-torso up, creating a strong sense of three-dimensional depth and foreground dominance of the subject.",
+  "lighting": "Bright, direct natural sunlight coming from above and slightly to the side. This creates distinct dappled shadows from tree branches across her face and chest. The lighting emphasizes skin texture, highlights on her shoulders and collarbone, and provides natural subsurface scattering.",
+  "mood_and_expression": "The mood is sultry and relaxed. She has a soft, slightly open-mouthed expression with a direct, confident gaze that creates an intimate connection with the viewer.",
+  "style_and_realism": "Photorealistic with high fidelity. The image maintains raw skin details including pores, fine lines, and natural variations in skin tone. There is no artificial smoothing or beauty-filter effect; the textures are sharp and authentic to a high-resolution mobile photograph.",
+  "colors_and_tone": "Warm, sun-drenched color palette. Deep blues in the sky contrast with the warm, golden-brown skin tones and the soft light blue of the clothing. High contrast between the bright highlights and the sharp, dark dappled shadows.",
+  "quality_and_technical_details": "Sharp focus on the subject's face and torso. Fine detail in the lace trim of the clothing and the metallic texture of the jewelry. Natural film grain and high dynamic range typical of a high-end smartphone camera.",
+  "aspect_ratio_and_output": "3:4",
+  "controlnet": {
+    "pose_control": {
+      "model_type": "DWPose",
+      "purpose": "Exact skeletal and pose lock",
+      "constraints": [
+        "preserve shoulder width",
+        "preserve head tilt and gaze direction",
+        "preserve hand-to-head placement",
+        "preserve spine curvature and torso lean"
+      ],
+      "recommended_weight": 1.0
+    },
+    "depth_control": {
+      "model_type": "ZoeDepth",
+      "purpose": "Depth, volume, and camera-to-body spatial lock",
+      "constraints": [
+        "preserve chest foreground dominance",
+        "prevent flat or compressed depth",
+        "maintain clear torso-to-background separation",
+        "lock volumetric projection of the bust"
+      ],
+      "recommended_weight": 0.85
+    }
+  },
+  "negative_prompt": {
+    "forbidden_elements": [
+      "anatomy normalization",
+      "body proportion averaging",
+      "smaller bust than reference",
+      "reduced chest volume",
+      "flattened or compressed breasts",
+      "tightened, lifted, or artificially supported breasts",
+      "slimmed torso",
+      "aesthetic proportion correction",
+      "beauty standard enforcement",
+      "dataset-average female anatomy",
+      "camera angles that reduce volume",
+      "depth flattening",
+      "mirror selfies",
+      "phone-in-hand",
+      "beautification filters",
+      "skin smoothing",
+      "plastic skin",
+      "airbrushed texture",
+      "stylized realism",
+      "editorial fashion proportions"
+    ]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

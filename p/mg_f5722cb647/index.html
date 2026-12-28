@@ -46,7 +46,22 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">class CulinaryDeconstructionCard_Poster:
+    def __init__(self):
+        self.movements = "Editorial food photography, mid-century recipe card design, Isotype pictograms"
+        self. systems = "Clean deconstructed flat-lay, warm muted palette, generous negative space, tidy grid"
+        self.material_canvas = "The poster background is a warm linen and butcher-paper surface with a subtle letterpress texture"
+        self. data_layer = "Ingredient callout lines pointing to each component, a radial flavor-note wheel, numbered process-flow arrows, small Isotype pictogram icons, an origin sidebar block"
+        self.optics = "overhead flat-lay food photography, soft natural window light, appetizing true color, shallow depth, physically accurate textures"
+        self.params = " " 
+    def generate_prompt(self):
+        subject = "[Subject]"
+        return f"{subject}, {self.optics}, crisp focus, edible unmodified physical object::5 " \
+               f"Graphic Design Poster blending {self.movements}::2.5 " \
+               f"Visual systems applied to the layout: {self. systems}::2 " \
+               f"Informational layer: {self. data_layer}::2.5 " \
+               f"Canvas Material: {self.material_canvas}::2 " \
+               f"unappetizing dull food, cluttered messy layout, subject flattened into illustration, garish colors::-1 {self.params}"</p>
     </details>
     <p class="note" id="note"></p>
   </section>

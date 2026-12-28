@@ -46,7 +46,22 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/characters/">Character</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">2x2 grid, do this for 4 favorites for World Cup 2026, 16:9 void main() {
+     string team = "[Team]";
+
+     // --- World (model infers the scene to build in cubes) ---
+     Scene world = infer_team_landmark_match(team);
+     // stadium + a nod to the nation (mini Eiffel, Cristo, etc.)
+     voxelize(world, cube_grid, chunky_blocks);
+     populate(tiny_voxel_fans, infer_mascot_anatomy(team) as_voxel_mascot);
+
+     // --- Look ---
+     palette(infer_team_colors(team), saturated, ambient_occlusion);
+     camera(isometric, 30deg, orthographic);            // clean toy-world angle
+     
+     light(soft_sun, long_voxel_shadows, gentle_bloom);
+     render(clay_render_softness, floating_island_base, white_void);
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

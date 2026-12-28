@@ -46,7 +46,50 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">，用于生成逼真面孔
+预览
+
+一个为 Nano Banana Pro 设计的详细 JSON 提示模板，用于生成超理想化的抖音风格女孩夜间肖像，包括构图、环境、光线、相机设置和负面约束。
+
+提示词
+翻译前
+```json
+{
+"intent": "生成一张超理想化的抖音风格夜间肖像，主角为参考图中所示的同一位女孩，采用直射闪光摄影，营造出锐利、高对比度的光泽。",
+"frame": {
+"aspect_ratio": "16:9",
+"composition": "特写自拍构图，焦点紧密集中在眼睛和嘴唇上，额头略微裁切，目光居中。",
+"style_mode": "闪光摄影，数字网红美学，柔焦写实主义"
+},
+"subject": {
+"identity": "参考图中的同一位女孩，具有柔和的年轻特征和低调的优雅。",
+"skin": "光滑、有光泽的肤质，反射闪光，呈现出玻璃般的透亮光泽，纹理极少。",
+"hair": "散开的自然波浪发，捕捉到闪光灯的镜面高光。",
+"wardrobe": "极少可见的简约低调上衣，适合城市夜晚穿着。"
+},
+"environment": {
+"location": "夜晚的 {argument name=\"city type in English\" default=\"印度城市\"}。",
+"weather": "晴朗、平静的夜空。",
+"background": "黑暗的城市背景，建筑物的散景灯光模糊。"
+},
+"lighting": {
+"type": "正面直射手机闪光灯或高强度屏幕补光",
+"quality": "硬朗、平坦的照明，消除深层阴影，营造出平滑的二维光泽",
+"contrast": "被照亮的脸部与黑暗城市背景之间形成强烈对比",
+"catchlight": "瞳孔中央有小小的闪光反射"
+},
+"camera": {
+"sensor_format": "智能手机主摄像头模拟",
+"lens": "24 毫米广角镜头，略微夸大眼睛大小并柔化面部比例",
+"aperture_depth_of_field": "f/1.8–f/2.2，眼睛和嘴唇清晰锐利，背景和发梢边缘瞬间模糊",
+"focus": "对虹膜纹理和睫毛进行精准对焦"
+},
+"negative": {
+"content": "无湿发，无雪，无雨，无男性特征，无可见毛孔，无浓重修容妆，无太阳镜，画面中无手。",
+"style": "无戏剧性阴影，无复古色调，无绘画效果，无暖色胶片感。"
+}
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

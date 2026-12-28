@@ -47,7 +47,83 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+ "task": "photorealistic_product_visual",
+ "input": {
+ "reference_image": "USER_UPLOADED_IMAGE",
+ "preserve_product_identity": true,
+ "preserve_label_text": true,
+ "preserve_object_shape": true,
+ "preserve_centered_composition": true
+ },
+ "scene": {
+ "environment": "high-key studio",
+ "background": "pure white seamless",
+ "negative_space": "very high",
+ "depth_of_field": "layered depth with strong subject isolation"
+ },
+ "subject": {
+ "primary_object": "single product object",
+ "position": "perfectly centered, floating",
+ "orientation": "upright",
+ "scale": "natural product scale",
+ "clarity": "ultra-sharp, high micro-contrast"
+ },
+ "human_elements": {
+ "hands": {
+ "count": 2,
+ "layering": "positioned behind a frosted glass surface",
+ "visual_effect": "frosted glass diffusion, milky blur, softened edges",
+ "transparency": "semi-opaque",
+ "focus": "intentionally out of focus",
+ "gesture": "slow, delicate, abstract reach",
+ "interaction": "no contact with the product"
+ }
+ },
+ "optical_effects": {
+ "frosted_glass": {
+ "applied_to": "hands only",
+ "blur_type": "diffusion blur",
+ "edge_softness": "high",
+ "light_scatter": "subtle bloom"
+ }
+ },
+ "lighting": {
+ "style": "soft diffused studio lighting",
+ "direction": "frontal with gentle top wash",
+ "shadows": "extremely soft and minimal",
+ "highlights": "clean, controlled highlights on the product only",
+ "contrast": "low overall, high on product"
+ },
+ "materials_rendering": {
+ "product_surface": "premium, realistic, tactile",
+ "reflections": "clean and intentional",
+ "imperfections": "none"
+ },
+ "aesthetic": {
+ "mood": "ethereal, calm, refined",
+ "style": "high-end editorial product photography",
+ "visual_language": "minimal, airy, modern, poetic",
+ "emotion": "care, purity, precision"
+ },
+ "camera": {
+ "lens": "85mm",
+ "aperture": "f/2.0",
+ "angle": "eye-level",
+ "camera_motion": "none"
+ },
+ "post_processing": {
+ "retouching": "luxury commercial polish",
+ "grain": "none",
+ "color_grading": "clean whites with subtle warmth on the product"
+ },
+ "output": {
+ "resolution": "ultra_high_resolution",
+ "focus_priority": "product only",
+ "clarity_separation": "product razor sharp, background and hands diffused",
+ "artifacts": "none"
+ }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,47 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "prompt": "A high-resolution 3x3 grid photo collage featuring nine distinct, dynamic poses of a male subject with the uploaded face as reference, set against a vibrant, cloud-speckled azure sky illuminated by harsh, high-key natural sunlight that creates crisp, defined shadows. The subject is dressed in a textured light beige long-sleeve henley shirt with the top buttons undone and dark blue denim jeans, accessorized with a thin silver necklace. The cinematography utilizes a mix of focal lengths, shifting from wide-angle 35mm full-body shots to intimate 85mm portrait close-ups. The poses are expressive and varied, including a wide-legged power stance with hands clasped behind the head, a forced-perspective shot with a palm extended directly toward the camera lens, a playful close-up peering through an 'OK' finger gesture over one eye, a cheerful center shot resting the chin in both hands, and a moody pose covering half the face with a hand. The image quality is hyper-realistic with 8k resolution, showcasing intricate skin texture, subsurface scattering, realistic fabric folds, and individual hair strands, rendered with the polished aesthetic of a high-end commercial fashion lookbook or lifestyle campaign.",
+  "format": "3x3 grid photo collage",
+  "resolution": "8k",
+  "subject": {
+    "gender": "male",
+    "face_reference": "uploaded image",
+    "outfit": {
+      "top": "light beige textured long-sleeve henley shirt, top buttons undone",
+      "bottom": "dark blue denim jeans",
+      "accessories": ["thin silver necklace"]
+    }
+  },
+  "environment": {
+    "background": "vibrant cloud-speckled azure sky",
+    "lighting": "harsh high-key natural sunlight",
+    "shadows": "crisp and defined"
+  },
+  "cinematography": {
+    "focal_lengths": ["35mm wide-angle", "85mm portrait"],
+    "shot_types": ["full-body", "close-up"]
+  },
+  "poses": [
+    "wide-legged power stance with hands clasped behind the head",
+    "forced-perspective pose with palm extended toward the camera",
+    "playful close-up peering through an OK finger gesture over one eye",
+    "cheerful center pose resting chin in both hands",
+    "moody pose covering half the face with a hand",
+    "four additional expressive dynamic poses to complete the 3x3 grid"
+  ],
+  "visual_quality": {
+    "style": "hyper-realistic",
+    "details": [
+      "intricate skin texture",
+      "subsurface scattering",
+      "realistic fabric folds",
+      "individual hair strands"
+    ],
+    "aesthetic": "high-end commercial fashion lookbook or lifestyle campaign"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

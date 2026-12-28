@@ -47,7 +47,24 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "Ultra-realistic studio portrait of a young woman in a three-quarter profile pose, head slightly turned toward the camera. She is wearing a black textured blazer over a dark top with minimal accessories, including a small hoop earring. Background is a solid deep red studio backdrop with a smooth gradient. Lighting is soft, diffused studio lighting with gentle shadows and even skin tones. Replace ONLY the face and hairstyle using the reference image. Keep body, pose, clothing, background, lighting, camera angle, framing, and image quality exactly the same. Ensure the new face matches the original head size, angle, and expression with seamless skin blending and natural hair integration. Photorealistic, cinematic quality, sharp focus on eyes, shallow depth of field.",
+  "negative_prompt": "face distortion, wrong head size, mismatched skin tone, altered pose, changed clothing, different background, lighting mismatch, blurry face, artifacts, unrealistic hair, over-smoothing",
+  "style": "photorealistic",
+  "camera": {
+    "shot": "close-up portrait",
+    "angle": "three-quarter view",
+    "depth_of_field": "shallow"
+  },
+  "lighting": "soft studio lighting",
+  "background": "solid deep red",
+  "quality": "high resolution",
+  "face_swap": {
+    "enabled": true,
+    "change_only": ["face", "hairstyle"],
+    "preserve": ["pose", "body", "clothing", "background", "lighting", "camera_angle"]
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

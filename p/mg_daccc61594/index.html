@@ -46,7 +46,92 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/characters/">Character</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_name": "Cream Paper Infrastructure Cover",
+  "style_slug": "cream-paper-infrastructure-cover",
+  "style_version": "1.0.0",
+  "style_summary": "Editorial magazine cover on cream aged paper with oversized condensed slate-blue display title interlocking with a low-angle photoreal infrastructure subject, two-line subtitle, left series label, right issue number, and visible print grain.",
+  "canvas": {
+    "aspect_ratio": "4:5",
+    "background": "cream aged paper, warm ivory, subtle fiber grain, faint print texture",
+    "finish": "print magazine cover, not glossy UI, not pure digital flat"
+  },
+  "fixed_structure": {
+    "typography_masthead": { 
+      "style": "ultra-condensed heavy sans, slate blue-gray, massive top band, slight print wear",
+      "rule": "title must interlock with the subject — structure pierces or occludes letterforms; never floating sticker text"
+    },
+    "subtitle": {
+      "lines": 2,
+      "style": "smaller blue sans under masthead, clean editorial microcopy"
+    },
+    "photo_subject": {
+      "treatment": "photoreal infrastructure photography",
+      "camera": "low angle, heroic, monumental, sharp metal/stone/rust detail",
+      "framing": "subject dominates lower 55-65%, open sky/landscape behind"
+    },
+    "metadata": {
+      "left": "compact series label",
+      "right": "issue number"
+    },
+    "avoid": [
+      "floating title with no occlusion",
+      "pure white studio background",
+      "neon cyberpunk grade",
+      "collage stickers / UI clutter",
+      "people as main subject"
+    ]
+  },
+  "environment_variables": {
+    "MAIN_TEXT": "display title",
+    "SECONDARY_TEXT_LINE_1": "subtitle line 1",
+    "SECONDARY_TEXT_LINE_2": "subtitle line 2",
+    "SUBJECT": "infrastructure subject",
+    "LOCATION": "environment",
+    "SERIES_LABEL": "left label",
+    "ISSUE_NUMBER": "right number",
+    "ASPECT_RATIO": "4:5"
+  },
+  "prompt_template": "Create a 4:5 editorial magazine cover on cream aged paper with print grain. Oversized condensed slate-blue title \"[Main Text]\" across the top, interlocking with the subject so structure occludes or pierces the letterforms. Two-line blue subtitle: \"[Secondary Text Line 1]\" / \"[Secondary Text Line 2]\". Low-angle photoreal [Subject] in [Location]. Left: [Series Label]. Right: [Issue Number]. Cover-like, clean, no sticker typography.",
+  "runs": [
+    {
+      "MAIN_TEXT": "NORTHBOUND",
+      "SECONDARY_TEXT_LINE_1": "Polar research passage",
+      "SECONDARY_TEXT_LINE_2": "Built for the moving ice",
+      "SUBJECT": "red arctic research icebreaker bow, hull plates, anchors, radar mast",
+      "LOCATION": "polar harbor, cold water, ice edge, snow coastline, clear cold sky",
+      "SERIES_LABEL": "ARCTIC RESEARCH ICEBREAKER",
+      "ISSUE_NUMBER": "07"
+    },
+    {
+      "MAIN_TEXT": "ASCENT",
+      "SECONDARY_TEXT_LINE_1": "Climbing the upper line",
+      "SECONDARY_TEXT_LINE_2": "Mountain transit study",
+      "SUBJECT": "red alpine funicular car on steep track, undercarriage and rails visible",
+      "LOCATION": "alpine mountainside, wooden sleepers, rocky peaks, blue sky",
+      "SERIES_LABEL": "ALPINE FUNICULAR SERIES",
+      "ISSUE_NUMBER": "31"
+    },
+    {
+      "MAIN_TEXT": "CROSSING",
+      "SECONDARY_TEXT_LINE_1": "Steel across open water",
+      "SECONDARY_TEXT_LINE_2": "A route between shores",
+      "SUBJECT": "red steel suspension bridge tower, cables, stone pier, deck over water",
+      "LOCATION": "coastal open water, distant shoreline hills, clear blue sky",
+      "SERIES_LABEL": "COASTAL LINKS STRUCTURES IN TRANSIT",
+      "ISSUE_NUMBER": "24"
+    },
+    {
+      "MAIN_TEXT": "DEEP SIGNAL",
+      "SECONDARY_TEXT_LINE_1": "Listening beyond the horizon",
+      "SECONDARY_TEXT_LINE_2": "High desert array",
+      "SUBJECT": "large white radio telescope dish with red support struts on concrete pedestal",
+      "LOCATION": "high desert plateau, dry scrub, arid mountains, deep blue sky",
+      "SERIES_LABEL": "HIGH DESERT PLATEAU ELEV. 1,680 METERS",
+      "ISSUE_NUMBER": "12"
+    }
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

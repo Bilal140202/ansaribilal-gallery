@@ -47,7 +47,15 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "SUBJECT": "[Subject]",
+  "HAIRSTYLE": "[Hairstyle]",
+  "POSE": "[Pose]",
+
+  "prompt": "Create a clean, minimalist anime-style illustration of [Subject] in a soft, hand-drawn style. Preserve delicate facial features, large expressive eyes, subtle blush tones, soft lips, and detailed hair strands with fine sketch-like line work. The character should be positioned in the center of the composition with a calm and natural pose: [Pose]. Hairstyle: [Hairstyle].\n\nUse a light, nearly white background with plenty of negative space and faint watercolor textures. Apply a combination of ink outlines, pastel shading, and soft highlights while maintaining a polished, high-quality illustration style. Add realistic clothing folds, subtle skin shading, and fine details without making the image overly complex.\n\nStyle references: modern webtoon illustration, Japanese anime-inspired artwork, watercolor textures, elegant line art, soft cinematic lighting, clean composition, highly detailed face, natural colors, minimal background, premium illustration quality.\n\nNegative prompt: text, watermark, logo, signature, extra limbs, distorted anatomy, low resolution, blurry details, excessive saturation, cluttered background, cropped body, unrealistic proportions.",
+
+  "aspect_ratio": "1:1"
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

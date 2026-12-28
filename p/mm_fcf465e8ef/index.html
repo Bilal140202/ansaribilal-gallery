@@ -46,7 +46,59 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个详细的 JSON 格式提示，旨在让 Nano Banana 生成一张以一对年轻情侣为主题的垂直照片亭条纹拼贴画。该提示详细说明了构图、取景、服装、四个俏皮浪漫的姿势序列、复古美学、刺眼的闪光灯照明，以及光泽感和时间戳等技术细节。
+
+提示词
+翻译前
+```json
+{
+  "image_reference": {
+    "source": "attached_female_photo",
+    "weight": 0.85,
+    "note": "情侣中的女性请使用参考图中的女性形象"
+  },
+  "composition": {
+    "type": "垂直大头贴条（拼贴画）",
+    "layout": "四张垂直相框呈一列排列，带有白色边框",
+    "framing": "半身或特写镜头，在照相亭内紧密构图",
+    "aspect_ratio": "1:3"
+  },
+  "content": {
+    "subjects": {
+      "couple": "一对年轻情侣（{argument name=\"woman description\" default=\"参考图中的女性\"} 和一名男性）",
+      "attire": "{argument name=\"attire\" default=\"休闲约会之夜服装，可能是牛仔夹克或皮夹克\"}"
+    },
+    "sequence_of_poses": {
+      "frame_1": "{argument name=\"pose 1\" default=\"标准微笑姿势，头靠在一起，看向镜头\"}",
+      "frame_2": "{argument name=\"pose 2\" default=\"搞怪表情，吐舌头或比兔耳朵，大笑\"}",
+      "frame_3": "{argument name=\"pose 3\" default=\"浪漫时刻，亲吻脸颊或深情对视\"}",
+      "frame_4": "{argument name=\"pose 4\" default=\"彻底混乱，无法控制地大笑，可能其中一人看向别处或整理头发\"}"
+    },
+    "background": "{argument name=\"background\" default=\"红色天鹅绒幕布或金属质感墙壁（典型照相亭内部）\"}",
+    "props": "其中一帧可能拿着道具胡子或眼镜（可选）"
+  },
+  "atmosphere": {
+    "mood": "浪漫、俏皮、亲密、随性",
+    "lighting": "直射的强烈闪光灯摄影（前置），在他们身后的幕布上形成轻微阴影",
+    "aesthetics": "复古大头贴风格，色彩略微去饱和或高对比度黑白（可选），皮肤纹理可见"
+  },
+  "technical_specs": {
+    "camera_simulation": "大头贴自动相机",
+    "finish": "光面相纸纹理效果",
+    "details": "侧面或相框之间以红色/橙色数字打印时间戳或“日期”（例如，“2025”）"
+  },
+  "negative_prompt": [
+    "分屏问题",
+    "面部扭曲",
+    "模糊",
+    "现代影棚灯光",
+    "室外背景",
+    "超过 4 帧"
+  ]
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

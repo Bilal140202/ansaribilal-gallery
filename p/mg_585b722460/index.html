@@ -46,7 +46,28 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">Dynamic sports poster, 16:9 horizontal — real [SPORT] action photography on solid poster-red background with subtle paper grain: primary athlete in sharp focus plus 2 blurred echo figures behind at reduced scale suggesting sequential motion, all in red/black outfits; huge bold condensed white stacked 2-word title "[TITLE]" with its skew angle locked to the scene's vanishing point ([PERSPECTIVE SOURCE: banked track curve / ridge slope / radiating burst / crosswalk vanishing point]) so the text reads as a physical surface inside the 3D space, not a flat overlay; top-right badge with [BADGE ICON] + repeated small title + black tag "[SERIES NAME XX/XX]"; 2-4 sharp black jagged speed-line accents; strict red + white + black palette — no flat upright title, no pastel colors, no CGI characters, no cluttered background
+
+{
+  "style_rules": {
+    "background": "solid poster red with subtle paper/concrete grain texture",
+    "photography": "real dynamic sports photography, dramatic diagonal composition with strong implied vanishing point (banked track curve / mountain ridge slope / radiating burst / street perspective), motion blur on extremities",
+    "subject": "primary athlete in sharp focus + 2 'echo' figures behind at reduced scale/opacity suggesting sequential motion, red/black outfit matching background palette",
+    "title_typography": "huge bold condensed white sans-serif, 2 words stacked — SKEW/PERSPECTIVE ANGLE must match the scene's vanishing point/diagonal exactly, as if text is a physical surface within the 3D space rather than a flat overlay",
+    "badge_system": "top right: themed icon (stopwatch/mountain/star/compass) + title repeated in small white text + black tag with series name + index number (XX/XX)",
+    "speed_lines": "sharp black jagged diagonal streak accents, 2-4 per image, reinforcing motion direction",
+    "color_system": "red + white + black only",
+    "format": "16:9 horizontal"
+  },
+  "negative": "flat/upright title ignoring scene perspective, pastel colors, static pose, illustration/CGI characters, cluttered background",
+  "variables": { 
+    "sport": "[track cycling / mountaineering / street dance / night delivery running]",
+    "title": "[2-word title matched to scene's vanishing point: FINAL LAP / HIGH ALERT / FULL BEAT / NIGHT RUN]",
+    "perspective_source": "[what determines text skew: banked velodrome curve / mountain ridge slope / radiating dance burst / crosswalk vanishing point]",
+    "badge_icon": "[stopwatch / mountain peak / star / compass star]",
+    "series_tag": "[series name + index: SPRINT INDEX 03/12 / RIDGE UNIT 14/32 / CREW EDIT 09/18 / URBAN RELAY 07/24]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

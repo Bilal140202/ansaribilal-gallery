@@ -47,7 +47,138 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "identity_preservation": {
+    "priority": "maximum",
+    "instruction": "Preserve the reference image subject's identity exactly and without reinterpretation.",
+    "preserve_exactly": [
+      "facial identity and proportions",
+      "skin tone and apparent age",
+      "hairline, hairstyle, length, and color",
+      "overall recognizability"
+    ]
+  },
+  "subject": {
+    "presentation": "young adult woman",
+    "pose": {
+      "body_position": "standing on grass and leaning slightly forward toward the camera",
+      "head_position": "tilted upward toward the elevated camera",
+      "gaze": "directly into the lens",
+      "arms": "held behind the back",
+      "legs": "close together with one knee subtly angled inward"
+    },
+    "expression": {
+      "mood": "calm, serious, slightly pensive",
+      "mouth": "closed and relaxed",
+      "eyes": "soft but direct"
+    },
+    "hair": {
+      "color": "deep black",
+      "length": "long, extending below the shoulders",
+      "texture": "mostly straight with naturally separated strands",
+      "parting": "near-center part",
+      "bangs": "long wispy face-framing strands",
+      "motion": "strong wind blowing loose strands across the face and toward the right side of the frame"
+    },
+    "skin": {
+      "appearance": "natural and softly rendered",
+      "finish": "subtle matte finish with gentle highlights",
+      "makeup": {
+        "style": "natural editorial makeup",
+        "eyes": "soft dark definition",
+        "cheeks": "minimal muted blush",
+        "lips": "soft coral-pink tint"
+      }
+    }
+  },
+  "wardrobe": {
+    "top": {
+      "type": "white short-sleeve button-up blouse",
+      "fit": "slightly loose",
+      "details": [
+        "pointed collar",
+        "front buttons",
+        "lightly wrinkled natural fabric"
+      ]
+    },
+    "bottom": {
+      "type": "gray pleated skirt",
+      "length": "short",
+      "details": "structured evenly spaced pleats"
+    },
+    "socks": { 
+      "type": "white crew socks",
+      "height": "mid-calf"
+    },
+    "shoes": {
+      "type": "black leather loafers",
+      "finish": "slightly glossy",
+      "details": "strap detail across the vamp"
+    },
+    "accessories": {
+      "earphones": {
+        "type": "white wired earbuds",
+        "placement": "both ears",
+        "cable": "visible across the blouse and skirt"
+      }
+    }
+  },
+  "environment": {
+    "location": "open grassy field",
+    "ground": {
+      "grass_color": "muted natural green",
+      "texture": "dense, slightly uneven lawn with small pale clover-like flowers"
+    },
+    "weather": {
+      "wind": "noticeably moving the subject's hair"
+    }
+  },
+  "composition": {
+    "camera_angle": "extreme high-angle, nearly overhead view",
+    "camera_position": "directly above and slightly in front of the subject",
+    "framing": "full-body portrait with the face visually dominant due to perspective",
+    "subject_placement": "centered slightly left of frame",
+    "perspective": "wide-angle smartphone-like perspective with mild foreshortening"
+  },
+  "lighting": {
+    "source": "natural outdoor sunlight",
+    "direction": "upper-left side of the frame",
+    "quality": "soft directional light",
+    "contrast": "moderate",
+    "highlights": "subtle warm highlights on the face and blouse",
+    "shadows": "soft natural shadows under the hair and clothing folds"
+  },
+  "style": {
+    "photographic_style": "realistic nostalgic early-2000s outdoor fashion editorial photography",
+    "grading": "slightly desaturated green-toned analog film look",
+    "temperature": "neutral-to-warm skin tones against a cool green environment",
+    "texture": "fine film grain",
+    "sharpness": "face and clothing moderately sharp with naturally softened background detail",
+    "dynamic_quality": "wind creates organic movement through the hair"
+  },
+  "negative_prompt": [
+    "identity drift",
+    "face replacement",
+    "altered facial proportions",
+    "beautification that changes identity",
+    "age alteration",
+    "skin-tone alteration",
+    "hairstyle redesign",
+    "hair color change",
+    "removal of wired earbuds",
+    "outfit change",
+    "camera angle change",
+    "additional people",
+    "background replacement",
+    "illustration",
+    "anime",
+    "painting",
+    "CGI render",
+    "excessive skin smoothing",
+    "removal of natural windblown hair strands",
+    "heavy lens distortion"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

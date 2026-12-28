@@ -47,7 +47,79 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image": {
+    "general": {
+      "style": "Masterpiece",
+      "quality": "Best",
+      "photorealism": 1.4,
+      "resolution": "8k",
+      "aspect_ratio": "3:4"
+    },
+    "lighting": {
+      "type": "Caustic",
+      "intensity": "Bright sunlight",
+      "contrast": "High",
+      "atmosphere": "Refreshing",
+      "glistening_water": true
+    },
+    "photography": {
+      "type": "High-speed",
+      "focus": "Sharp",
+      "details": {
+        "water_splash": true,
+        "water_drops_freezing_in_air": true,
+        "dynamic_splash": true
+      }
+    },
+    "water_effect": {
+      "splash": {
+        "intensity": 1.3,
+        "dynamic": true,
+        "droplets": {
+          "freezing_in_air": true
+        }
+      }
+    },
+    "background": {
+      "color": "Turquoise blue",
+      "type": "Blurred",
+      "style": "Bokeh",
+      "vibes": "Summer"
+    }
+  },
+  "subject": {
+    "person": {
+      "name": "Sydney Sweeney",
+      "pose": "Close-up portrait",
+      "expression": "Serene",
+      "eyes": {
+        "status": "Open",
+        "color": "Blue"
+      },
+      "hair": {
+        "color": "Blonde",
+        "style": "Slicked back",
+        "wet": true
+      },
+      "skin": {
+        "texture": "Natural",
+        "freckles": true,
+        "wet": true,
+        "detailed_features": {
+          "pores": true
+        }
+      },
+      "lips": {
+        "status": "Wet"
+      },
+      "body": {
+        "shoulders": "Bare",
+        "skin": "Wet"
+      }
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

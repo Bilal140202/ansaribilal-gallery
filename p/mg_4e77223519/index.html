@@ -46,7 +46,28 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/fashion-beauty/">Fashion and beauty</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">A 16:9 street event poster in a jagged red street-photo style: a central black-and-white documentary photograph with oversized display type stacked above and below, separated by thick white sticker-like gutters. The photo shows [Two Friends Carrying A Boxed Tabletop Arcade Controller Through A Doorway], [Stepping Into A Basement Venue After Dark] in [A Narrow Downtown Alley Outside A Basement Game Room], with [A Brick Doorway, An Old Wall Lamp, A Bicycle Rack, Distant Pedestrians And Bright Pavement Highlights] in the background; they wear [Casual Hoodies, Work Pants And Canvas Sneakers] in a documentary streetwear look, carrying [A Corded Arcade Controller And A Short Stack Of Flyers]. The headline "[Button Mash Night]" is set in huge jagged, hand-cut, angular red letterforms with irregular chunky wedge strokes and thick white outlines, like cut paper pasted over the photo; the secondary line "[Sat 8pm / Basement Room / All Ages]" uses smaller, dense, blocky black lettering, with [A Small Fictional Lightning Badge] as an accent. The palette is strictly limited to bright red, near-black, white and grayscale photography. No real logos, watermarks, QR codes or platform UI; no full-color photography, gradients, script or serif fonts, tiny or warped text, muddy halftone, glossy 3D or clean corporate flyer look.
+
+{
+  "style_rules": {
+    "photography": "black &amp; white documentary/street photography — grainy, real DIY community locations (backyard, rooftop, laundromat, basement entrance), candid mid-action moments, unglamorous and authentic",
+    "title_typography": "oversized jagged torn-paper display lettering in red with white outline/drop-shadow — punk/hardcore show flyer aesthetic, irregular baseline, letters look ripped rather than typeset",
+    "title_placement": "spans full width, overlapping top edge of photo",
+    "bottom_info_bar": "day+time in red jagged lettering / event detail phrase in black jagged lettering, separated by slash or small lightning bolt icon",
+    "badge_logo": "circular badge bottom-right — fake organization identity (radio station / food stall / record shop / venue) with simple icon + text ring",
+    "border": "white torn-paper edge frame around entire photo",
+    "color_system": "black &amp; white photo + red + black jagged type + white outline only",
+    "format": "16:9 horizontal"
+  },
+  "negative": "color photography, clean/smooth typesetting, illustration or CGI characters, corporate polish, soft rounded fonts",
+  "variables": {
+    "event_name": "[Event Name]",
+    "photo_scene": "[Photo Scene]",
+    "schedule_line": "[Schedule Line]",
+    "detail_line": "[Detail Line]",
+    "badge_identity": "[Badge Identity]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

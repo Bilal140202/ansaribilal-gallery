@@ -47,7 +47,65 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_generation_request": {
+    "subject": {
+      "placeholder": "[INSERT YOUR PRODUCT HERE]",
+      "positioning": "centrally aligned, perfectly centered, levitating in mid-air",
+      "framing": "full object visibility, no cropping, no cut-off edges, ample negative space around the product"
+    },
+    "visual_style": {
+      "aesthetic": "ultra-modern industrial design, hyper-realistic product photography, cinematic tech-minimalism",
+      "background": {
+        "color": "#000000",
+        "finish": "pure void, matte black, non-reflective"
+      },
+      "lighting": {
+        "type": "top-down rim lighting, subtle key light",
+        "effects": [
+          "spectral dispersion",
+          "chromatic aberration on glass edges",
+          "prismatic light refraction",
+          "soft caustic highlights"
+        ]
+      }
+    },
+    "materials_and_textures": {
+      "primary_blends": [
+        "anodized brushed aluminum with micro-circular grain",
+        "frosted translucent polycarbonate with internal orange-to-white gradient glow",
+        "optically clear glass with rainbow refractive edges",
+        "matte sandblasted metallic surfaces"
+      ],
+      "details": "high-precision CNC machined edges, tactile knurling, smooth organic fillets"
+    },
+    "constraints": {
+      "mandatory_omissions": [
+        "no lighting boxes",
+        "no softboxes",
+        "no tripod stands",
+        "no pedestals",
+        "no platforms",
+        "no props",
+        "no text",
+        "no watermarks",
+        "no human hands",
+        "no floor line",
+        "no background gradients"
+      ],
+      "compositional_rules": "The product must be the sole inhabitant of the frame. Ensure zero contact with any surface. Maintain absolute symmetry and 100% black levels for the background environment."
+    },
+    "color_palette": {
+      "background": "#000000",
+      "accents": [
+        "#FF4500",
+        "#FFFFFF",
+        "#808080",
+        "spectral rainbow/prismatic dispersion"
+      ]
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

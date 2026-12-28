@@ -46,7 +46,49 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个详细的 JSON 格式提示，用于生成一张年轻女性在汽车侧后视镜中反射的超逼真自拍，包括主体、服装、道具、环境、光照、风格和负面提示。
+
+提示词
+翻译前
+```json
+{
+  "image_generation_prompt": {
+    "subject": {
+      "description": "长棕发的年轻女性",
+      "pose": "轻轻靠在车窗上，单手托腮，姿态放松自信",
+      "action": "在侧后视镜的倒影中自拍"
+    },
+    "clothing": {
+      "top": "简约的红色高领长袖上衣",
+      "accessories": "极简主义的耳钉"
+    },
+    "props": {
+      "item": "{argument name=\"phone model\" default=\"iPhone 17 Pro Max\"}",
+      "details": "比例真实，镜头设计准确，手持"
+    },
+    "environment": {
+      "location": "户外，倒映在 {argument name=\"car model\" default=\"黑色丰田陆地巡洋舰\"} 的侧后视镜中",
+      "background": "树木和橙蓝色傍晚天空",
+      "depth_of_field": "背景略微模糊以增加景深（散景效果）"
+    },
+    "lighting": {
+      "type": "黄金时段",
+      "characteristics": "温暖的阳光，柔和的自然光泽，傍晚光线，真实的阴影"
+    },
+    "style": {
+      "aesthetic": "自然，超现实，极简主义，Instagram 风格",
+      "quality": "8k 分辨率，高度细节，锐利对焦，电影摄影"
+    },
+    "technical_constraints": {
+      "perspective": "准确的镜面反射，正确的光学方向",
+      "distortion_control": "特征或手机无夸张或扭曲"
+    }
+  },
+  "negative_prompt": "卡通，插画，绘画，素描，解剖结构错误，毁容，畸形，模糊的脸，低质量，像素化，不自然的灯光，扭曲的手机，错误的反射角度，多余的手指，凌乱的头发，浓妆，文字，水印"
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,45 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "type": "image_generation_prompt",
+  "style": "photorealistic, lifestyle photography",
+  "sexualization": "a little",
+  "description": {
+    "subject": "A young african woman standing casually in a home kitchen, seen in side profile",
+    "pose": "Relaxed posture, one hand resting on her hip while the other holds a small drink carton with a straw",
+    "expression": "Neutral, thoughtful, slightly distant gaze looking forward",
+    "appearance": {
+      "hair": "Dark hair tied in a loose low bun with natural strands framing the face",
+      "clothing": "attached[image1] t-shirt worn casually, simple underwear partially visible due to the relaxed fit of the shirt",
+      "tattoos": "Small, minimal black-ink tattoos on the forearm, subtle and understated"
+    }
+  },
+  "environment": {
+    "location": "A modest, lived-in home kitchen",
+    "details": "Wooden cabinets, countertop appliances, a refrigerator covered with colorful magnets and souvenirs",
+    "lighting": "Soft natural daylight coming from a window, warm and slightly muted",
+    "atmosphere": "Quiet, everyday domestic moment"
+  },
+  "camera": {
+    "angle": "Side profile view showing a bit of the graphic on the front of the [image1]",
+    "framing": "Medium shot capturing the subject from mid-thigh to head",
+    "lens": "35mm lifestyle lens",
+    "depth_of_field": "Moderate, background softly in focus to preserve environmental context"
+  },
+  "image_quality": {
+    "realism": "High",
+    "texture_detail": "Natural fabric folds, skin texture, and kitchen surface details visible",
+    "grain": "Light natural film grain for an authentic look"
+  },
+  "mood": "Calm, intimate, documentary-style",
+  "constraints": [
+    "alittle-sexualized, everyday realism",
+    "Focus on natural lifestyle and atmosphere",
+    "No exaggerated poses or expressions",
+    "Candid, slice-of-life aesthetic"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

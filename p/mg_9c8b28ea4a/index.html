@@ -47,7 +47,48 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_generation_prompt": {
+    "style": "Hyper-realistic photograph",
+    "subject": {
+      "demographic": "Young woman",
+      "pose": {
+        "angle": "Slightly rear three-quarter angle",
+        "posture": "Gracefully turning upper body and head toward camera, natural S-curve",
+        "arms": "One arm raised gently holding hair, other arm resting naturally by side",
+        "vibe": "Candid, effortless"
+      },
+      "face_and_identity": {
+        "constraint": "Use uploaded photo as exact and only reference",
+        "preservation": "100% facial structure, bone proportions, eyes, nose, lips, skin texture, natural asymmetry",
+        "prohibitions": "No alterations, filters, or stylization",
+        "expression": "Calm, subtly confident, slightly curious"
+      },
+      "hair": "Dark, straight, silky, tied in mid-height ponytail with loose front strands framing face",
+      "outfit": {
+        "top": "Fitted white backless crop top with short sleeves",
+        "bottom": "Loose-fitting black pants sitting comfortably at the waist",
+        "contrast": "Clean black-and-white"
+      }
+    },
+    "environment": {
+      "location": "Outdoors on a wooden deck beside a modern landscaped swimming pool",
+      "elements": [
+        "Lush green plants",
+        "Small trees",
+        "Calm reflective water",
+        "Contemporary buildings faintly visible in distance"
+      ]
+    },
+    "technical_details": {
+      "lighting": "Natural soft daylight (late afternoon), even illumination, gentle highlights on cheekbones/shoulders/back, soft diffused light, no harsh shadows",
+      "colors": "Fresh natural palette, greens, soft blues, warm wood tones, neutral clothing",
+      "mood": "Serene, stylish, lifestyle-oriented, peaceful, effortlessly fashionable",
+      "focus": "Natural anatomy, realistic skin texture, subtle highlights/reflections, photographic depth-of-field (editorial feel)"
+    },
+    "full_prompt_text": "A hyper-realistic photograph of a young woman standing outdoors on a wooden deck beside a modern landscaped swimming pool. Lush green plants, small trees, and calm reflective water surround her, with contemporary buildings faintly visible in the distance. She is captured from a slightly rear three-quarter angle, gracefully turning her upper body and head toward the camera, forming a natural S-curve in her posture. One arm is raised above her head, gently holding her hair, while the other arm rests naturally by her side, giving a candid, effortless feel. Face &amp; Identity: Use the uploaded photo as the exact and only reference. Preserve the face 100%: facial structure, bone proportions, eyes, nose, lips, skin texture, and natural asymmetry. No alterations, filters, or stylization. Expression must remain calm, subtly confident, and slightly curious. Hair &amp; Outfit: Dark, straight, silky hair tied in a mid-height ponytail, with loose front strands framing her face. She wears a fitted white backless crop top with short sleeves exposing her shoulders and upper back, paired with loose-fitting black pants sitting comfortably at the waist. Lighting &amp; Mood: Natural soft daylight, likely late afternoon, evenly illuminating skin and clothing. Gentle highlights accentuate cheekbones, shoulder, and back. Soft, diffused lighting ensures no harsh shadows. Colors &amp; Atmosphere: Fresh, natural palette dominated by greens, soft blues, warm wood tones, and neutral clothing colors. The mood is serene, stylish, and lifestyle-oriented. Extra: Focus on natural anatomy, realistic skin texture, and photographic depth-of-field."
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

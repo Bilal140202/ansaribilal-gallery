@@ -46,7 +46,69 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个高度详细、结构化的 JSON 提示，专为 Nano Banana Pro 设计，用于生成一张年轻女性在车内自拍的超写实肖像。该提示详细说明了拍摄对象的面部特征、服装、配饰、妆容以及摄影风格，包括灯光、背景元素和宽高比。
+
+提示词
+翻译前
+```json
+{
+  "subject": {
+    "description": "一位年轻女士在车内自拍，手扶额头，面带微笑",
+    "age": "青年",
+    "expression": "放松、自然、略带微笑，手随意地触碰额头",
+    "hair": {
+      "color": "深棕色",
+      "style": "向后梳的紧致低发髻，中分精准"
+    },
+    "clothing": {
+      "top": {
+        "type": "oversized 连帽衫",
+        "color": "浅麻灰色",
+        "details": "柔软的抓绒面料，宽松版型，帽子向后垂落"
+      }
+    },
+    "face": {
+      "preserve_original": true,
+      "makeup": "清新自然的“洁净女孩”妆容，阳光亲吻的肌肤，鼻梁上有可见的雀斑，玫瑰色腮红，亮粉色唇彩，修剪整齐的眉毛"
+    }
+  },
+  "accessories": {
+    "eyewear": {
+      "type": "玳瑁纹眼镜",
+      "details": "椭圆形/圆形醋酸纤维镜框，时尚且富有知性气息"
+    },
+    "earrings": {
+      "type": "金色耳饰叠戴",
+      "details": "耳垂和耳廓上戴有多枚小型金色 huggie 圈形耳环和耳钉"
+    },
+    "jewelry": {
+      "necklace": "精致的金色链条，带有一个小吊坠",
+      "ring": "无名指上戴着一枚细金戒指"
+    }
+  },
+  "photography": {
+    "camera_style": "现代智能手机自拍",
+    "angle": "与视线齐平或略低的角度",
+    "shot_type": "特写肖像构图",
+    "aspect_ratio": "9:16 垂直",
+    "texture": "自然日光，面部对焦清晰，皮肤纹理柔和，明亮的窗户光线，无颗粒感"
+  },
+  "background": {
+    "setting": "汽车内部",
+    "elements": [
+      "深色汽车顶棚 / 全景天窗",
+      "汽车座椅头枕",
+      "安全带",
+      "车窗外透出明亮的日光",
+      "窗外模糊的树木和建筑物"
+    ],
+    "atmosphere": "休闲日常生活，在路上，明亮的白天氛围",
+    "lighting": "柔和的自然窗户光线照亮面部"
+  }
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

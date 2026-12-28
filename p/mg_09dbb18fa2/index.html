@@ -47,7 +47,63 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">2x2 grid, do this for 4 famous manga: input_topic ::= "[Input Topic]"
+
+[topic_analysis]
+from input_topic, infer:
+- the most iconic central character to render as a plush.
+- 2–3 supporting characters.
+- a few signature props that can be knitted.
+- the franchise palette, translated to yarn colors.
+
+&lt;scene&gt; ::= &lt;surface&gt; "+" &lt;hero_plush&gt; "+" &lt;plush_companions&gt; "+" &lt;yarn_props&gt; "+" &lt;photo_env&gt;
+
+&lt;surface&gt; ::= "a cozy wooden table or chunky knitted blanket as the staging surface"
+
+&lt;hero_plush&gt; ::= "a handmade crochet amigurumi of input_topic's central character, clearly visible
+                  stitch loops and yarn texture, soft stuffed body, embroidered or safety-eye face,
+                  charming slightly-lumpy proportions, rounded and huggable"
+
+&lt;plush_companions&gt; ::= "2–3 smaller amigurumi of supporting characters in the same handmade yarn
+                        style, each color-distinct, arranged casually beside the hero"
+
+&lt;yarn_props&gt; ::= "a few signature props from input_topic crocheted or felted in wool, simplified
+                  to soft rounded forms"
+
+&lt;photo_env&gt; ::= "warm lifestyle photo, soft natural window light, shallow depth of field, neutral
+                 cozy background, gentle highlights on the fuzzy yarn"
+
+[instruction]
+render one image instantiating &lt;scene&gt; exactly, deriving the characters and props from input_topic,
+in a handmade crochet amigurumi aesthetic.28:T583,2x2 grid, do this for 4 famous manga: input_topic ::= "[Input Topic]"
+
+[topic_analysis]
+from input_topic, infer:
+- the most iconic central character to render as a plush.
+- 2–3 supporting characters.
+- a few signature props that can be knitted.
+- the franchise palette, translated to yarn colors.
+
+&lt;scene&gt; ::= &lt;surface&gt; "+" &lt;hero_plush&gt; "+" &lt;plush_companions&gt; "+" &lt;yarn_props&gt; "+" &lt;photo_env&gt;
+
+&lt;surface&gt; ::= "a cozy wooden table or chunky knitted blanket as the staging surface"
+
+&lt;hero_plush&gt; ::= "a handmade crochet amigurumi of input_topic's central character, clearly visible
+                  stitch loops and yarn texture, soft stuffed body, embroidered or safety-eye face,
+                  charming slightly-lumpy proportions, rounded and huggable"
+
+&lt;plush_companions&gt; ::= "2–3 smaller amigurumi of supporting characters in the same handmade yarn
+                        style, each color-distinct, arranged casually beside the hero"
+
+&lt;yarn_props&gt; ::= "a few signature props from input_topic crocheted or felted in wool, simplified
+                  to soft rounded forms"
+
+&lt;photo_env&gt; ::= "warm lifestyle photo, soft natural window light, shallow depth of field, neutral
+                 cozy background, gentle highlights on the fuzzy yarn"
+
+[instruction]
+render one image instantiating &lt;scene&gt; exactly, deriving the characters and props from input_topic,
+in a handmade crochet amigurumi aesthetic.</p>
     </details>
     <p class="note" id="note"></p>
   </section>

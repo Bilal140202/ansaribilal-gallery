@@ -46,7 +46,15 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">```json
+{
+  "project_constraints": {
+    "style": "{argument name=\"style\" default=\"仅限严格写实主义，无卡通、无插画、无风格化\"}",
+    "face_preservation": "{argument name=\"face preservation\" default=\"100% 保留参考图中的原始人脸，不对身份、表情或纹理进行任何更改\"}",
+    "hand_integrity": "{argument name=\"hand integrity\" default=\"手部必须符合解剖学结构，手指数量正确，姿势自然，无扭曲\"}"
+  }
+}
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,27 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "REFERENCE_PERSON": "[Upload Image]",
+
+  "TEXT_MAIN": "[Text Main]",
+  "TEXT_SECONDARY": "[Text Secondary]",
+  "TOP_LEFT_TEXT": "[Top Left Text]",
+  "BOTTOM_RIGHT_TEXT": "[Bottom Right Text]",
+  "FOOTER_TEXT": "VOL. 01 / CREATIVE EDITION",
+
+  "prompt": "Create a premium editorial street-fashion poster using the uploaded REFERENCE_PERSON as the exact facial identity. The subject is photographed with an exaggerated ultra-wide (14-16mm) perspective from a slightly elevated angle, creating dramatic body proportions while maintaining a realistic appearance.\n\nThe subject extends one arm directly toward the camera while holding a large vintage magnifying glass. The magnifying glass enlarges only the eye behind the lens with authentic optical magnification, natural edge distortion, realistic glass reflections, and crisp detail. The rest of the face remains outside the lens at normal scale.\n\nPose should feel dynamic, playful, and confident with natural movement. One arm stretches outward while the body leans slightly, creating energy and depth.\n\nBackground is a clean warm off-white studio backdrop filled with oversized expressive black brush-letter typography placed behind the subject. The typography is partially hidden by the subject and serves as a bold graphic design element rather than readable text.\n\nInclude subtle handwritten notes, inspirational quotes, editorial captions, magazine issue details, barcode, small icons, and minimal graphic accents arranged cleanly around the composition. Typography should feel premium, modern, artistic, and magazine-inspired.\n\nWardrobe: relaxed contemporary streetwear in neutral tones with realistic fabric textures. Optional accessories such as sunglasses, beanie, vintage camera, skateboard, or simple jewelry may be included if they naturally fit the composition.\n\nLighting is soft diffused studio lighting with gentle shadows and warm color grading. Maintain natural skin texture, accurate facial details, and cinematic realism.\n\nComposition should be vertically centered with generous negative space for typography. The magnifying glass dominates the foreground while the body recedes dramatically due to perspective.\n\nStyle: luxury editorial, fashion campaign, graphic poster, premium magazine cover, modern street culture, minimalist layout, bold brush typography, authentic optical effects, ultra-realistic photography, high-end commercial quality.\n\nNegative Prompt: low resolution, AI artifacts, plastic skin, extra fingers, warped anatomy, duplicated limbs, unrealistic lens distortion, blurry face, floating objects, incorrect magnification, messy typography, oversaturated colors, watermark, logo, excessive clutter.",
+
+  "style": {
+    "aspect_ratio": "4:5",
+    "camera": "Ultra-wide 14mm lens",
+    "lighting": "Soft diffused studio lighting",
+    "quality": "Ultra realistic, editorial fashion photography, commercial print quality",
+    "color_palette": "Warm neutrals, black typography, subtle earthy tones",
+    "depth_of_field": "Deep focus with sharp magnified eye",
+    "render": "Photorealistic"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

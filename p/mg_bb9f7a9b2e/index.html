@@ -47,7 +47,58 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "resolution": "8K",
+  "style": "hyper-realistic commercial product photography",
+  "composition": {
+    "subject": "carbonated beverage can",
+    "position": "center frame, floating mid-air",
+    "orientation": "slightly tilted vertical",
+    "framing": "tight hero shot"
+  },
+  "can_details": {
+    "material": "metallic aluminum",
+    "top_bottom": "silver with visible pull tab",
+    "surface": "glossy with condensation droplets",
+    "label": {
+      "text": "{{BRAND_NAME}}",
+      "font": "bold uppercase sans-serif",
+      "color": "white",
+      "background_band": "deep blue",
+      "placement": "wrapped around center of can"
+    }
+  },
+  "liquid_effects": {
+    "color": "bright green",
+    "type": "carbonated liquid splash",
+    "motion": "frozen mid-explosion",
+    "details": [
+      "semi-transparent fluid",
+      "fine droplets suspended in air",
+      "dynamic curved splash arcs",
+      "visible carbonation bubbles"
+    ]
+  },
+  "fruit_elements": {
+    "type": "sliced fruit",
+    "motion": "floating around the can",
+    "texture": "fresh, juicy, glossy"
+  },
+  "lighting": {
+    "type": "studio lighting",
+    "highlights": "strong reflections",
+    "shadows": "soft"
+  },
+  "background": {
+    "color": "smooth gradient matching liquid tone",
+    "environment": "clean studio backdrop"
+  },
+  "render_quality": {
+    "sharpness": "ultra-sharp",
+    "contrast": "high",
+    "realism": "photorealistic"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

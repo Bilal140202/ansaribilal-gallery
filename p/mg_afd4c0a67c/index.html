@@ -46,7 +46,35 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "paper_texture": "aged cream dossier paper background, palette limited to black, deep blue and white only",
+    "dual_portrait": "the SAME character drawn twice in one frame — a large calm half-body portrait gazing off to the side (identity shot), overlapping a smaller full-body dynamic action pose of the same character actively doing the job",
+    "aura_effect": "the action pose is wrapped in an unnatural electric-blue swirl/vortex effect standing in for whatever physical force is present (water splash, wind, dust/impact, smoke/flame) — always rendered the same blue regardless of real-world material, like a shonen-manga power aura",
+    "backdrop_diagram": "technical blueprint-style line-art specific to the profession filling the background behind the portrait",
+    "title_block": "bold 2-word stacked title (top word black, bottom word blue), followed by a 3-part slash subtitle (role code / event code / status code)",
+    "info_panels": "surrounding profile box + equipment/spec list + small photo-inset thumbnails + one badge/flag icon",
+    "footer": "dossier number + barcode + clearance/status tag at bottom",
+    "format": "16:9 horizontal"
+  },
+  "negative": "realistic fire/water/dust colors on the aura effect, single-scale character with no dual portrait, colors beyond cream/black/blue/white, clean non-technical background, missing dossier number or barcode",
+  "variables": {
+    "profession": "[night bike courier / high-altitude weather pilot / desert rally mechanic / artisan tea roaster]",
+    "title": "[NIGHT COURIER / SKY VECTOR / DUST CREW / FIRE LEAF]",
+    "subtitle_3part": "[DISTRICT RUN / ROUTE 07 / SIGNAL CLEAR · UPPER AIR / PRESSURE WATCH / UNIT 12 · SERVICE BAY / STAGE 03 / TORQUE READY · SMALL BATCH / SPRING HARVEST / BATCH 24]",
+    "backdrop_diagram_type": "[subway route map / barometric pressure chart / rally stage route card / tea plant botanical diagram]",
+    "info_content": "[route photo+wheel detail+clearance level / flight helmet+pressure gauge+atmospheric chart / tire tread+service flag+warning tag / tea packets+origin map+mountain workshop]"
+  }
+}28:T85f,{
+  "style_rules": {
+    "paper_texture": "aged cream dossier paper background, palette limited to black, deep blue and white only",
+    "dual_portrait": "the SAME character drawn twice in one frame — a large calm half-body portrait gazing off to the side (identity shot), overlapping a smaller full-body dynamic action pose of the same character actively doing the job",
+    "aura_effect": "the action pose is wrapped in an unnatural electric-blue swirl/vortex effect standing in for whatever physical force is present (water splash, wind, dust/impact, smoke/flame) — always rendered the same blue regardless of real-world material, like a shonen-manga power aura",
+    "backdrop_diagram": "technical blueprint-style line-art specific to the profession filling the background behind the portrait",
+    "title_block": "bold 2-word stacked title (top word black, bottom word blue), followed by a 3-part slash subtitle (role code / event code / status code)",
+    "info_panels": "surrounding profile box + equipment/spec list + small photo-inset thumbnails + one badge/flag icon",
+    "footer": "dossier number + barcode + clearance/status tag at bottom",
+    "format": "</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,40 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/anime-illustration/">Anime and illustration</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "task": "image_style_transformation",
+  "input_description": "Transform the entire image into a Decorative Folk Flat Illustration with doodle elements.",
+  "style": {
+    "art_style": "Decorative Folk Flat Illustration",
+    "sub_style": "Doodle, handmade illustration",
+    "visual_tone": "cute, childlike, whimsical",
+    "shape_language": "simple clean flat shapes with slightly imperfect hand-drawn feel",
+    "detail_level": "highly simplified",
+    "texture": "flat, paper-like, no gradients",
+    "canvas_look": "white paper background aesthetic"
+  },
+  "color_palette": {
+    "type": "bold and playful",
+    "constraint": "completely different from original image",
+    "saturation": "high",
+    "contrast": "medium to high",
+    "mood": "joyful, vibrant, expressive"
+  },
+  "composition_rules": {
+    "simplification": "reduce all complex details into minimal geometric forms",
+    "line_work": "slightly uneven hand-drawn lines",
+    "icons_elements": "add doodle accents such as stars, hearts, swirls, small flowers",
+    "balance": "visually balanced but intentionally imperfect and organic"
+  },
+  "transformation_guidelines": {
+    "preserve_subjects": true,
+    "reinterpretation_level": "high stylization",
+    "realism": "none",
+    "depth": "flat 2D only",
+    "lighting": "no realistic lighting or shadows"
+  },
+  "output_goal": "A whimsical folk-inspired flat illustration that feels playful, handcrafted, and visually simplified while retaining the essence of the original image"
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

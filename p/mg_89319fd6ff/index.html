@@ -47,7 +47,42 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/nanobanana/">Nanobanana</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "reference_image": {
+    "use_same_face": true,
+    "instruction": "Use the exact same face from the reference image without changing facial features"
+  },
+  "scene": "Ultra-realistic cinematic studio environment",
+  "concept": "A woman supervising a miniature behind-the-scenes film set starring her tiny self",
+  "subjects": [
+    {
+      "type": "full_scale_woman",
+      "action": "Checking a miniature monitor",
+      "appearance": "Identical facial features, body language, and clothing as the miniature version"
+    },
+    {
+      "type": "miniature_self",
+      "action": "Standing near scaled lighting rigs",
+      "appearance": "Exact same face, clothing, and posture as the full-scale woman"
+    }
+  ],
+  "environment_details": [
+    "Mini director chairs",
+    "Cables",
+    "Clapperboards",
+    "Camera lenses",
+    "Scaled lighting equipment"
+  ],
+  "lighting": {
+    "style": "Low-key cinematic lighting",
+    "effect": "Emphasizes realism, depth, and dramatic contrast"
+  },
+  "style": {
+    "realism": "Ultra-realistic",
+    "mood": "Cinematic, professional studio atmosphere",
+    "detail_level": "High detail, shallow depth of field"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

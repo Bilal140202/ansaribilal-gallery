@@ -47,7 +47,28 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "image_description": {
+    "subject": {
+      "person": "Young woman with original facial features from the reference image",
+      "pose": "Sitting in side profile on a wide stone ledge, looking directly at the camera with a calm, confident expression",
+      "hair": "Long, wavy, dark brown hair flowing down her back",
+      "makeup": "Full professional makeup, sharp contouring, earthy-toned matte lipstick, accentuated eyes",
+      "clothing": "Elegant white summer dress with delicate gray floral patterns, V-neckline, elbow-length sleeves, cinched waist",
+      "accessories": "Simple gold rings on fingers, delicate gold bracelet, thin gold necklace"
+    },
+    "environment": {
+      "location": "Historic fortress or ancient stone castle made of golden-yellow sandstone",
+      "architectural_details": ["Circular towers", "conical roofs", "stone battlements", "small window openings"],
+      "seating": "Edge of a wide, textured stone wall overlooking the castle grounds"
+    },
+    "technical_details": {
+      "lighting": "Golden hour, warm and soft late-afternoon sunlight casting long shadows",
+      "composition": "Medium shot, rule of thirds, architectural background with depth",
+      "aesthetic": "Cinematic, historical, travel photography, high detail"
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

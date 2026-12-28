@@ -47,7 +47,80 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+"type": "image_generation_prompt",
+
+"subject": {
+"main_subject": "[Player Name]",
+"identity_preservation": "100% accurate facial features, hairstyle, body proportions and likeness",
+"pose": "Dynamic mid-air flying or diving pose with arms extended, viewed from behind or slightly side angle",
+"expression": "Legendary, determined and emotional",
+"wardrobe": "Official national team kit with accurate colors and authentic tournament details"
+},
+
+"centerpiece": {
+"description": "The official FIFA World Cup trophy standing at the exact center of a gigantic modern football stadium",
+"importance": "The trophy is the dominant focal point of the composition",
+"scale": "Monumental cinematic scale"
+},
+
+"environment": {
+"location": "Official FIFA World Cup 2026 stadium",
+"surroundings": "Massive cityscape, clouds, atmospheric haze, distant landscapes and realistic Earth curvature",
+"crowd": "Subtle realistic crowd detail",
+"architecture": "Modern stadium with accurate seating sections and pitch markings"
+},
+
+"camera": {
+"perspective": "Extreme aerial perspective from thousands of feet above Earth",
+"angle": "Looking downward with slight tilt",
+"composition": "Circular vortex composition leading the eye directly toward the trophy",
+"lens": "Ultra-wide cinematic lens",
+"motion": "Subtle motion blur creating dynamic speed and energy"
+},
+
+"lighting": {
+"time": "Golden hour",
+"effects": "Volumetric clouds, sun rays, atmospheric depth, lens flare, realistic reflections",
+"style": "Premium sports campaign lighting"
+},
+
+"official_elements": {
+"branding": "Official FIFA World Cup 2026 logo and official tournament color palette",
+"presentation": "Authentic FIFA promotional poster aesthetic"
+},
+
+"quality": {
+"resolution": "16K",
+"style": "Ultra-realistic cinematic sports photography",
+"render_quality": "Unreal Engine 5 quality",
+"textures": "Photorealistic materials and realistic metallic reflections",
+"color_grading": "Premium commercial advertising grade",
+"detail_level": "Extreme realism"
+},
+
+"mood": {
+"emotion": "Legacy, destiny, glory and the final journey",
+"atmosphere": "Epic, emotional and iconic"
+},
+
+"negative_prompt": [
+"multiple players",
+"cartoon style",
+"fantasy elements",
+"incorrect anatomy",
+"duplicate subjects",
+"watermark",
+"text",
+"low quality",
+"blurry face",
+"extra limbs"
+],
+
+"aspect_ratio": "9:16",
+
+"output_goal": "Create an official FIFA World Cup 2026 cinematic poster featuring a single legendary football player flying toward the giant World Cup trophy at the center of a massive stadium, viewed from thousands of feet above Earth, with swirling clouds, golden-hour lighting and premium sports advertising realism."
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

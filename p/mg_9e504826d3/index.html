@@ -47,7 +47,57 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "master_prompt": {
+    "global_settings": {
+      "resolution": "8K ultra-high-definition",
+      "aspect_ratio": "3:4 vertical",
+      "style": "hyper-realistic AI-edited commercial product photography",
+      "sharpness": "extreme clarity, micro-detail visibility",
+      "lighting_quality": "cinematic studio lighting with controlled highlights and shadows",
+      "motion_freeze": "high-speed capture, frozen splashes and particles",
+      "noise": "none",
+      "artifacts": "none"
+    },
+
+"module_1_image_1_style": {
+      "subject": {
+        "type": "orange-flavored soda can",
+        "color": "bright orange",
+        "surface_details": "condensation droplets across can",
+        "branding_text_visible": [
+          "Sesla",
+          "cola"
+        ]
+      },
+      "pose_and_orientation": {
+        "position": "upright, slightly embedded in splash",
+        "angle": "centered frontal view"
+      },
+      "liquid_and_motion": {
+        "liquid_color": "transparent orange-tinted liquid",
+        "motion": "high-energy splash bursting upward and outward",
+        "splash_detail": "clear liquid arcs with suspended droplets"
+      },
+      "floating_elements": {
+        "oranges": [
+          "whole oranges",
+          "halved oranges with visible pulp"
+        ],
+        "ice_cubes": "clear sharp-edged cubes floating mid-air",
+        "droplets": "numerous spherical liquid droplets"
+      },
+      "background": {
+        "color": "solid bright orange",
+        "lighting": "high-key, evenly lit"
+      },
+      "surface_and_reflection": {
+        "base": "shallow liquid pool",
+        "reflection_quality": "strong mirror-like reflection with ripples"
+      }
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

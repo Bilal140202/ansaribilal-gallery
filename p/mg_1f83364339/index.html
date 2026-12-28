@@ -46,7 +46,32 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">漫画行动档案海报，16:9横版——泛黄褶皱的牛皮纸背景；精细的黑墨水漫画插画，采用网点点缀，描绘[职业+任务]正在行动中的瞬间，绝无摆拍；红色作为唯一强调色（泼溅颜料、印章、警示条纹、关键数值）；左上角巨型粗体压印二字标题"[标题]"，配以三段式斜杠副标题"[地点 情境 指令]"；人物周围密布模块化档案网格——参数表、仪表盘、条形码、档案编号、图标条、警告标签——另附2-4个漫画特写插入面板（眼睛、双手、装备），格式如同数据模块；文件必须呈现进行中状态：半勾选的清单，[已完成项]打勾，[待办项]留空，空白日志字段，状态：[进行中]，可选竖排日语标语条——无全彩，无干净纸张，无完成清单，无镜头摆拍。
+
+{
+  "style_rules": {
+    "background": "aged crumpled cream paper texture, full bleed",
+    "hero_illustration": "black ink manga linework with screentone shading — character captured MID-TASK (reaching, pulling, adjusting), never posing at camera",
+    "accent": "red is the ONLY color — paint splashes, stamps, hazard stripes, warning panels, key data values",
+    "title": "giant distressed black ultra-condensed 2-word title, upper left",
+    "subtitle": "3-segment slash format: [LOCATION/CASE] / [SITUATION] / [DIRECTIVE]",
+    "dossier_grid": "dense modular panels surrounding illustration: parameter tables, gauges, tool diagrams, file numbers, barcodes, icon strips, stamps, warning labels",
+    "live_state_devices": "AT LEAST 3 of: half-checked checklist (some ✓ some ☐), blank log fields (date/time/by empty), STATUS: ACTIVE, progress bar partially filled, speech bubble with present-tense imperatives — the paperwork must read as IN PROGRESS, not archived",
+    "manga_insert_panels": "2-4 close-up panels in the same frame style as data modules: character's eye, hands, equipment detail — emotion formatted as another instrument readout",
+    "optional_jp": "vertical Japanese slogan strip (調査記録 / 開花禁止 style)",
+    "format": "16:9 horizontal"
+  },
+  "negative": "clean white paper, full color palette, fully-checked/finished checklist, character posing at camera, glossy digital UI, empty sparse margins",
+  "variables": {
+    "profession_task": "[lunar mechanic fixing rover / botanist handling carnivorous specimen / barista pulling espresso / rain-night courier]",
+    "title": "[2-word title: VACUUM FIX / GROWTH CASE / PRESSURE SHOT / MIDNIGHT RUN]",
+    "subtitle": "[3-segment: BAY 12 / SEAL BREACH / MANUAL OVERRIDE]",
+    "data_content": "[domain tables: system status / plant profile / brew parameters / route priority]",
+    "checklist_split": "[which items ✓ vs ☐ — place the 'now' exactly between them, aligned with the character's gesture]",
+    "insert_closeups": "[eye / hands / gauge / wheel]",
+    "status_word": "[ACTIVE / SEALED / COMPLETE / HIGH]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

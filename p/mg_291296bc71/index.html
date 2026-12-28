@@ -46,7 +46,28 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">Editorial night-shift poster, 16:9 horizontal — solid poster-red background with one pale ice-blue diagonal wedge; [Profession] photographed in profile, dressed entirely in black and underexposed to near-silhouette with no readable facial features; exactly ONE piece of equipment in one saturated color as the only lit element on the figure — [Accent Object + Color] — and this single prop alone communicates the job; huge cream ultra-condensed 2-word title "[Title]" stacked upper left, small operational code "[Code]" with a tiny [Icon] and hazard dashes below it; giant cropped echo of the title letters bleeding off the bottom edge in pale blue; palette strictly red + ice blue + black + the one accent color — no visible face, no second colored object, no pastel tones, no busy background
+
+{
+  "style_rules": {
+    "background": "solid poster red + one pale ice-blue diagonal wedge cutting across",
+    "subject": "figure in profile/three-quarter view, dressed entirely in black, deliberately underexposed to near-silhouette — no readable facial features",
+    "accent_object": "EXACTLY ONE piece of equipment in one saturated color — the only lit/colored element on the figure; this single prop alone must communicate the profession",
+    "title": "huge cream ultra-condensed bold type, 2 words stacked, upper left",
+    "sub_label": "small operational code line under title + tiny themed icon + hazard dash marks",
+    "echo_letters": "giant cropped repetition of title letters bleeding off bottom edge, in pale blue or tonal red",
+    "color_system": "red + ice blue + black + ONE accent color (changes per image)",
+    "format": "16:9 horizontal"
+  },
+  "negative": "visible facial features, evenly lit figure, multiple colored objects, pastel palette, busy background",
+  "variables": {
+    "profession": "[night courier / seed archivist / broadcast tech / astronaut]",
+    "title": "[2-word title: NIGHT RUN / SEED VAULT / CUE LINE / ORBIT LAB]",
+    "accent_object": "[one colored prop: orange bag strap + amber bike light / green glove + translucent seed pod / yellow coiled cable + CUE beltpack / cyan air tube]",
+    "operational_code": "[DISPATCH 024 / INDEX ROOM C / LIVE CHANNEL ONE / NIGHT SYSTEMS TEST]",
+    "icon": "[route arrow / plant frame / audio waveform / orbit diagram]"
+  }
+}28:T90d,Editorial night-shift poster,</p>
     </details>
     <p class="note" id="note"></p>
   </section>

@@ -47,7 +47,99 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "meta": {
+    "name": "Final Fantasy XXIII Character Poster",
+    "version": "1.0",
+    "task": "Transform a real person into an original Final Fantasy XXIII-style character poster while preserving identity",
+    "language": "en",
+    "source_image": "Use the provided photograph as the sole identity reference for the character."
+  },
+  "system": "Transform the real person in the reference image into an original, high-end fantasy RPG character for a fictional game called FINAL FANTASY XXIII. Preserve the person's identity with exceptional accuracy. The final result must be a vertical luxury character-poster design: full-body character on the right, editorial dossier panel on the left, black ink fragmentation between both halves, a dark gothic futuristic fantasy world, and restrained antique-gold magical details. This is an original fictional installment and not an official Square Enix asset.",
+  "identity_lock": {
+    "priority": "highest",
+    "preserve": [
+      "exact face shape and facial proportions",
+      "original eye shape, eye color when visible, nose, lips, ears, cheekbones and jawline",
+      "original age range, ethnicity and skin undertone",
+      "original hairstyle, hair texture, hairline, beard, mustache and distinctive facial features",
+      "glasses, jewelry or recognizable accessories when they fit the character design"
+    ],
+    "rule": "The character must clearly look like the person from the reference image, not a generic fantasy model, celebrity, game character or face-swapped stranger."
+  },
+  "poster_composition": {
+    "aspect_ratio": "2:3 vertical",
+    "layout": "Split editorial composition. Left side: pale aged-paper dossier panel. Right side: cinematic dark fantasy environment. The separation is an organic vertical explosion of black ink, smoke, ash, splatter and broken particles.",
+    "character_placement": "Full-body hero character dominates the right-center. The boots must remain visible. Use a powerful, confident walking-forward stance with one foot subtly closer to the camera.",
+    "camera": "Full-body fashion-editorial portrait, low-to-neutral angle, 50mm cinematic lens look, natural anatomy and realistic perspective.",
+    "left_panel": {
+      "surface": "warm ivory, pale stone or aged parchment texture with subtle paper grain",
+      "elements": [
+        "large Roman numeral XXIII near the upper-left",
+        "small title text: FINAL FANTASY",
+        "character name field: {{Bellioss}}",
+        "class or role field: {{gunslinger}}",
+        "short fictional bio made from minimal, mostly non-readable editorial microtype",
+        "abstract vertical glyphs and decorative rune-like marks",
+        "small signature-style character name near the lower-left",
+        "thin geometric dividers, tiny symbols and restrained typographic hierarchy"
+      ],
+      "text_rule": "Typography should look premium and graphic, but keep most tiny text abstract or unreadable. Only render clearly: XXIII, FINAL FANTASY, and the chosen character name if possible."
+    },
+    "right_panel": {
+      "environment": "immense gothic-futuristic fantasy city, ancient cathedral towers, black stone architecture, wet reflective ground, distant gold-lit windows, atmospheric fog and faint magical particles",
+      "palette": "black, charcoal, gunmetal, warm ivory, muted bronze and antique gold",
+      "lighting": "dramatic cinematic rim light in warm gold, deep black shadows, restrained reflective highlights on wet surfaces and metal"
+    }
+  },
+  "character_design": {
+    "design_principle": "Create an original fantasy RPG outfit that feels premium, practical and story-rich. Avoid copying any existing Final Fantasy character costume.",
+    "outfit": [
+      "dark layered leather, tailored fabric and technical armor panels",
+      "long asymmetrical coat, robe, cape or weathered duster depending on the character class",
+      "subtle antique-gold embroidery, clasps, runic filigree and metallic trims",
+      "structured belts, straps, gloves, bracers and fitted boots",
+      "high-detail realistic materials: worn leather, brushed metal, woven textile, weathered seams and rain-darkened fabric"
+    ],
+    "weapon_or_focus": "{{tech hand Cannon}}",
+    "character_class": "{{Gunner healer}}",
+    "visual_story": "{{the violent healer with curative rounds and healing bullets}}",
+    "magic": "Restrained, elegant magical energy in pale gold, white-blue or ember tones. The magic should orbit or trail around the weapon or hand without obscuring the face or outfit."
+  },
+  "style": {
+    "visual_language": [
+      "premium dark fantasy role-playing game key art",
+      "luxury fashion editorial character poster",
+      "photorealistic human face and anatomy",
+      "cinematic concept art finish",
+      "dark baroque fantasy mixed with subtle futuristic design",
+      "black ink splashes, ash and fractured-particle transitions",
+      "antique gold magical accents used sparingly"
+    ],
+    "quality": [
+      "highly detailed face",
+      "realistic hands and fingers",
+      "clean silhouette",
+      "full-body framing",
+      "sharp textile and armor textures",
+      "controlled contrast",
+      "high-end game-poster composition"
+    ]
+  },
+  "variables": {
+    "CHARACTER_NAME": "Replace with a short original name, for example: AUREL, SERAH, VALERIA, KAEL, MIRA or DARIUS",
+    "CHARACTER_CLASS": "Examples: Arcane Vanguard, Relic Hunter, Crownless Knight, Astral Ranger, Machine Sage, Shadow Envoy, Imperial Defector",
+    "WEAPON_OR_MAGIC_FOCUS": "Examples: ornate longsword, rune staff, celestial bow, mechanical gauntlet, dark lance, relic pistol, spellbook, twin daggers",
+    "VISUAL_STORY": "Examples: survivor of a fallen empire, guardian of a sealed celestial gate, rogue archivist, commander of an outlawed magical order"
+  },
+  "positive_prompt": "Create a premium 2:3 vertical character poster for an original fictional game titled FINAL FANTASY XXIII. Transform the exact real person from the reference image into an original dark fantasy RPG hero while preserving their exact recognizable identity, facial structure, age, ethnicity, hair, beard and accessories. Full-body character walking forward on the right side, dramatic confident pose, realistic anatomy, detailed dark leather and tailored fantasy-techwear outfit, long asymmetrical coat, antique gold accents, {{WEAPON_OR_MAGIC_FOCUS}}, subtle elegant magical energy. Left side is a warm ivory editorial dossier panel with large XXIII, small FINAL FANTASY title, {{CHARACTER_NAME}}, {{CHARACTER_CLASS}}, minimal abstract microtype and vertical runic glyphs. A vertical black ink-splatter and ash-particle transition divides the pale editorial panel from the dark gothic futuristic city. Wet reflective ground, towering black cathedral architecture, warm gold rim light, deep shadows, luxury fashion editorial layout, photorealistic face, cinematic high-end RPG key art, original design.",
+  "negative_prompt": "different person, face swap, generic AI beauty face, celebrity, existing Final Fantasy character, copied costume, official Square Enix logo, official game key art, cropped feet, cropped body, close-up portrait, extra people, duplicate person, extra limbs, extra fingers, malformed hands, distorted face, asymmetrical eyes, bad anatomy, oversized weapon covering face, cartoon, anime, flat illustration, cheap CGI, plastic skin, neon colors, oversaturated gold, cluttered layout, unreadable large text, gibberish text dominating poster, watermark, real brand logo, modern casual clothes, plain studio background",
+  "output": {
+    "resolution_priority": "highest detail",
+    "aspect_ratio": "2:3",
+    "recommended_input": "Attach one clear face reference. Add a full-body or waist-up reference when you want the outfit, height and body language to resemble the person more closely."
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

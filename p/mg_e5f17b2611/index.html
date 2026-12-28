@@ -46,7 +46,23 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "background": "warm cream/aged paper",
+    "linework": "extremely detailed monochrome line art for all environment/architecture — crosshatching, no fills",
+    "character": "single warm accent color only (one hue per figure — red / yellow / pink / terracotta)",
+    "thought_cloud": "large cumulus cloud formation rising from/around character, merging with sky — no bubble border",
+    "thought_content": "subject's inner world floats INSIDE the clouds/sky: star charts, music notes, etc.",
+    "sky": "teal/dark blue, visible through and behind clouds, shared with real environment",
+    "style": "Japanese illustration tradition, Moebius-meets-manga, detailed urban settings",
+    "format": "16:9 horizontal"
+  },
+  "negative": "bordered thought bubble, speech balloon, all-color illustration, fantasy/nature setting, clean digital",
+  "variables": {    "character": "[Character]",
+    "environment": "[Environment]",
+    "thought_content": "[Thought Content]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

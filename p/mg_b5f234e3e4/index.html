@@ -47,7 +47,43 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "aspect_ratio": "4:5",
+  "subject": "Adult East Asian woman",
+  "style": "Photorealistic, soft playful selfie, film-like softness",
+  "composition": "Extreme close-up, face fills frame",
+  "pose": {
+    "hands": "Heart shape around face, close to lens, slightly blurred",
+    "head": "Slight tilt",
+    "expression": "One eye wink, glossy pink kiss-face, looking at camera"
+  },
+  "appearance": {
+    "hair": "Straight black with loose strands",
+    "eyes": "Almond-shaped dark brown",
+    "makeup": "Subtle eyeliner, defined lashes, shimmer eyelids",
+    "skin": "Natural glow, realistic texture",
+    "mark": "Small mole under left eye"
+  },
+  "background": "Not visible",
+  "lighting": "Soft, diffused, even",
+  "camera": {
+    "angle": "Straight-on",
+    "depth_of_field": "Very shallow",
+    "focus": "Open eye and lips"
+  },
+  "negative_prompt": [
+    "Plastic skin",
+    "Distorted fingers",
+    "Extra hands",
+    "Extra fingers",
+    "Harsh shadows",
+    "Text",
+    "Logo",
+    "Watermark",
+    "Cartoon",
+    "Anime"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

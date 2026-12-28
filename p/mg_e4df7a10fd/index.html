@@ -47,7 +47,97 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "Objective": "Generate a clean TikTok dance storyboard in a 16:9 layout with 9 panels, combining minimal skincare-inspired aesthetics with engaging dance movements.",
+  "Persona_Details": {
+    "Main_Character": {
+      "Description": "An adult Japanese woman with striking beauty and a sensual, confident presence",
+      "Wardrobe": "Simple black high waist 3/4 with a minimal, black stylish top",
+      "Expression": "Confident, soft, expressive, camera-aware"
+    },
+    "Target_Audience": "TikTok users interested in dance trends, beauty, and minimalist aesthetics"
+  },
+  "Visual_Style": {
+    "Lighting": "Soft natural lighting with even exposure and gentle highlights",
+    "Aesthetic": "Clean, minimal, modern smartphone-style visuals",
+    "Color_Palette": "Neutral tones, soft whites, and natural skin tones",
+    "Background": "Plain dance studio background with no distractions"
+  },
+  "Camera_Style": {
+    "Aspect_Ratio": "16:9",
+    "Framing": "Smartphone-inspired composition with a mix of wide, medium, and close-up shots",
+    "Movement": "Subtle handheld or stabilized movement for an organic TikTok feel"
+  },
+  "Storyboard_Panels": [
+    {
+      "Panel": 1,
+      "Shot_Type": "Wide",
+      "Description": "Character centered in studio, neutral pose",
+      "Action": "Pre-dance stance, slight sway"
+    },
+    {
+      "Panel": 2,
+      "Shot_Type": "Medium",
+      "Description": "Upper body focus",
+      "Action": "Arm wave movement begins"
+    },
+    {
+      "Panel": 3,
+      "Shot_Type": "Close-up",
+      "Description": "Face and shoulders",
+      "Action": "Soft expression, subtle head movement"
+    },
+    {
+      "Panel": 4,
+      "Shot_Type": "Medium-wide",
+      "Description": "Torso and hips visible",
+      "Action": "Hip sway synchronized with beat"
+    },
+    {
+      "Panel": 5,
+      "Shot_Type": "Tracking",
+      "Description": "Slight camera movement",
+      "Action": "Step and turn combination"
+    },
+    {
+      "Panel": 6,
+      "Shot_Type": "Close-up",
+      "Description": "Hair and face emphasis",
+      "Action": "Hair flip with confident expression"
+    },
+    {
+      "Panel": 7,
+      "Shot_Type": "Wide",
+      "Description": "Full body in frame",
+      "Action": "Full dance combo sequence"
+    },
+    {
+      "Panel": 8,
+      "Shot_Type": "Medium",
+      "Description": "Upper body focus",
+      "Action": "Signature TikTok pose and gesture"
+    },
+    {
+      "Panel": 9,
+      "Shot_Type": "Close-up",
+      "Description": "Final frame",
+      "Action": "Direct eye contact with subtle smile"
+    }
+  ],
+  "Task_Instructions": [
+    "Ensure smooth transitions between each panel to simulate a TikTok flow",
+    "Maintain a minimal and uncluttered composition",
+    "Keep lighting soft and flattering throughout",
+    "Focus on expressive dance movements and camera engagement",
+    "Preserve a smartphone-style visual authenticity"
+  ],
+  "Response_Format": {
+    "Type": "Storyboard JSON",
+    "Panels": 9,
+    "Aspect_Ratio": "16:9",
+    "Style": "Minimal TikTok dance storyboard"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

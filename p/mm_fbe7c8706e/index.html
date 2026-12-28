@@ -46,7 +46,48 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个详细的 JSON 提示，用于生成一张高分辨率、电影感、超现实的女性垂直肖像，背景是夜晚繁忙的亚洲风格城市街道，重点突出戏剧性灯光、霓虹灯反射和浅景深。
+
+提示词
+翻译前
+```json
+{
+  "positive": "高分辨率垂直肖像，4K 画质。一位留着波浪状黑发、微湿的女性。眼神梦幻柔和，向上凝视镜头。身穿一件超大号的石板灰/青色连帽衫。靠在一面贴满凌乱海报、传单和贴纸的墙壁上。夜间繁忙的城市街道（东京/首尔/香港风格）。细雨蒙蒙，空气中可见水珠。湿润反光的街道表面。红色霓虹灯反射和明亮的车尾灯主导着路面。背景是黄色和红色的霓虹灯店招。强烈而富有戏剧性的光线，暖色调的霓虹红/黄与冷色调的蓝/灰环境光形成高对比。浅景深，焦外虚化背景。电影感，超写实。",
+  "negative": "模糊的脸部，扭曲的解剖结构，多余的肢体，多余的手指，水印，文字，过曝的灯光，曝光不足的阴影，卡通风格，低分辨率，颗粒感，不真实的皮肤，重复的面部特征"
+},
+  "parameters": {
+    "style": "超写实",
+    "resolution": "4K",
+    "ratio": "3:4",
+    "camera": {
+      "lens": "人像镜头 (50mm–85mm)",
+      "depth_of_field": "浅景深",
+      "focus": "主体清晰对焦"
+    },
+    "lighting": {
+      "type": "霓虹城市灯光",
+      "contrast": "高对比",
+      "color_palette": ["红色霓虹", "黄色霓虹", "冷蓝色/灰色阴影"]
+    }
+  },
+  "environment_details": {
+    "weather": "小雨/细雨",
+    "city_style": ["东京", "首尔", "香港"],
+    "foreground": "贴满海报的墙壁",
+    "background": {
+      "elements": ["湿润反光的街道", "带有红色刹车灯的汽车", "霓虹灯店招"],
+      "depth": "模糊的焦外虚化"
+    }
+  },
+  "subject": {
+    "gender": "女性",
+    "expression": "梦幻，柔和地向上凝视",
+    "hair": "波浪状黑发，微湿",
+    "clothing": "超大号石板灰/青色连帽衫"
+  }
+```</p>
     </details>
     <p class="note" id="note"></p>
   </section>

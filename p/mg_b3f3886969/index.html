@@ -46,7 +46,22 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "style_rules": {
+    "background": "dark cinematic documentary photo, person at work in real environment",
+    "title": "white chalk/marker graffiti lettering, top corner",
+    "ui_cards": "floating app modals in clean white + blue, scattered in the scene — themed to the person's actual workflow",
+    "connections": "hand-drawn blue arrows/lines linking UI cards to physical objects",
+    "color_anchor": "ONE blue accent used in: physical props + UI elements + drawn arrows — unifies all three layers",
+    "format": "16:9 horizontal"
+  },
+  "negative": "UI on phone screen, white background, studio lighting, flat mockup",
+  "variables": {    "subject": "[Person At Work In A Specific Environment]",
+    "title": "[Two Word Job Session Name]",
+    "ui_workflow": "[Ui Workflow]",
+    "physical_anchor": "[Physical Anchor]"
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

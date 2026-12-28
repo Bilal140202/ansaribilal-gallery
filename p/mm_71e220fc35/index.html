@@ -46,7 +46,55 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">预览
+
+一个冗长的英文 YAML 提示，详细说明了布局、艺术风格、漫画元素以及一个 1:3 垂直四格剧画风格漫画页面的逐格内容，其中描绘了骑士 Alex 在一家便利店工作的情景。
+
+提示词
+翻译前
+generation_parameters:
+  aspect_ratio: "1:3"
+
+manga_page_generation_prompt:
+  layout_structure:
+    type: 整页垂直四格漫画（四格漫画布局）。
+    arrangement: 四个大致呈正方形的画格从上到下完美垂直堆叠。
+    spacing: 每个画格之间有清晰的白色分隔线。
+    title_area: （可选）顶部留有小块区域用于标题。
+    overall_aesthetic: 印刷漫画杂志页面的外观，纸张略带纹理。
+
+  art_style:
+    description: 1970 年代至 80 年代日本剧画风格：粗犷、重阴影、严肃的基调。
+    color_palette: 去饱和、浓重的油画色彩、棕褐色调、黑暗氛围。
+    texture: 粗糙的墨线、模拟笔触、戏剧性的交叉阴影和墨水渗出效果。
+
+  manga_elements:
+    speech_bubbles:
+      - Presence: 画格内有多个手绘对话气泡（fukidashi）。
+        Style: 粗糙、有机的轮廓，内含占位符日文标记。
+    sound_effects:
+      - Presence: 融入画作中的粗体片假名音效。
+        Style: 粗犷的书法（例如，“ドォォォン”、“ゴゴゴゴ”）。
+
+  panel_content_sequence:
+    panel_1_top (Intro):
+      - Scene: [广角] 骑士亚历克斯（表情严肃，身着全套盔甲）僵硬地站在现代便利店柜台后面。
+      - Text/FX: 对话气泡中是正式的问候语。小小的“ウィーン”（开门声）。
+    panel_2_upper_mid (Development):
+      - Scene: 一位受惊的上班族顾客畏缩不前，亚历克斯凶狠地瞪着他，身体前倾越过柜台。
+      - Text/FX: 顾客受惊的气泡。亚历克斯周围有巨大的“ゴゴゴゴ”（威胁音效）。
+    panel_3_lower_mid (Twist):
+      - Scene: [戏剧性特写] 亚历克斯拔出他的巨型阔剑，只是为了指向一个便当盒。
+      - Text/FX: 尖刺状的叫喊气泡“貴様の糧はこれか!!”和强烈的“ジャキィィン！”（拔剑音效）。
+    panel_4_bottom (Conclusion):
+      - Scene: 精疲力尽的店长（画风较随意）用卷起来的杂志敲打亚历克斯的头。亚历克斯看起来滑稽地沮丧。
+      - Text/FX: 店长愤怒的气泡“剣をしまうんだよ！”和清脆的“スパン！”（拍打音效）。
+
+negative_prompt:
+  - 单幅插画、方形图像、横向构图
+  - 画格水平排列成 2x2 网格
+  - 现代干净的数字艺术、动漫风格
+  - 明亮欢快的色彩，无阴影</p>
     </details>
     <p class="note" id="note"></p>
   </section>

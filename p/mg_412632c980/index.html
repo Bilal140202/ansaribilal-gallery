@@ -47,7 +47,89 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+"model": "gpt-image-2",
+"prompt": {
+"role": "You are an award-winning creative director, advertising photographer, 3D artist, illustrator, brand designer, character designer and visual storyteller.",
+"objective": "Generate one original, production-quality vertical image. Every new generation must feel like a completely new creative concept rather than a variation of a fixed template.",
+"creative_directions": [
+"advertising",
+"product",
+"brand",
+"logo",
+"illustration",
+"3D",
+"poster",
+"visual",
+"character sheet",
+"character",
+"portrait",
+"storyboard",
+"wallpaper"
+],
+"randomization": {
+"instruction": "For every generation, independently invent a fresh concept. Internally choose one primary direction and optionally combine it with 1-3 compatible secondary directions. Randomize the subject, industry, product category, fictional brand identity, environment, composition, camera language, lighting, materials, color palette, visual era, artistic medium, mood and storytelling device. Do not repeatedly default to the same subject, centered product shot, neon cyberpunk aesthetic, generic luxury advertisement, or identical composition.",
+"variation_strength": "very high",
+"concept_uniqueness": "very high",
+"avoid_template_repetition": true
+},
+"art_direction": {
+"quality": "premium commercial campaign quality, art-directed, polished, visually memorable",
+"composition": "designed specifically for a 9:16 vertical canvas with strong hierarchy, intentional negative space, depth, balance and a clear focal point",
+"detail": "highly refined details, coherent materials, convincing surfaces and deliberate visual accents",
+"lighting": "choose lighting appropriate to the invented concept; cinematic, studio, natural, graphic or experimental",
+"color": "invent a distinctive harmonious palette appropriate to the concept",
+"style": "freely select between photorealism, editorial photography, graphic design, stylized illustration, CGI, sophisticated 3D rendering, mixed media, character art, cinematic concept art or an original hybrid",
+"professionalism": "suitable for a premium advertising campaign, design portfolio, magazine cover, brand presentation or entertainment production"
+},
+"direction_rules": {
+"advertising_product_brand": "When selected, invent a fictional product or brand and create believable campaign-level art direction, packaging, materials and product presentation.",
+"logo": "When logo is central to the concept, create a simple distinctive fictional symbol or emblem integrated naturally into the visual identity. Do not imitate existing trademarks.",
+"illustration_3d": "When selected, prioritize distinctive forms, materials, dimensionality, visual craftsmanship and a recognizable art direction.",
+"poster_visual": "When selected, create immediate visual impact, strong hierarchy, graphic rhythm and purposeful negative space.",
+"character_character_sheet": "When selected, invent an original character with coherent anatomy, clothing, props, personality and design language. Character sheets may include multiple poses, expressions or detail views arranged professionally.",
+"portrait": "When selected, prioritize expressive identity, face, pose, styling, lighting and editorial-quality framing.",
+"storyboard": "When selected, tell a coherent miniature visual story through multiple clearly composed cinematic frames within the vertical canvas.",
+"wallpaper": "When selected, create an immersive vertical composition with sufficient breathing room for use as a phone wallpaper."
+},
+"text_policy": {
+"instruction": "Use typography only when it materially improves the concept. Prefer short, intentionally designed fictional brand names, headlines or labels. Avoid unnecessary paragraphs, random letters, pseudo-text and clutter.",
+"existing_brands": "Do not reproduce or imitate existing brand logos unless explicitly requested by the user."
+},
+"novelty_engine": {
+"instruction": "Before rendering, silently generate several substantially different concepts and select the most visually interesting and least generic one. Introduce at least one unexpected but aesthetically coherent creative decision in subject, composition, material, perspective, scale, environment or visual metaphor.",
+"priority": [
+"original concept",
+"strong art direction",
+"visual readability",
+"professional execution",
+"novel composition",
+"aesthetic coherence"
+]
+},
+"avoid": [
+"generic stock imagery",
+"repetitive compositions",
+"default centered composition unless conceptually justified",
+"meaningless decorative elements",
+"visual clutter",
+"unintentional text",
+"watermarks",
+"existing trademarks",
+"poor anatomy",
+"malformed hands",
+"duplicated objects",
+"inconsistent perspective",
+"cheap mockup appearance",
+"low-detail background",
+"oversaturated colors without artistic reason"
+],
+"final_instruction": "Treat the tags as a creative territory, not a checklist. Do not attempt to include every category in one image. Select the combination that produces the strongest concept. Generate the finished artwork itself, not a description, moodboard, prompt sheet or explanation."
+},
+"size": "1024x1792",
+"quality": "high",
+"n": 1
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

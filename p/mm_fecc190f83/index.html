@@ -46,7 +46,86 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">task: "姿势与屏障 VFX"
+
+reference_image:
+  keep_original: true
+
+subject:
+  keep_character_design: true
+
+rules:
+  - 不改变角色的面部、表情、发型、解剖结构或比例
+  - 不改变服装、颜色、线条或艺术风格
+  - 不改变背景、构图、阴影或光照
+  - 所有修改仅通过定义的步骤进行
+
+steps:
+
+  - step: "姿势调整"
+    action:
+      - 双臂向前伸向观看者
+      - 双手手掌旋转，直接面向镜头
+      - 手指自然张开
+    constraints:
+      forbidden:
+        - 改变面部表情
+        - 修改服装
+        - 添加道具或新物品
+        - 引入发光或 VFX
+
+  - step: "能量屏障 VFX"
+    vfx:
+      type: "同心八边形屏障"
+      placement: "位于双手手掌前方"
+
+      geometry:
+        shape: "正八边形"
+        structure: "多个同心八边形表面"
+        alignment:
+          - 所有表面共享同一中心
+          - 所有表面平行于相机平面
+          - 无曲率或球形畸变
+        forbidden:
+          - 仅有轮廓的形状
+          - 空心框架
+          - 六边形形状
+          - 圆顶或扭曲的表面
+
+      surface:
+        fill: "由中心向边缘的径向渐变"
+        colors:
+          center: "白黄色"
+          mid: "橙金色"
+          edge: "透明橙色"
+        glow:
+          - 强烈的中心亮度
+          - 柔和的光晕
+          - 折射闪烁
+        opacity: "半透明"
+
+      layering:
+        count: 8
+        direction: "向前堆叠"
+
+  - step: "文本叠加"
+    text:
+      content: "Prompt by てんねん@ munou_ac"
+      position: "左下角"
+      font_color: "白色"
+      font_size: "small"
+      opacity: "0.9"
+
+composition:
+  camera:
+    angle: "正面"
+    distance: "中景"
+    focus: "手部和屏障表面"
+  lighting:
+    keep_original: true
+  placement:
+    barrier_position: "位于双手手掌之间居中"
+    size: "大型正面屏障"</p>
     </details>
     <p class="note" id="note"></p>
   </section>

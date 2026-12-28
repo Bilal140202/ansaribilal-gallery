@@ -45,7 +45,81 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "scene": {
+    "location": "clean studio corner",
+    "background": "soft pastel sage seamless, subtle falloff, no clutter"
+  },
+
+  "subject": {
+    "age": "adult",
+    "description": "woman with fair skin, long wavy brown hair with straight bangs, vivid blue eyes",
+    "wardrobe": "pink strappy cami with black lace trim, blue plaid skirt",
+    "accessories": "delicate necklace, symmetrical pastel hair clips",
+    "pose": "full body; gentle S-curve; hip slightly popped; front knee inward; toes pointed; hands frame face in small heart gesture near chin",
+    "expression": "kawaii allure: bright eyes with micro-smile and soft pout; slight 8° head tilt toward camera",
+    "gaze": "direct to camera",
+    "body_notes": "realistic adult proportions; natural skin texture"
+  },
+
+  "camera": {
+    "sensor": "full_frame",
+    "focal_length_mm": 70,
+    "aperture_f": 2.2,
+    "shutter_s": 0.00625,
+    "iso": 200,
+    "white_balance_k": 5200,
+    "distance_m": 4.0,
+    "camera_height_m": 1.05,
+    "framing": "entire figure visible with 5% headroom and shoes in frame",
+    "focus": "eye_detect_AF on nearest eye"
+  },
+
+  "lighting": {
+    "key": "large diffused softbox front-left at 45°, close to subject, high-key beauty",
+    "fill": "white bounce on camera-right one stop under key",
+    "hair": "soft rim from behind to lift hair texture",
+    "catchlights": "two circular catchlights at 10 and 2 o'clock",
+    "notes": "flicker-free LEDs; even skin luminance; avoid harsh speculars"
+  },
+
+  "color_grade": {
+    "style": "Ulzzang / kawaii soft-glam",
+    "palette": "pastel pinks and sage; neutral skin with peach blush",
+    "contrast": "medium-low with crisp micro-contrast on eyes and lips",
+    "saturation": "moderate"
+  },
+
+  "makeup": {
+    "eyes": "subtle winged liner, long lashes, soft brown shadow, gentle aegyo-sal highlight",
+    "cheeks": "peach gradient blush",
+    "lips": "pink gradient tint with light gloss"
+  },
+
+  "postprocess": {
+    "retouch": "light frequency separation; maintain pores and flyaway hair",
+    "clarity": "selective clarity on irises, lashes, lips",
+    "dodge_burn": "micro dodge on eyes and cupid's bow; mild burn on hair shadows",
+    "vignette": "very subtle"
+  },
+
+  "art_direction": {
+    "mood": "cute, playful, alluring yet tasteful",
+    "keywords": ["kawaii", "S-curve", "face-framing gesture", "soft glow", "clean studio"]
+  },
+
+  "negative_prompts": [
+    "nsfw",
+    "underage look",
+    "text or logos",
+    "plastic doll skin",
+    "warped hands or extra fingers",
+    "deformed limbs",
+    "flat lighting",
+    "oversharpening halos",
+    "cluttered background"
+  ]
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>

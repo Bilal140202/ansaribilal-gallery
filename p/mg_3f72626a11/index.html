@@ -47,7 +47,124 @@
     <dt>Style hub</dt><dd class="stylelink"><a href="/style/portraits/">Portrait</a></dd><dt>Model hub</dt><dd class="modellink"><a href="/model/gpt-image/">GPT Image</a></dd></dl>
     <details class="promptbox" open>
       <summary>Prompt</summary>
-      <p id="prompt" class="loading">Loading the prompt&hellip;</p>
+      <p id="prompt">{
+  "global_settings": {
+    "resolution": "8K",
+    "quality": "ultra-high definition",
+    "aspect_ratio": "2:3",
+    "render_style": "AI-edited, high-detail 3D render",
+    "lighting_quality": "soft studio lighting with realistic shadows",
+    "sharpness": "extreme clarity, crisp edges",
+    "noise": "none",
+    "compression": "none"
+  },
+
+  "Module_1_Image_1_Style": {
+    "subject": {
+      "character_type": "stylized 3D cartoon female",
+      "pose": "standing, body slightly angled, one hand raised with index finger touching lips",
+      "expression": "cheerful smile, wide eyes",
+      "hair": {
+        "color": "black",
+        "style": "two braided pigtails",
+        "accessories": "green cap"
+      },
+      "face": {
+        "eyes": "large, rounded, dark pupils",
+        "skin": "smooth, matte, stylized texture"
+      }
+    },
+    "clothing": {
+      "top": "sleeveless green crop top",
+      "bottom": "loose green jogger-style pants with drawstring",
+      "footwear": "white sneakers"
+    },
+    "accessories": {
+      "luggage": "green hard-shell suitcase with extended handle"
+    },
+    "color_palette": [
+      "multiple shades of green",
+      "white accents"
+    ],
+    "background": {
+      "color": "solid green",
+      "texture": "soft, slightly grainy studio backdrop"
+    },
+    "composition": {
+      "framing": "full body",
+      "camera_angle": "eye-level",
+      "depth": "subject sharply separated from background"
+    }
+  },
+
+  "Module_2_Image_2_Style": {
+    "subject": {
+      "character_type": "stylized 3D cartoon male",
+      "pose": "standing, masculine posture, leaning slightly backward against background",
+      "expression": "playful, lips slightly pursed, eyes looking sideways",
+      "hair": {
+        "color": "brown",
+        "style": "short, tousled"
+      }
+    },
+    "clothing": {
+      "top": "modern shirt",
+      "bottom": "full-length trousers",
+      "footwear": "white sneakers"
+    },
+    "color_palette": [
+      "bold red",
+      "deep blue"
+    ],
+    "background": {
+      "color": "solid red",
+      "texture": "smooth matte surface"
+    },
+    "lighting": {
+      "direction": "soft directional light from one side",
+      "shadow": "defined shadow cast on red background"
+    },
+    "composition": {
+      "framing": "full body",
+      "pose_emphasis": "masculine stance, legs planted"
+    }
+  },
+
+  "Module_3_Image_3_Style": {
+    "subject": {
+      "characters": [
+        {
+          "type": "stylized 3D cartoon female",
+          "position": "left",
+          "wrapped_in": "red textured blanket",
+          "expression": "calm, slight smile, eyes looking upward"
+        },
+        {
+          "type": "stylized 3D cartoon male",
+          "position": "right",
+          "wrapped_in": "orange textured blanket",
+          "expression": "neutral, gentle gaze upward"
+        }
+      ]
+    },
+    "environment": {
+      "furniture": "red sofa",
+      "floor": "red surface",
+      "background": {
+        "color": "deep red",
+        "texture": "fabric-like horizontal texture"
+      }
+    },
+    "details": {
+      "feet": "female barefoot, male wearing socks",
+      "blanket_texture": "thick, knitted fabric"
+    },
+    "composition": {
+      "framing": "centered, medium-wide shot",
+      "symmetry": "balanced left and right composition"
+    }
+  }
+}</p>
     </details>
     <p class="note" id="note"></p>
   </section>
