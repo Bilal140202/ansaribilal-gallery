@@ -18,11 +18,18 @@ def human(d):
 
 def inline(t):
     t = html.escape(t, quote=False)
-    t = re.sub(r'\[([^\]]+)\]\((/[^)]*)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
-    t = re.sub(r'\[([^\]]+)\]\((https?://[^)]*)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
-    t = re.sub(r'https?://[^\s<)]+', lambda m: f'<a href="{m.group(0)}">{m.group(0)}</a>', t)
+    slots = []
+    def keep(html_bit):
+        slots.append(html_bit)
+        return f'\x00{len(slots)-1}\x00'
+    t = re.sub(r'\[([^\]]+)\]\((/[^)]*)\)', lambda m: keep(f'<a href="{m.group(2)}">{m.group(1)}</a>'), t)
+    t = re.sub(r'\[([^\]]+)\]\((https?://[^)]*)\)', lambda m: keep(f'<a href="{m.group(2)}">{m.group(1)}</a>'), t)
+    t = re.sub(r'https?://[^\s<)\x00*]+', lambda m: keep(f'<a href="{m.group(0)}">{m.group(0)}</a>'), t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<em>\1</em>', t)
+    t = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<em>\1</em>', t)
+    while '\x00' in t:
+        t = re.sub(r'\x00(\d+)\x00', lambda m: slots[int(m.group(1))], t)
     return t
 
 lines = open(md_path, encoding='utf-8').read().split('\n')
@@ -89,7 +96,7 @@ for kind, val in blocks:
 
 STYLE = """<style>
 .pblock{position:relative;margin:10px 0 22px;border:1px solid color-mix(in srgb,var(--fg) 12%,transparent);border-radius:var(--radius);background:color-mix(in srgb,var(--fg) 3%,transparent)}
-.pblock .prompttext{margin:0;padding:14px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;color:color-mix(in srgb,var(--fg) 88%,transparent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.pblock .prompttext{margin:0;padding:38px 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;color:color-mix(in srgb,var(--fg) 88%,transparent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .copybtn{position:absolute;top:8px;right:8px;appearance:none;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);background:var(--bg);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
 .copybtn:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
 .shot{margin:12px 0 6px}
