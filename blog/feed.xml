@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-28T09:00:00+05:30</updated>
+  <updated>2026-12-29T09:30:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>What the prompts tell the model to leave out</title>
+    <link href="https://ansaribilal.art/blog/what-the-prompts-leave-out/"/>
+    <id>https://ansaribilal.art/blog/what-the-prompts-leave-out/</id>
+    <updated>2026-12-29T09:30:00+05:30</updated>
+    <published>2026-12-29T09:30:00+05:30</published>
+    <summary>3,447 of the archive's 19,244 prompts, 17.9%, say what the model should leave out. The rate is 1.4% in prompts under 60 words and 44.5% past 150, and the word negative is mostly negative space.</summary>
+  </entry>
   <entry>
     <title>25 cinematic portrait prompts with images (2026)</title>
     <link href="https://ansaribilal.art/blog/cinematic-portrait-prompts/"/>
