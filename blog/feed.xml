@@ -5,8 +5,16 @@
   <link href="https://ansaribilal.art/blog/feed.xml" rel="self"/>
   <link href="https://ansaribilal.art/blog/"/>
   <id>https://ansaribilal.art/blog/</id>
-  <updated>2026-12-29T09:30:00+05:30</updated>
+  <updated>2026-12-30T09:30:00+05:30</updated>
   <author><name>Ansari Bilal</name><uri>https://ansaribilal.com</uri></author>
+  <entry>
+    <title>Where the prompts leave a blank</title>
+    <link href="https://ansaribilal.art/blog/where-the-prompts-leave-a-blank/"/>
+    <id>https://ansaribilal.art/blog/where-the-prompts-leave-a-blank/</id>
+    <updated>2026-12-30T09:30:00+05:30</updated>
+    <published>2026-12-30T09:30:00+05:30</published>
+    <summary>5,851 of the archive's 19,244 prompts, 30.4%, carry a placeholder for you to fill: brand name, subject, city, 人物. Another 1,289 want an uploaded image. 12,342 describe a whole picture and ask for nothing.</summary>
+  </entry>
   <entry>
     <title>What the prompts tell the model to leave out</title>
     <link href="https://ansaribilal.art/blog/what-the-prompts-leave-out/"/>
